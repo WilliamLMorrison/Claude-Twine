@@ -21,7 +21,12 @@ A **Party stats** button sits in the top-right corner of every passage (from the
 It opens the `Party stats screen` passage: your name, health and injuries (body model), each party member's health, and your items.
 Friendship values and `$Loopnumber` are deliberately not shown.
 
-- `$Party` lists who is in the party (set in `Adventure start`). To have someone leave or return: `(set: $Party to $Party - (a: "Dawn"))` / `+ (a: "Dawn")`.
+- `$Party` lists who is with you right now, and the story updates it whenever the party splits up or regroups. When you write a scene where someone leaves or returns, set it there, e.g. `(set: $Party to (a: "Dusk", "Vylin"))`.
 - Health bars use `$Youhealth` (max 15), `$Kinhealth` (40), `$Alkinhealth` (30), `$Duskhealth` (20), `$Dawnhealth` (20), `$Vylinhealth` (15).
 - `$Larminjured`, `$Rarminjured`, `$Lleginjured`, `$Rleginjured` use **0** = fine, **1** = injured, **2** = badly injured.
   Resting (the `Rest recovery` passage, run when you leave camp) heals 1s but not 2s. A full heal from Dusk sets the limb back to 0.
+
+## Music
+The background music is started by the Story JavaScript (Story → Details → JavaScript in Twine), not by a passage.
+It loops for the whole story, never restarts when you change passages, and resumes where it left off after a page reload.
+Browsers don't allow sound until the player clicks or presses a key, so it begins on the first click.
