@@ -60,6 +60,12 @@ tw-passage {
   border: 1px solid rgba(233, 196, 122, 0.22);
   border-radius: 10px;
   box-shadow: 0 18px 50px rgba(0,0,0,0.55), inset 0 0 60px rgba(0,0,0,0.25);
+  position: relative;
+  isolation: isolate;
+}
+tw-passage::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit; pointer-events: none;
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
 }
@@ -107,16 +113,14 @@ tw-sidebar tw-icon:hover { opacity: 1; }
   tw-passage { padding: 1.3em 1.2em; }
   .para-indent { width: 1.3em; }
 }
-/* ---------- Inventory popup &amp; body model ---------- */
+/* ---------- Popup & body model ---------- */
 tw-dialog {
   background: rgba(14, 18, 30, 0.96);
   color: #ece4d0;
   border: 1px solid rgba(233, 196, 122, 0.45);
   border-radius: 10px;
-  font-family: &quot;EB Garamond&quot;, Garamond, Georgia, serif;
+  font-family: "EB Garamond", Garamond, Georgia, serif;
 }
-.inv-title { font-weight: 600; color: #ffcf8a; font-size: 1.2em; letter-spacing: .03em; }
-.inv-items { margin-bottom: .6em; }
 /* The figure faces you, so its right arm is on your left (like a mirror). */
 .body-model { position: relative; width: 150px; height: 210px; margin: .4em auto; }
 .body-model span { position: absolute; display: block; box-sizing: border-box;
@@ -134,9 +138,34 @@ tw-dialog {
 .body-model .bm-side  { background: none; border: none; top: 0; color: #e9c47a; font-weight: 600; }
 .body-model .bm-side-right { left: 4px; }
 .body-model .bm-side-left  { right: 4px; }
-.inv-status { text-align: center; }
 .bm-hurt-text { color: #ff8a7a; }
 .bm-bad-text  { color: #ff5a4a; font-weight: 600; }
+
+/* ---------- Party stats button (top-right, on every passage) ---------- */
+.party-stats-button { position: fixed; top: 14px; right: 14px; z-index: 50; }
+.party-stats-button tw-link {
+  display: inline-block; padding: .3em .9em; font-size: 1.05rem;
+  background: rgba(14, 18, 30, 0.92); border: 1px solid rgba(233, 196, 122, 0.6);
+  border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+}
+.party-stats-button tw-link:hover { border-color: #ffe1a3; }
+
+/* ---------- Party stats popup ---------- */
+tw-dialog { max-width: 34em; }
+.ps-title { font-weight: 600; color: #ffcf8a; font-size: 1.3em; letter-spacing: .03em; }
+.ps-section { margin-top: .7em; padding-bottom: .1em; font-weight: 600; color: #e9c47a;
+  border-bottom: 1px solid rgba(233, 196, 122, 0.25); }
+.ps-you { display: flex; align-items: center; gap: 1em; }
+.ps-you .body-model { flex: none; margin: .3em 0; }
+.ps-you-info { flex: 1; }
+.ps-row { display: flex; align-items: center; gap: .6em; margin: .25em 0; }
+.ps-name { flex: 0 0 7.5em; }
+.ps-role { color: #a89f8a; font-style: italic; font-size: .85em; }
+.hp-bar { flex: 1; height: .7em; min-width: 5em; background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(233,196,122,0.3); border-radius: 4px; overflow: hidden; }
+.hp-bar > tw-hook { display: block; height: 100%; }
+.ps-hp { flex: 0 0 3.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.ps-ok { color: #a9c98f; }
 </style><script role="script" id="twine-user-script" type="text/twine-javascript">/* Load the scene backgrounds up front so they don't pop in mid-scene. */
 ["assets/Background2.png", "assets/Background3.png"].forEach(function (src) {
   new Image().src = src;
@@ -186,9 +215,6 @@ tw-dialog {
 	(Remember, the first rule of adventuring is that it&#39;s mostly luck. Don&#39;t feel bad for getting a bad ending, for somewhere in the weave of the story there were forces outside of your control.)
 -[[Reminisce on your party]]
 -[[Proceed to door]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]
 (Text-size:0.5)[Media from: https://freesound.org/people/Migfus20/sounds/560457/]
 (set: $Youhealth to 15)
 (set: $Kinhealth to 40)
@@ -206,6 +232,7 @@ tw-dialog {
 (set: $Lleginjured to 0)
 (set: $Rleginjured to 0)
 (set: $Items to (a:&quot;Shield&quot;, &quot;Short sword&quot;, &quot;10 gold&quot;))
+(set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
 (set:$Loopnumber to $Loopnumber + 1)
 &lt;audio src= &quot;https://cdn.freesound.org/previews/560/560457_12295155-lq.mp3&quot; autoplay&gt;</tw-passagedata><tw-passagedata pid="2" name="Reminisce on your party" tags="Extra-info" position="100,100" size="100,100">	You think about your party before you decide to tackle the problem of the adventure in front of you.
     Kin&#39;eer is the no-nonsense paladin. She comes from a royal family of elves, having been a general herself before she got into a fight she wasn&#39;t meant to win. After that betrayal she left her homeland, and found Alkin and Dawn stealing a boat for their own reasons. They started adventuring together that day, all just surviving together before all of you joined together.
@@ -226,32 +253,20 @@ tw-dialog {
 	She says, &quot;If the wizard was smart enough to trap the door, they&#39;d do it well enough that your idea won&#39;t work. I&#39;ve picked trapped doors before, so just let me.&quot;
 	Alkin and Vylin look at each other, shrugging. Neither of them seem to have anything to add, so, sensing an impasse, Kin&#39;eer and Dawn look at you.
 -[[Let Dawn pick the lock]]
--[[Let Kin&#39;eer break the door]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="4" name="Let Dawn pick the lock" tags="Tower" position="275,250" size="100,100">	Kin&#39;eer sighs, but doesn&#39;t argue. Dawn just nods at you, already preparing her tools. The rest of you step back, just in case she activates the trap, but it&#39;s in vain. The door opens quietly, no trap being sprung. Dawn waves you forward, indicating it&#39;s safe, so you all continue. The first room is practically empty, basically just a hallway, but you see Dawn&#39;s fox ears perk up. You start listening more intently, knowing when Dawn has sensed danger, and that&#39;s when you hear it. Everyone stops as they hear voices in the next room.
+-[[Let Kin&#39;eer break the door]]</tw-passagedata><tw-passagedata pid="4" name="Let Dawn pick the lock" tags="Tower" position="275,250" size="100,100">	Kin&#39;eer sighs, but doesn&#39;t argue. Dawn just nods at you, already preparing her tools. The rest of you step back, just in case she activates the trap, but it&#39;s in vain. The door opens quietly, no trap being sprung. Dawn waves you forward, indicating it&#39;s safe, so you all continue. The first room is practically empty, basically just a hallway, but you see Dawn&#39;s fox ears perk up. You start listening more intently, knowing when Dawn has sensed danger, and that&#39;s when you hear it. Everyone stops as they hear voices in the next room.
 	&quot;I&#39;m telling you, we&#39;re fodder! Did you see how much he paid us?! No man pays a merc that much and intends for them to leave alive!&quot;
     &quot;Oh will you be quiet? We got paid, we do the job. Besides, we got free rein of the bodies and their loot. That&#39;s plenty enough of a motive for me.&quot;
     Everyone is already moving, you all have done this a thousand times. Dawn quietly opens the door ahead of everyone, and checks to see where everyone is facing. She makes a motion that communicates that they&#39;re all facing away from the entrance to the room. Everyone starts edging up to the room, and silently they enter. Dusk, Kin&#39;eer, and Alkin all start going right of the doorway, towards a group of what look like a dozen mercenaries in plate armor, which seem to be the ones deep into an argument. Dawn and Vylin go left to a group of about five of similarly armored mercenaries looting a bookshelf. You&#39;re at the back of the group, gathering information as your party prepares for a fight that&#39;ll start the second one of the mercenaries notices you.
 -[[Follow Dawn and Vylin]]
--[[Follow Dusk, Kin&#39;eer, and Alkin]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="5" name="Follow Dawn and Vylin" tags="Tower" position="250,400" size="100,100">	You follow Dawn and Vylin, approaching the five mercenaries looting the bookshelf. Dawn has her bow in her hand and Vylin is holding a dagger. Suddenly, from behind you there&#39;s a clash of metal. The fight has started, and Dawn puts an arrow into the chest of one of the five mercenaries in front of you. It doesn&#39;t drop him, but it slows him down enough to turn this into a four versus three. You draw your sword and start fighting one of the guards while Vylin strums his lyre to put a firebolt into another. You each defeat your enemy, and then turn on the last standing one together. You win your fight without injury as Vylin ties up the injured mercenary that Dawn shot, who apparently stayed down after getting hit. You turn to help Dusk, Kin&#39;eer, and Alkin with their fight but they&#39;re already done at the same time you are. Kin&#39;eer is already moving the bodies respectfully to the corner. Hopefully you can at least give them a pyre when you leave. Dawn has started checking for traps, Dusk is walking over to heal the mercenary that got shot, and Alkin is checking the area that the mercenaries were arguing in to see if they left any clues as to why they were hired. After Vylin ties up the mercenary and lets Dusk take over, he joins Dawn in checking for traps, though he starts by the bookcase that the mercenaries were inspecting.
+-[[Follow Dusk, Kin&#39;eer, and Alkin]]</tw-passagedata><tw-passagedata pid="5" name="Follow Dawn and Vylin" tags="Tower" position="250,400" size="100,100">	You follow Dawn and Vylin, approaching the five mercenaries looting the bookshelf. Dawn has her bow in her hand and Vylin is holding a dagger. Suddenly, from behind you there&#39;s a clash of metal. The fight has started, and Dawn puts an arrow into the chest of one of the five mercenaries in front of you. It doesn&#39;t drop him, but it slows him down enough to turn this into a four versus three. You draw your sword and start fighting one of the guards while Vylin strums his lyre to put a firebolt into another. You each defeat your enemy, and then turn on the last standing one together. You win your fight without injury as Vylin ties up the injured mercenary that Dawn shot, who apparently stayed down after getting hit. You turn to help Dusk, Kin&#39;eer, and Alkin with their fight but they&#39;re already done at the same time you are. Kin&#39;eer is already moving the bodies respectfully to the corner. Hopefully you can at least give them a pyre when you leave. Dawn has started checking for traps, Dusk is walking over to heal the mercenary that got shot, and Alkin is checking the area that the mercenaries were arguing in to see if they left any clues as to why they were hired. After Vylin ties up the mercenary and lets Dusk take over, he joins Dawn in checking for traps, though he starts by the bookcase that the mercenaries were inspecting.
     You take a quick glance around while your party deals with the aftermath of the fight, and you see the door to the next room. It&#39;s not locked as far as you can tell, so you could probably go ahead and open it.
 -[[Open the next door]]
--[[Help your party clear the room]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="6" name="Follow Dusk, Kin&#39;eer, and Alkin" tags="Vylin-injured Tower" position="600,75" size="100,100">(set: $Vylinhealth to 10)
+-[[Help your party clear the room]]</tw-passagedata><tw-passagedata pid="6" name="Follow Dusk, Kin&#39;eer, and Alkin" tags="Vylin-injured Tower" position="600,75" size="100,100">(set: $Vylinhealth to 10)
     You go right towards the less distracted of the guards, assuming this is where the fight will be the toughest, since this is where it&#39;ll start. Turns out it doesn&#39;t take long for you to be proven right. Right before you get close enough to strike, one of the guards notices you and yells. The fight starts, and with Dusk, Kin&#39;eer, and Alkin by your side, even a dozen mercenaries are fodder, just as they predicted. You&#39;ve all been adventuring so long that you should&#39;ve known that this would be easy. You barely manage to strike a single mercenary once before they&#39;re all crumpled on the ground.
     You then turn to Dawn and Vylin, expecting them to have had a similarly easy time, but it seems like something unexpected happened. Dawn is outnumbered, three to one, and Vylin is bleeding badly on the floor. Dusk joins the fight first, followed by Kin&#39;eer, then you, then Alkin. You take one of the mercenaries yourself, but even as the fight easily ends it&#39;s too late to keep Vylin safe. Dusk is down next to him ready to heal right as the last mercenary drops, and you step back, knowing that you&#39;ll only make things more complicated by interfering with Dusk&#39;s work.
     Instead, you look around the room, knowing that you need to secure the location before you do anything else. The first thing that caught your eye is the door across the room. It doesn&#39;t even look like it can lock. You think it might lead into the next room, and you should probably make sure it&#39;s clear of enemies.
 -[[Open door]]
--[[Check the room]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="7" name="Open the next door" tags="Tower" position="475,400" size="100,100">	You simply walk over to the unlocked door. If the entire tower is this poorly guarded, you have a feeling that you&#39;ll get this money pretty easily. Thank goodness, you&#39;ve been needing the money. You haven&#39;t gotten a good night&#39;s rest in... you don&#39;t even know how long. Inns are expensive. The thoughts of a warm, toasty, cozy, soft bed envelop your thoughts as you casually open the door....
+-[[Check the room]]</tw-passagedata><tw-passagedata pid="7" name="Open the next door" tags="Tower" position="475,400" size="100,100">	You simply walk over to the unlocked door. If the entire tower is this poorly guarded, you have a feeling that you&#39;ll get this money pretty easily. Thank goodness, you&#39;ve been needing the money. You haven&#39;t gotten a good night&#39;s rest in... you don&#39;t even know how long. Inns are expensive. The thoughts of a warm, toasty, cozy, soft bed envelop your thoughts as you casually open the door....
 -[[Wait a minute -&gt; BOOM]]</tw-passagedata><tw-passagedata pid="8" name="Help your party clear the room" tags="Potion-get Tower" position="125,550" size="100,100">(set:$Items to $Items + (a: &quot;Potion&quot;))
     Right, clear the room first. Kin&#39;eer would chastise you for wandering off on your own if you went to the next room before this one was secure.
     You decide to check on the bodies in the corner, making sure they don&#39;t have anything important on them, like a key. You don&#39;t find anything quite like that, but you do find an interesting potion. You&#39;re not entirely sure on what it does, but you can probably just ask Dusk when he gets done healing the injured guard.
@@ -269,10 +284,7 @@ tw-dialog {
     Dusk shakes his head, &quot;No, I mean that it&#39;s still trapped. When you pulled the lever some of the magic in the air dissipated, and I can see a bit clearer now. Pulling the lever made it so the trap on the door will be delayed, but not disarmed.&quot;
     Vylin tilts his head, asking, &quot;Who makes a trap like that? What&#39;s the point of having a trap you can delay but not disarm?&quot;
 -[[&quot;To fool people into opening it, thinking they disarmed the trapped door when they really didn&#39;t?&quot;]]
--[[&quot;This is a wizard tower. It might be that the delay is long enough for a wizard to counter-spell it.&quot;]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="9" name="Open door" tags="Vylin-injured Tower" position="575,400" size="100,100">	You simply walk over to the door. You&#39;re thinking about Vylin. You know that Dusk is a good healer, but that was a lot of blood. You didn&#39;t get the best look, but still, it&#39;s hard not to worry.... But maybe you should save the worrying for later, you have a new room to clear right as you open this... door?
+-[[&quot;This is a wizard tower. It might be that the delay is long enough for a wizard to counter-spell it.&quot;]]</tw-passagedata><tw-passagedata pid="9" name="Open door" tags="Vylin-injured Tower" position="575,400" size="100,100">	You simply walk over to the door. You&#39;re thinking about Vylin. You know that Dusk is a good healer, but that was a lot of blood. You didn&#39;t get the best look, but still, it&#39;s hard not to worry.... But maybe you should save the worrying for later, you have a new room to clear right as you open this... door?
 -[[Oh no -&gt; BOOM]]</tw-passagedata><tw-passagedata pid="10" name="Check the room" tags="Vylin-injured Tower" position="750,150" size="100,100">	Right, first you should check the rest of the room. What if there had been enemies in there and you had started a fight while Dusk was in the middle of healing Vylin? Or what if the door was trapped?! You didn&#39;t even think about that until you stopped to think about it for a second. Thank goodness you didn&#39;t let your curiosity get the better of you.
     First, you look around the room for anything important, and your eyes fall on the bookshelf that the mercenaries on the left were investigating. You look about at the point they were looking at, and find books strewn about like they were looking for something. Then your eyes fall on a book that&#39;s not dusty, but looks like it hasn&#39;t been moved. Curious, you pull the book off the shelf, but it only comes off halfway before stopping, which is when you hear a click coming from the door.
     Everyone in the party, except for Dusk and Vylin, looks up at you and the door. Dawn walks over, checking the book you just pulled from the shelf.
@@ -284,10 +296,7 @@ tw-dialog {
     Alkin, though a little pale at the realization that he was about to activate the trap if Kin&#39;eer didn&#39;t stop him, still puts in his two cents, &quot;Surely we don&#39;t need to do that again? Can&#39;t we just find a way around the trap? What if there&#39;s a secret entrance? Or what if there&#39;s a simpler way to disarm the trap?&quot;
     Dawn and Kin&#39;eer pause, looking at each other. Neither say anything, and then all three look at you. Well, time to do your job.
 -[[Disarm trap]]
--[[Look for another way]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="11" name="Disarm trap" tags="Vylin-injured Dawn-injured Tower" position="750,450" size="100,100">	You motion for Dawn to give it her best shot, and she kneels in front of the door with her picking tools out. Everyone else backs up far enough away that if the trap gets set off only Dawn will be in the radius.... You&#39;re checking on Dusk and Vylin when suddenly-
+-[[Look for another way]]</tw-passagedata><tw-passagedata pid="11" name="Disarm trap" tags="Vylin-injured Dawn-injured Tower" position="750,450" size="100,100">	You motion for Dawn to give it her best shot, and she kneels in front of the door with her picking tools out. Everyone else backs up far enough away that if the trap gets set off only Dawn will be in the radius.... You&#39;re checking on Dusk and Vylin when suddenly-
     
     ***BOOM!!!***
     
@@ -295,10 +304,7 @@ tw-dialog {
     Dawn assures, &quot;I&#39;m fine, yes. It&#39;s just fire. I&#39;ve been resistant to fire since I was a child. Like Alkin, in a way.&quot;
     You see how she favors her left leg, and you can see the soot all across her clothes. She&#39;ll probably survive, but she&#39;s not in the best shape.
 -[[Make her go to Dusk for healing]]
--[[Accept her assurance]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="12" name="Look for another way" tags="Vylin-injured Potion-get Tower" position="800,275" size="100,100">	You nod towards Alkin, explaining that you believe there&#39;s another path through. Kin&#39;eer and Dawn both start scouring the room, looking for anything that might have been less obvious than the book you found.
+-[[Accept her assurance]]</tw-passagedata><tw-passagedata pid="12" name="Look for another way" tags="Vylin-injured Potion-get Tower" position="800,275" size="100,100">	You nod towards Alkin, explaining that you believe there&#39;s another path through. Kin&#39;eer and Dawn both start scouring the room, looking for anything that might have been less obvious than the book you found.
     Alkin, on the other hand, starts looking over the bodies of the mercenaries. He instantly finds a few items of interest. Some gold, a nice sword that looks like it&#39;s made of dwarven metal, and lastly a potion. You tell Alkin that Dusk could probably identify the potion, which is when Dusk and Vylin walk into the room.
     Dusk waves happily, &quot;Hey, Vylin is healed!&quot;
     Vylin chuckles at the dramatic entrance, though he looks tired. His arm is in a makeshift sling and his face is pale, though he&#39;s walking fine.
@@ -313,17 +319,11 @@ tw-dialog {
 -[[Go back and through the trapped door out of curiosity]]
 -[[Let Dusk Check the Potion]]
 -[[Go back and make sure you really didn&#39;t miss anything]]
--[[Naw, time to keep going]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="13" name="Let Kin&#39;eer break the door" tags="" position="1800,0" size="100,100">	Dawn rolls her eyes, putting her lockpicking tools away as Kin&#39;eer rolls her shoulders in preparation to break the door. You all back up just in case there is a trap, and then Kin&#39;eer takes down the door.... The door comes right off its hinges, and if there really was a trap then it didn&#39;t activate. You all approach Kin&#39;eer, checking to see if she&#39;s okay, but she holds up her hand, motioning for you to stop.... Then you hear it too: voices and loud footsteps.
+-[[Naw, time to keep going]]</tw-passagedata><tw-passagedata pid="13" name="Let Kin&#39;eer break the door" tags="" position="1800,0" size="100,100">	Dawn rolls her eyes, putting her lockpicking tools away as Kin&#39;eer rolls her shoulders in preparation to break the door. You all back up just in case there is a trap, and then Kin&#39;eer takes down the door.... The door comes right off its hinges, and if there really was a trap then it didn&#39;t activate. You all approach Kin&#39;eer, checking to see if she&#39;s okay, but she holds up her hand, motioning for you to stop.... Then you hear it too: voices and loud footsteps.
     &quot;Intruders! This way!&quot;
     Ah, it would seem that the tower is guarded by people, not spells. Now you&#39;re about to have a fight on your hands, but they&#39;re not here quite yet, so maybe there&#39;s a way for you to make sure this doesn&#39;t go wrong.
 -[[Push into the hallway and fight there]]
--[[Retreat and fight in the woods]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="14" name=" BOOM" tags="Tower" position="525,525" size="100,100">&lt;img src=&quot;https://www.aacounty.org/sites/default/files/styles/large/public/2024-07/explosion.png?itok=l8VXd65B&quot; style=&quot;width:740px&quot;&gt;
+-[[Retreat and fight in the woods]]</tw-passagedata><tw-passagedata pid="14" name=" BOOM" tags="Tower" position="525,525" size="100,100">&lt;img src=&quot;https://www.aacounty.org/sites/default/files/styles/large/public/2024-07/explosion.png?itok=l8VXd65B&quot; style=&quot;width:740px&quot;&gt;
 
 -(link: &quot;SHIELD!&quot;)[
     (if: $Vylinhealth is 15)[
@@ -346,26 +346,17 @@ tw-dialog {
     You push forward, drawing your sword and shield, ready to fight like you always do. You&#39;ve not run away from simple fights before, so why start now? Alkin and Kin&#39;eer seem to agree, pushing past the entrance and into the hallway. Dusk, Dawn, and Vylin all fall back, though. You think about getting them to join so you don&#39;t get split up, but the guards are onto you too fast. There&#39;s over a dozen of them and you get surrounded in the hallway instantly, all three of you back-to-back so you don&#39;t get flanked. Out of Alkin, Kin&#39;eer, and you, you&#39;re definitely the least experienced fighter. It&#39;s not your fault -- they&#39;ve been adventuring years longer than you have -- but you still feel like a definite weak link as three guards lock blades with you. Kin&#39;eer stabs a guard she&#39;s fighting as a spear glides across her armor, and you hear Alkin&#39;s war hammer crush into someone&#39;s bones, but all of you are still losing ground. Some of the guards in the back realize this and start chasing Dawn, Dusk, and Vylin into the woods, which leaves you three better off, but still not in a good place.
     Suddenly, you feel a small cut across the back of your forearm, and your hand feels numb. You&#39;ve been hit. Some of the guards have started to realize you&#39;re the weakest, and they&#39;re starting to focus you now that you&#39;re injured. Kin&#39;eer and Alkin are still handling their fights fine, and are even doing better now that they have less enemies on them, but you&#39;re overwhelmed. You don&#39;t know if you can just keep fighting, but you have to, right?
 -[[Keep fighting by yourself]]
--[[Fall back and try to get Kin&#39;eer and Alkin&#39;s help]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="16" name="Retreat and fight in the woods" tags="" position="1900,150" size="100,100">	You instantly start backing up outside the tower and into the tree-line. Dawn, Vylin, and Dusk are already behind you, seeming to have thought of the same thing. Kin&#39;eer and Alkin have pushed forward, wanting to take the fight inside. You hesitate, trying to keep Kin&#39;eer and Alkin from getting separated, but it&#39;s no use. The guards that were inside have rushed out and surrounded them. You could rush forward and help, but some guards have started chasing you, Dawn, Vylin, and Dusk, so you retreat to follow your original plan. Can&#39;t change your mind now, and besides, Kin&#39;eer and Alkin are both great warriors, they&#39;ll be fine.
+-[[Fall back and try to get Kin&#39;eer and Alkin&#39;s help]]</tw-passagedata><tw-passagedata pid="16" name="Retreat and fight in the woods" tags="" position="1900,150" size="100,100">	You instantly start backing up outside the tower and into the tree-line. Dawn, Vylin, and Dusk are already behind you, seeming to have thought of the same thing. Kin&#39;eer and Alkin have pushed forward, wanting to take the fight inside. You hesitate, trying to keep Kin&#39;eer and Alkin from getting separated, but it&#39;s no use. The guards that were inside have rushed out and surrounded them. You could rush forward and help, but some guards have started chasing you, Dawn, Vylin, and Dusk, so you retreat to follow your original plan. Can&#39;t change your mind now, and besides, Kin&#39;eer and Alkin are both great warriors, they&#39;ll be fine.
     The woods, though, aren&#39;t the easiest to navigate. You&#39;re stumbling through with Vylin, Dusk a little ways ahead, but Dawn has practically disappeared. You have a feeling she&#39;ll be fine, but that means that Dusk, Vylin, and you will need to figure out how to deal with these guards. You&#39;re a smaller group so you&#39;re at a disadvantage, but now with the trees it&#39;ll be much easier to not get surrounded. This might be the most even the fight gets, but you could also keep running in hopes that you can find somewhere better to fight.
 -[[Keep running]]
--[[Turn and fight now]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="17" name="Keep running" tags="" position="1800,300" size="100,100">	You keep running, following Dusk in front of you. You hear the footsteps of the guards behind you, but they&#39;re in full armor so they struggle to keep up. As you keep running you even think you hear one of them yelp in pain, but something else distracts you. You see a river, and suddenly know where you are. You passed this place to get to the wizard&#39;s tower, </tw-passagedata><tw-passagedata pid="18" name="Turn and fight now" tags="" position="2025,275" size="100,100">(set: $Larminjured to 1)
+-[[Turn and fight now]]</tw-passagedata><tw-passagedata pid="17" name="Keep running" tags="" position="1800,300" size="100,100">	You keep running, following Dusk in front of you. You hear the footsteps of the guards behind you, but they&#39;re in full armor so they struggle to keep up. As you keep running you even think you hear one of them yelp in pain, but something else distracts you. You see a river, and suddenly know where you are. You passed this place to get to the wizard&#39;s tower, </tw-passagedata><tw-passagedata pid="18" name="Turn and fight now" tags="" position="2025,275" size="100,100">(set: $Larminjured to 1)
 	Well, no use hesitating. You need to go help Kin&#39;eer and Alkin as soon as possible, too. You turn to fight, and Vylin follows your lead. Dusk keeps running, but when he notices you two stop he also joins the fight. Dawn is still nowhere in sight.
     You turned first, so you&#39;re the front line, which has never quite been your job before. Sure, you can hold yourself in a fight, but these are seven trained guards versus just you three. Sure, you use the trees to keep yourself from getting stabbed in the back, but these are no easy duels. You seem to always be fighting two or three guards at a time even as you backpedal. Dusk and Vylin take some guards themselves, but they don&#39;t seem to be doing much better. You get distracted worrying about them, and take a sword to the arm. It hurts, but it&#39;s your non-dominant hand, so you keep fighting because you have to. You strike down one guard, then another, chipping at them as you use the trees. It&#39;s hard, you&#39;re hurt, but eventually with the help of Dusk and Vylin&#39;s magic you win.
     At that moment, you turn and see Dawn behind you. She&#39;s neither hurt nor winded, having not participated in the fight.
     &quot;You all handled that well.&quot;
     You can&#39;t tell if that was sarcastic or not, but either way you&#39;re hurt and you know she could&#39;ve helped.
 -[[&quot;Maybe we would&#39;ve handled it better if you helped.&quot;]]
--[[Let it go. No use getting into an argument.]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="19" name="More information on Kin&#39;eer" tags="Extra-info" position="0,200" size="100,100">	Well, she&#39;s a tall, strong, and scary thirty-three year old woman. What else do you need to know about her? That&#39;s what you thought at first, because that&#39;s all she wants people to think of her. She was a general for the southern elf kingdom of Salendor, so she learned to come across as intimidating. You&#39;ve gotten to learn more about her, though, and you&#39;ve started to become suspicious about how well this actually describes her.
+-[[Let it go. No use getting into an argument.]]</tw-passagedata><tw-passagedata pid="19" name="More information on Kin&#39;eer" tags="Extra-info" position="0,200" size="100,100">	Well, she&#39;s a tall, strong, and scary thirty-three year old woman. What else do you need to know about her? That&#39;s what you thought at first, because that&#39;s all she wants people to think of her. She was a general for the southern elf kingdom of Salendor, so she learned to come across as intimidating. You&#39;ve gotten to learn more about her, though, and you&#39;ve started to become suspicious about how well this actually describes her.
     You&#39;ve caught her looking at little girls playing in the street with a longing in her eyes. You&#39;re pretty sure that growing up as a royal elf general didn&#39;t quite give her the freedom as a kid that she would have wished for, and as a general she&#39;s probably seen more bloodshed than most adventurers do in a lifetime.
     She&#39;s also a devotee of Athena, the goddess of war and wisdom. Kin&#39;eer goes out of her way to represent these two things, always thinking about what makes for the best strategy, and what makes for the most efficient way to win a fight. 
     At the end of the day you&#39;re just glad she protects you, even if sometimes that&#39;s by being the mother of the group that keeps track of your finances (which she calls &quot;simple logistics&quot;) or by telling you to get up out of bed in the morning when no sane human should be up in the morning.
@@ -512,9 +503,6 @@ tw-dialog {
     Kin&#39;eer nods, &quot;We won&#39;t be long, and all the guards are dealt with. They&#39;re a grown adult, they can handle themselves, even injured. Unless you think they should come and fight with us?&quot;
 -[[Go with them]]
 -[[Stay]]
-]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
 ]</tw-passagedata><tw-passagedata pid="25" name="Fall back and try to get Kin&#39;eer and Alkin&#39;s help" tags="You-hurt Tower" position="1625,250" size="100,100">	You&#39;re hurt and outclassed, plus Alkin and Kin&#39;eer are your martial specialists, so you definitely need their help. You start falling back, just doing the bare minimum with your injured arm to keep yourself safe. You feel your back press up into Kin&#39;eer&#39;s broad shoulder blades, and she seems to instantly recognize you need help. In a swift motion she steps back, spinning around you so that you can take her enemy and she can take all of yours. You follow her motion, and come face-to-face with two injured guards. Not an easy fight, but better than fighting three healthy ones. You and the guards fight sparingly, not committing to any large attacks or trying to push, for you both seem fairly even in skill. It&#39;s obvious that you&#39;re both hoping your allies will save you, but you know your allies well enough to know that they aren&#39;t losing this fight.
     Right as you think that, you see Alkin join your side, his enemies lying on the floor with bashed armor. You both push and defeat your enemies, again turning to help Kin&#39;eer but finding her enemies similarly felled.
     You sit down, sighing and immediately checking your wound. It could be worse, but it&#39;s also far from good. Kin&#39;eer is already kneeling by your side while Alkin checks the bodies.
@@ -522,17 +510,11 @@ tw-dialog {
     Alkin then pipes up, gesturing at you, &quot;And we&#39;re just going to leave them here, injured?&quot;
     Kin&#39;eer nods, &quot;We won&#39;t be long, and all the guards are dealt with. They&#39;re a grown adult, they can handle themselves, even injured. Unless you think they should come and fight with us?&quot;
 -[[Go with them]]
--[[Stay]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="26" name="Go with them" tags="You-hurt Tower" position="1550,375" size="100,100">	You try to stand, shaking your head, but you instantly go lightheaded and sit back down.
+-[[Stay]]</tw-passagedata><tw-passagedata pid="26" name="Go with them" tags="You-hurt Tower" position="1550,375" size="100,100">	You try to stand, shaking your head, but you instantly go lightheaded and sit back down.
     Kin&#39;eer looks up as if in prayer, and says with exasperation, &quot;Please, oh please tell me that wasn&#39;t you trying to come with us. Look, I trust your decisions most of the time, but *stay*.&quot;
     Alkin nods, agreeing, &quot;I&#39;m with Kin&#39;eer. I&#39;m sorry, but you&#39;re in no fighting condition. If it weren&#39;t for you, that last fight would&#39;ve gone worse, and now you deserve rest. You took a hit for us, so don&#39;t make it in vain.&quot;
 -[[Are you really going?]]
--[[Stay]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="27" name="Stay" tags="You-hurt Tower" position="1675,500" size="100,100">	Kin&#39;eer nods, &quot;Yes, good. Now, don&#39;t get in trouble for the love of Wisdom.&quot;
+-[[Stay]]</tw-passagedata><tw-passagedata pid="27" name="Stay" tags="You-hurt Tower" position="1675,500" size="100,100">	Kin&#39;eer nods, &quot;Yes, good. Now, don&#39;t get in trouble for the love of Wisdom.&quot;
     She stands, wiping the blood off her hand and turning to Alkin, who also nods at her before they both walk silently into the woods.
     ....
     ....
@@ -540,18 +522,12 @@ tw-dialog {
     Then you hear it again. And again. And again. It sounds like a weird shuffling sound, like someone dragging a body.
 -[[Ignore the sound]]
 -[[Check out the sound]]
--[[Leave and find your party]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="28" name="Are you really going?" tags="You-hurt" position="1425,375" size="100,100">	Kin&#39;eer and Alkin look at each other. Alkin shrugs and Kin&#39;eer sighs a deep, exasperated sigh.
+-[[Leave and find your party]]</tw-passagedata><tw-passagedata pid="28" name="Are you really going?" tags="You-hurt" position="1425,375" size="100,100">	Kin&#39;eer and Alkin look at each other. Alkin shrugs and Kin&#39;eer sighs a deep, exasperated sigh.
     &quot;Fine. But please for the love of Wisdom don&#39;t die.&quot;
     She helps you to your feet, and though you&#39;re still wobbly you have a strange feeling that you need to get away from this tower for a moment.
     The walk in the woods is easy, though, and Dawn, Dusk, and Vylin are easy enough to find. They even seem to have handled most of the guards themselves. There&#39;s still a few guards but Kin&#39;eer and Alkin are already rushing forward to help. None of them seem injured so you could probably just stay back... Then again, you could go and help in the already ending fight, even though you&#39;re injured. What&#39;s the worst that happens?
 -[[Help in the fight]]
--[[Stay back]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="29" name="Ignore the sound" tags="Tower" position="1725,650" size="100,100"></tw-passagedata><tw-passagedata pid="30" name="Check out the sound" tags="Tower" position="1825,575" size="100,100"></tw-passagedata><tw-passagedata pid="31" name="Leave and find your party" tags="You-hurt" position="1575,625" size="100,100">	Nope. One thousand times, nope. You get up no matter how lightheaded you are, and you walk away. You&#39;ve walked away from less threatening things, so this brings you absolutely no shame. How else are you supposed to survive adventuring? Surely not curiosity and surely not by ignoring weird sounds, so it&#39;s definitely time to leave.
+-[[Stay back]]</tw-passagedata><tw-passagedata pid="29" name="Ignore the sound" tags="Tower" position="1725,650" size="100,100"></tw-passagedata><tw-passagedata pid="30" name="Check out the sound" tags="Tower" position="1825,575" size="100,100"></tw-passagedata><tw-passagedata pid="31" name="Leave and find your party" tags="You-hurt" position="1575,625" size="100,100">	Nope. One thousand times, nope. You get up no matter how lightheaded you are, and you walk away. You&#39;ve walked away from less threatening things, so this brings you absolutely no shame. How else are you supposed to survive adventuring? Surely not curiosity and surely not by ignoring weird sounds, so it&#39;s definitely time to leave.
     Finding your party isn&#39;t even hard, the clash of steel on steel is plenty loud enough for you to follow, even though the fight is basically over once you get there. You watch the last guard go down to one of Dawn&#39;s arrows, and in that same moment your entire party looks at you. None of them seem injured, but you&#39;re trailing blood and Dusk looks worried.
     Dusk runs up to you, motioning for you to sit as he gets out his healing supplies and chastises, &quot;You! What are you doing here?! You&#39;re injured! Do you know how hard it is to heal a patient determined to put themselves in danger?! Just sit, sit, and give me that arm!&quot;
     You comply, head feeling foggy for some reason but it&#39;s going away pretty fast now.
@@ -576,10 +552,7 @@ tw-dialog {
 -[[Let Vylin go]]
 -[[Let Dusk go]]
 -[[Make Dawn go]]
--[[Go yourself]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="36" name="&quot;To fool people into opening it, thinking they disarmed the trapped door when they really didn&#39;t?&quot;" tags="Potion-get Tower" position="100,800" size="100,100">	Kin&#39;eer nods, &quot;That&#39;s what I would do. I bet that there&#39;s another secret entrance into the next room.&quot;
+-[[Go yourself]]</tw-passagedata><tw-passagedata pid="36" name="&quot;To fool people into opening it, thinking they disarmed the trapped door when they really didn&#39;t?&quot;" tags="Potion-get Tower" position="100,800" size="100,100">	Kin&#39;eer nods, &quot;That&#39;s what I would do. I bet that there&#39;s another secret entrance into the next room.&quot;
     Vylin sighs, &quot;So what you&#39;re saying is that we need to keep searching the room?&quot;
     Everyone pauses expectantly. That would seem to be the case.
     But before everyone splits, Dusk gets everyone&#39;s attention again, &quot;Wait. The mercenaries looted the room before we did. You think they found anything useful? Has anyone looted them yet?&quot;
@@ -596,10 +569,7 @@ tw-dialog {
 -[[Let Vylin go]]
 -[[Let Dusk go]]
 -[[Make Dawn go]]
--[[Go yourself]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="37" name="Let Alkin go" tags="Potion-get Tower" position="200,800" size="100,100">(set:$Items to $Items - (a: &quot;Potion&quot;))
+-[[Go yourself]]</tw-passagedata><tw-passagedata pid="37" name="Let Alkin go" tags="Potion-get Tower" position="200,800" size="100,100">(set:$Items to $Items - (a: &quot;Potion&quot;))
     Alkin proudly steps past Kin&#39;eer, uncorking the bottle as he says, &quot;You&#39;re not the only one who can take a hit and keep fighting, Kin&#39;eer. You need to learn to let people take battles for you more often. Consider it a free favor.&quot;
     He laughs at himself as he starts drinking the bottle, the rest of you backing up. He opens the door casually right as the last drop leaves the bottle, and right as the rest of you get far enough away.
     
@@ -656,10 +626,7 @@ tw-dialog {
 -[[Let Vylin go]]
 -[[Let Dusk go]]
 -[[Go yourself]]
--[[.... *Glare*....]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="42" name="Go yourself" tags="Potion-get Tower" position="200,900" size="100,100">    You step forward, taking the potion for yourself. You motion for the others to go back, far enough away that they won&#39;t get hurt if something bad happens. You take a deep breath as they do what you tell them to.... It&#39;s time to do this, but your hands are shaking. What if the potion doesn&#39;t help? What if it&#39;s not trapped, and you actually have to use the potion later? What if, what if, what if.... It&#39;s time to actually do this, no matter how scared you might be.
+-[[.... *Glare*....]]</tw-passagedata><tw-passagedata pid="42" name="Go yourself" tags="Potion-get Tower" position="200,900" size="100,100">    You step forward, taking the potion for yourself. You motion for the others to go back, far enough away that they won&#39;t get hurt if something bad happens. You take a deep breath as they do what you tell them to.... It&#39;s time to do this, but your hands are shaking. What if the potion doesn&#39;t help? What if it&#39;s not trapped, and you actually have to use the potion later? What if, what if, what if.... It&#39;s time to actually do this, no matter how scared you might be.
     -[[Drink the potion]]
     -[[Don&#39;t???]]</tw-passagedata><tw-passagedata pid="43" name=".... *Glare*...." tags="Potion-get Tower" position="100,1100" size="100,100">	&quot;.... Stop looking at me like that. I&#39;m not doing it.&quot;
     Dusk looks at you, shaking his head at you.
@@ -668,20 +635,14 @@ tw-dialog {
 -[[Let Vylin go]]
 -[[Let Dusk go]]
 -[[Go yourself]]
--[[Make Dawn go anyway]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="44" name="Make Dawn go anyway" tags="Potion-get Tower" position="100,1200" size="100,100">	Everyone is looking at you, and Dawn is glaring. She absolutely will not do this. Never. Won&#39;t. You should probably stop trying.
+-[[Make Dawn go anyway]]</tw-passagedata><tw-passagedata pid="44" name="Make Dawn go anyway" tags="Potion-get Tower" position="100,1200" size="100,100">	Everyone is looking at you, and Dawn is glaring. She absolutely will not do this. Never. Won&#39;t. You should probably stop trying.
     She growls, &quot;Ask me again, and I&#39;ll do something I&#39;ll regret.&quot;
  -[[Let Alkin go]]
 -[[Let Kin&#39;eer go]]
 -[[Let Vylin go]]
 -[[Let Dusk go]]
 -[[Go yourself]]
--[[Make. Dawn. Go.]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="45" name="Make. Dawn. Go." tags="Dawn-angry Tower" position="375,1000" size="100,100">
+-[[Make. Dawn. Go.]]</tw-passagedata><tw-passagedata pid="45" name="Make. Dawn. Go." tags="Dawn-angry Tower" position="375,1000" size="100,100">
     Dawn walks up to Alkin, anger in her eyes. Alkin, scared for his life, drops the potion and backs up. Dawn catches it in midair, and walks to the door. Before anyone knows what&#39;s happening, she drinks the potion and in the middle of the action, she kicks down the door.
     
     ***BOOM!!!***
@@ -709,10 +670,7 @@ tw-dialog {
     Everyone stares at you as you slowly sit up, your mind and body finally working. Dusk looks absolutely worn out as he sits on the floor next to you.
     He groans, &quot;Well, I&#39;m out of mana. Was it worth it?&quot;
 -[[Explain how you aren&#39;t an idiot-&gt;Idiot]]
--[[Accept you made the wrong choice-&gt;Idiot]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="48" name="Drink the potion" tags="Tower" position="350,850" size="100,100">(set:$Items to $Items - (a: &quot;Potion&quot;))
+-[[Accept you made the wrong choice-&gt;Idiot]]</tw-passagedata><tw-passagedata pid="48" name="Drink the potion" tags="Tower" position="350,850" size="100,100">(set:$Items to $Items - (a: &quot;Potion&quot;))
     You uncork the bottle and drink the potion, quickly just in case it doesn&#39;t last that long. It tastes like... water, really. Maybe slightly of iron? You don&#39;t focus too much on that, and instead just open the door when you finish the potion, throwing the bottle to the side.
     
     ***BOOM!!!***
@@ -745,10 +703,7 @@ tw-dialog {
     Kin&#39;eer nods, &quot;We all did. Dawn told us.&quot;
     Dusk sighs, &quot;Well, whatever. We have a choice though. Are we going through the secret passageway or the trapped one?&quot;
 -[[Secret passage-&gt;You&#39;re silly]]
--[[Trapped door-&gt;You&#39;re silly]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="53" name="You&#39;re silly" tags="Vylin-injured Dusk-tired Potion-get You-hurt Tower" position="375,1200" size="100,100">	Before you even open your mouth, Kin&#39;eer points at you accusingly, &quot;No. You stay down for a minute. You&#39;re obviously not in a state to be making decisions.&quot;
+-[[Trapped door-&gt;You&#39;re silly]]</tw-passagedata><tw-passagedata pid="53" name="You&#39;re silly" tags="Vylin-injured Dusk-tired Potion-get You-hurt Tower" position="375,1200" size="100,100">	Before you even open your mouth, Kin&#39;eer points at you accusingly, &quot;No. You stay down for a minute. You&#39;re obviously not in a state to be making decisions.&quot;
     She stands, and walks to the new hole in the wall.
     &quot;We have a new room to clear. Dusk, Vylin, stay here with them while they recover. Dawn, Alkin, you&#39;re with me.&quot;
     She goes into the next room, the trapped one, and too tired to argue you just lay back down onto the ground, resting while Dusk and Vylin keep guard.</tw-passagedata><tw-passagedata pid="54" name="Let Dusk Check the Potion" tags="Potion-get Vylin-injured Extra-info Tower" position="925,275" size="100,100">	Alkin takes out the potion, &quot;Ah, right! Nearly forgot!&quot;
@@ -793,19 +748,13 @@ tw-dialog {
     Alkin walks over to the wall, pressing the stones in the wall. After a few tries, his hand presses down on a stone that moves into the wall with a click. The rest of the stones in the wall start to move, then, and a secret passageway is revealed! Dusk claps happily at the success of his insight.
     You go to the entrance of the passage with the rest of your party, checking out the new way you can go.... It&#39;s pitch black in there. Kin&#39;eer wreathes her hand in magical blue flame, but even that seems to barely break open the dark. She&#39;s about to step forward when you have an idea.
 -[[Go to the room past the trapped door]]
--[[Continue down the secret passage]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="59" name="SHIELD(Vylininjured)" tags="Vylin-injured Tower" position="425,625" size="100,100">	You have a shield on your back, and barely manage to get it in front of you when the explosion goes off. You fly across the room and you feel fire engulf you. It hurts, definitely, but the shield mostly protects you.
+-[[Continue down the secret passage]]</tw-passagedata><tw-passagedata pid="59" name="SHIELD(Vylininjured)" tags="Vylin-injured Tower" position="425,625" size="100,100">	You have a shield on your back, and barely manage to get it in front of you when the explosion goes off. You fly across the room and you feel fire engulf you. It hurts, definitely, but the shield mostly protects you.
     You land hard, feeling your clothes on fire and your shield burning hot. You drop it, sit up, and start putting yourself out as your party starts working on getting all the fire in the room under control.
     But then you hear Dusk yell, &quot;DAWN, KIN&#39;EER! COME OVER HERE NOW!&quot;
     You look over and see Vylin lying down in a pool of blood. There&#39;s a large piece of wood lodged into his side, and his arm isn&#39;t fully healed either. Dawn instantly puts pressure on the wound and Kin&#39;eer inspects the wood. Both Kin&#39;eer and Dawn have cold, serious expressions on their face while Dusk looks like he&#39;s trying very hard not to panic. Alkin walks over to you, making sure you&#39;re okay, though he isn&#39;t really a healer. You tell him you feel fine, but really you&#39;re worried about Vylin....
     Alkin helps you to your feet as he tries to console you, &quot;Vylin will be okay. I&#39;ve seen both Kin&#39;eer and Dusk heal worse wounds than that, and that&#39;s when they weren&#39;t working together.... Come on, we can go check the next room, since it&#39;s hopefully not trapped anymore.&quot;
 -[[Go check the next room]]
 -[[Stay in this room]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]
 (set: $Vylinhealth to 1)
 (set: $Youhealth to 10)</tw-passagedata><tw-passagedata pid="60" name="MAGIC!" tags="Tower" position="625,525" size="100,100">	You cast a spell that you remember Dusk teaching you a while ago. A simple shield spell, but you try to use it to contain the explosion so it doesn&#39;t spread. You have your shield on your back, but that wouldn&#39;t protect anyone else, and they&#39;re too close to the explosion to be able to shield themselves.
     You see the glint of your magic cover the air in front of you, and not a millisecond later you see the air swell with fire. The strain on the part of your mind that focuses on magic grows, but you&#39;ve cast spells like this before. It just requires complete concentration.... A flick of flame breaks through the shield, and fear stabs at your mind.
@@ -822,9 +771,6 @@ tw-dialog {
     You go to the entrance of the passage with the rest of your party, checking out the new way you can go.... It&#39;s pitch black in there. Kin&#39;eer wreathes her hand in magical blue flame, but even that seems to barely break open the dark. She&#39;s about to step forward when you have an idea.
 -[[Go to the room past the trapped door]]
 -[[Continue down the secret passage]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]
 (set: $Youhealth to 12)
     ]
     (else:)[
@@ -839,9 +785,6 @@ tw-dialog {
     You go to the entrance of the passage with the rest of your party, checking out the new way you can go.... It&#39;s pitch black in there. Kin&#39;eer wreathes her hand in magical blue flame, but even that seems to barely break open the dark. She&#39;s about to step forward when you have an idea.
 -[[Go to the room past the trapped door]]
 -[[Continue down the secret passage]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]
     ]</tw-passagedata><tw-passagedata pid="61" name="MAGIC(Vylininjured)" tags="Vylin-injured Tower" position="625,625" size="100,100">	You cast a spell that you remember Dusk teaching you a while ago. A simple shield spell, but you try to use it to contain the explosion so it doesn&#39;t spread. You have your shield on your back, but that wouldn&#39;t protect anyone else, and they&#39;re too close to the explosion to be able to shield themselves.
     You see the glint of your magic cover the air in front of you, and not a millisecond later you see the air swell with fire. The strain on the part of your mind that focuses on magic grows, but you&#39;ve cast spells like this before. It just requires complete concentration.... A flick of flame breaks through the shield, and fear stabs at your mind.
     (if: (random: 1,20) &lt;= 10)[
@@ -852,9 +795,6 @@ tw-dialog {
     Alkin helps you to your feet as he tries to console you, &quot;Vylin will be okay. I&#39;ve seen both Kin&#39;eer and Dusk heal worse wounds than that, and that&#39;s when they weren&#39;t working together.... Come on, we can go check the next room, since it&#39;s hopefully not trapped anymore.&quot;
 -[[Go check the next room]]
 -[[Stay in this room]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]
 (set: $Vylinhealth to 1)
 (set: $Youhealth to 10)
     ]
@@ -870,9 +810,6 @@ tw-dialog {
     You go to the entrance of the passage with the rest of your party, checking out the new way you can go.... It&#39;s pitch black in there. Kin&#39;eer wreathes her hand in magical blue flame, but even that seems to barely break open the dark. She&#39;s about to step forward when you have an idea.
 -[[Go to the room past the trapped door]]
 -[[Continue down the secret passage]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]
     ]</tw-passagedata><tw-passagedata pid="62" name="Go to the room past the trapped door" tags="Tower" position="650,750" size="100,100">	You hold your hand out to stop her, explaining that it might be a better idea to keep going to the room past the trapped door. Kin&#39;eer raises her eyebrow, but considers it.
     Vylin actually nods, supporting you, &quot;Wait, $Player has a point. That trap was pretty powerful, but most of us were pretty far back when it went off. Whatever lies past that door may expect us to be more hurt than we are. That&#39;s an advantage.&quot;
     The rest of the party pauses, but Kin&#39;eer seems the most hesitant.
@@ -883,10 +820,7 @@ tw-dialog {
     Dusk pauses, but relents, &quot;Fine. But only if everyone agrees.&quot;
     Everyone nods their head, all except for you.
 -[[Agree with Dawn]]
--[[Swap with Vylin]]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]</tw-passagedata><tw-passagedata pid="63" name="Continue down the secret passage" tags="Secret-passage" position="1200,700" size="100,100">	Kin&#39;eer&#39;s blue light leads the way down the secret passage, and you&#39;re suddenly very sure that this is a dangerous place to be. You&#39;re not the only one, it seems. Dawn is in the back of the group, fox ears laying flat against her head as she looks around suspiciously.
+-[[Swap with Vylin]]</tw-passagedata><tw-passagedata pid="63" name="Continue down the secret passage" tags="Secret-passage" position="1200,700" size="100,100">	Kin&#39;eer&#39;s blue light leads the way down the secret passage, and you&#39;re suddenly very sure that this is a dangerous place to be. You&#39;re not the only one, it seems. Dawn is in the back of the group, fox ears laying flat against her head as she looks around suspiciously.
     Vylin slows down to check on her, and she responds loud enough for the party to hear, &quot;Something is here with us, and I can&#39;t see or hear as well as I should be able to. This feels like a trap.&quot;
     Kin&#39;eer starts to slow down, nonverbally agreeing. Dusk tries to cast his own light spell, but it falls as flat as Kin&#39;eer&#39;s.
         (if: (random: 1,20) &lt;= 10)[
@@ -933,9 +867,6 @@ He still smiles, even though he instantly sees through your lie.
 ]
 -(Link-goto: &quot;Ask Dusk to heal Alkin&quot;)[
 ]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
-]
 (hide: ?3)
 ]]]]
 |2&gt;[(link: &quot;-\&quot;Yeah...\&quot;&quot;)[
@@ -964,9 +895,6 @@ He still smiles, even though he instantly sees through your lie.
 -(Link-goto: &quot;Let Dusk heal you&quot;)[
 ]
 -(Link-goto: &quot;Ask Dusk to heal Alkin&quot;)[
-]
--(Link-rerun: &quot;Inventory&quot;)[
-(display: &quot;Inventory screen&quot;)
 ]
 (hide: ?5)
 ]]]]
@@ -1337,30 +1265,38 @@ He still smiles, even though he instantly sees through your lie.
     ]]
     (set: $Youhealth to (min: $Youhealth+5, 15))(set: $Kinhealth to (min: $Kinhealth+5, 40))(set: $Alkinhealth to (min:$Alkinhealth+5,30))(set: $Vylinhealth to (min: $Vylinhealth+5, 15))(set: $Duskhealth to (min: $Duskhealth+5, 20))(set: $Dawnhealth to (min: $Dawnhealth+5, 20))
     (hide: ?17)
-    (hide: ?14)</tw-passagedata><tw-passagedata pid="79" name="Inventory screen" tags="" position="100,1500" size="100,100">(dialog: [{
-&lt;div class=&quot;inv-title&quot;&gt;Inventory&lt;/div&gt;
-&lt;div class=&quot;inv-items&quot;&gt;(print: (joined: &quot;, &quot;, ...$Items))&lt;/div&gt;
-&lt;div class=&quot;body-model&quot; title=&quot;Your body. Red means injured, dark red means badly injured.&quot;&gt;
-&lt;span class=&quot;bm-side bm-side-right&quot;&gt;R&lt;/span&gt;
-&lt;span class=&quot;bm-side bm-side-left&quot;&gt;L&lt;/span&gt;
-&lt;span class=&quot;bm-head&quot;&gt;&lt;/span&gt;
-&lt;span class=&quot;bm-torso&quot;&gt;&lt;/span&gt;
+    (hide: ?14)</tw-passagedata><tw-passagedata pid="79" name="Party stats screen" tags="" position="100,1500" size="100,100">(unless: $Party is an array)[(set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))]
+(dialog: [{
+&lt;div class=&quot;ps-title&quot;&gt;Party stats&lt;/div&gt;
+&lt;div class=&quot;ps-section&quot;&gt;(if: $Player is a string and $Player is not &quot;&quot;)[(print: $Player)](else:)[You]&lt;/div&gt;
+&lt;div class=&quot;ps-you&quot;&gt;
+&lt;div class=&quot;body-model&quot; title=&quot;Red means injured, striped dark red means badly injured.&quot;&gt;
+&lt;span class=&quot;bm-side bm-side-right&quot;&gt;R&lt;/span&gt;&lt;span class=&quot;bm-side bm-side-left&quot;&gt;L&lt;/span&gt;&lt;span class=&quot;bm-head&quot;&gt;&lt;/span&gt;&lt;span class=&quot;bm-torso&quot;&gt;&lt;/span&gt;
 (if: $Rarminjured is 2)[&lt;span class=&quot;bm-limb bm-rarm bm-bad&quot;&gt;&lt;/span&gt;](else-if: $Rarminjured is 1)[&lt;span class=&quot;bm-limb bm-rarm bm-hurt&quot;&gt;&lt;/span&gt;](else:)[&lt;span class=&quot;bm-limb bm-rarm&quot;&gt;&lt;/span&gt;]
 (if: $Larminjured is 2)[&lt;span class=&quot;bm-limb bm-larm bm-bad&quot;&gt;&lt;/span&gt;](else-if: $Larminjured is 1)[&lt;span class=&quot;bm-limb bm-larm bm-hurt&quot;&gt;&lt;/span&gt;](else:)[&lt;span class=&quot;bm-limb bm-larm&quot;&gt;&lt;/span&gt;]
 (if: $Rleginjured is 2)[&lt;span class=&quot;bm-limb bm-rleg bm-bad&quot;&gt;&lt;/span&gt;](else-if: $Rleginjured is 1)[&lt;span class=&quot;bm-limb bm-rleg bm-hurt&quot;&gt;&lt;/span&gt;](else:)[&lt;span class=&quot;bm-limb bm-rleg&quot;&gt;&lt;/span&gt;]
 (if: $Lleginjured is 2)[&lt;span class=&quot;bm-limb bm-lleg bm-bad&quot;&gt;&lt;/span&gt;](else-if: $Lleginjured is 1)[&lt;span class=&quot;bm-limb bm-lleg bm-hurt&quot;&gt;&lt;/span&gt;](else:)[&lt;span class=&quot;bm-limb bm-lleg&quot;&gt;&lt;/span&gt;]
 &lt;/div&gt;
-&lt;div class=&quot;inv-status&quot;&gt;
+&lt;div class=&quot;ps-you-info&quot;&gt;
+&lt;div class=&quot;ps-row&quot;&gt;&lt;span class=&quot;ps-name&quot;&gt;Health&lt;/span&gt;&lt;span class=&quot;hp-bar&quot;&gt;(css: &quot;width:&quot; + (str: (max: 0, (min: 100, (round: $Youhealth * 100 / 15)))) + &quot;%;background:&quot; + (cond: $Youhealth * 2 &gt; 15, &quot;#7fb069&quot;, $Youhealth * 4 &gt; 15, &quot;#e0a43a&quot;, &quot;#d9473a&quot;))[ ]&lt;/span&gt;&lt;span class=&quot;ps-hp&quot;&gt;(print: (max: 0, $Youhealth))/15&lt;/span&gt;&lt;/div&gt;
 (if: $Rarminjured is 2)[&lt;div class=&quot;bm-bad-text&quot;&gt;Right arm: badly injured&lt;/div&gt;](else-if: $Rarminjured is 1)[&lt;div class=&quot;bm-hurt-text&quot;&gt;Right arm: injured&lt;/div&gt;]
 (if: $Larminjured is 2)[&lt;div class=&quot;bm-bad-text&quot;&gt;Left arm: badly injured&lt;/div&gt;](else-if: $Larminjured is 1)[&lt;div class=&quot;bm-hurt-text&quot;&gt;Left arm: injured&lt;/div&gt;]
 (if: $Rleginjured is 2)[&lt;div class=&quot;bm-bad-text&quot;&gt;Right leg: badly injured&lt;/div&gt;](else-if: $Rleginjured is 1)[&lt;div class=&quot;bm-hurt-text&quot;&gt;Right leg: injured&lt;/div&gt;]
 (if: $Lleginjured is 2)[&lt;div class=&quot;bm-bad-text&quot;&gt;Left leg: badly injured&lt;/div&gt;](else-if: $Lleginjured is 1)[&lt;div class=&quot;bm-hurt-text&quot;&gt;Left leg: injured&lt;/div&gt;]
-(if: $Rarminjured is 0 and $Larminjured is 0 and $Rleginjured is 0 and $Lleginjured is 0)[&lt;div&gt;No injuries.&lt;/div&gt;]
-&lt;/div&gt;
+(if: $Rarminjured is 0 and $Larminjured is 0 and $Rleginjured is 0 and $Lleginjured is 0)[&lt;div class=&quot;ps-ok&quot;&gt;No injuries.&lt;/div&gt;]
+&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ps-section&quot;&gt;Party&lt;/div&gt;
+(if: $Party contains &quot;Kin&#39;eer&quot;)[&lt;div class=&quot;ps-row&quot;&gt;&lt;span class=&quot;ps-name&quot;&gt;Kin&#39;eer &lt;span class=&quot;ps-role&quot;&gt;paladin&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;hp-bar&quot;&gt;(css: &quot;width:&quot; + (str: (max: 0, (min: 100, (round: $Kinhealth * 100 / 40)))) + &quot;%;background:&quot; + (cond: $Kinhealth * 2 &gt; 40, &quot;#7fb069&quot;, $Kinhealth * 4 &gt; 40, &quot;#e0a43a&quot;, &quot;#d9473a&quot;))[ ]&lt;/span&gt;&lt;span class=&quot;ps-hp&quot;&gt;(print: (max: 0, $Kinhealth))/40&lt;/span&gt;&lt;/div&gt;]
+(if: $Party contains &quot;Alkin&quot;)[&lt;div class=&quot;ps-row&quot;&gt;&lt;span class=&quot;ps-name&quot;&gt;Alkin &lt;span class=&quot;ps-role&quot;&gt;warrior&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;hp-bar&quot;&gt;(css: &quot;width:&quot; + (str: (max: 0, (min: 100, (round: $Alkinhealth * 100 / 30)))) + &quot;%;background:&quot; + (cond: $Alkinhealth * 2 &gt; 30, &quot;#7fb069&quot;, $Alkinhealth * 4 &gt; 30, &quot;#e0a43a&quot;, &quot;#d9473a&quot;))[ ]&lt;/span&gt;&lt;span class=&quot;ps-hp&quot;&gt;(print: (max: 0, $Alkinhealth))/30&lt;/span&gt;&lt;/div&gt;]
+(if: $Party contains &quot;Dusk&quot;)[&lt;div class=&quot;ps-row&quot;&gt;&lt;span class=&quot;ps-name&quot;&gt;Dusk &lt;span class=&quot;ps-role&quot;&gt;sorcerer&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;hp-bar&quot;&gt;(css: &quot;width:&quot; + (str: (max: 0, (min: 100, (round: $Duskhealth * 100 / 20)))) + &quot;%;background:&quot; + (cond: $Duskhealth * 2 &gt; 20, &quot;#7fb069&quot;, $Duskhealth * 4 &gt; 20, &quot;#e0a43a&quot;, &quot;#d9473a&quot;))[ ]&lt;/span&gt;&lt;span class=&quot;ps-hp&quot;&gt;(print: (max: 0, $Duskhealth))/20&lt;/span&gt;&lt;/div&gt;]
+(if: $Party contains &quot;Dawn&quot;)[&lt;div class=&quot;ps-row&quot;&gt;&lt;span class=&quot;ps-name&quot;&gt;Dawn &lt;span class=&quot;ps-role&quot;&gt;ranger&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;hp-bar&quot;&gt;(css: &quot;width:&quot; + (str: (max: 0, (min: 100, (round: $Dawnhealth * 100 / 20)))) + &quot;%;background:&quot; + (cond: $Dawnhealth * 2 &gt; 20, &quot;#7fb069&quot;, $Dawnhealth * 4 &gt; 20, &quot;#e0a43a&quot;, &quot;#d9473a&quot;))[ ]&lt;/span&gt;&lt;span class=&quot;ps-hp&quot;&gt;(print: (max: 0, $Dawnhealth))/20&lt;/span&gt;&lt;/div&gt;]
+(if: $Party contains &quot;Vylin&quot;)[&lt;div class=&quot;ps-row&quot;&gt;&lt;span class=&quot;ps-name&quot;&gt;Vylin &lt;span class=&quot;ps-role&quot;&gt;bard&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;hp-bar&quot;&gt;(css: &quot;width:&quot; + (str: (max: 0, (min: 100, (round: $Vylinhealth * 100 / 15)))) + &quot;%;background:&quot; + (cond: $Vylinhealth * 2 &gt; 15, &quot;#7fb069&quot;, $Vylinhealth * 4 &gt; 15, &quot;#e0a43a&quot;, &quot;#d9473a&quot;))[ ]&lt;/span&gt;&lt;span class=&quot;ps-hp&quot;&gt;(print: (max: 0, $Vylinhealth))/15&lt;/span&gt;&lt;/div&gt;]
+&lt;div class=&quot;ps-section&quot;&gt;Items&lt;/div&gt;
+&lt;div class=&quot;ps-items&quot;&gt;(if: $Items is an array and $Items&#39;s length &gt; 0)[(print: (joined: &quot;, &quot;, ...$Items))](else:)[Nothing.]&lt;/div&gt;
 }], &quot;Close&quot;)</tw-passagedata><tw-passagedata pid="80" name="Rest recovery" tags="" position="225,1500" size="100,100">(if: $Larminjured is 1)[(set: $Larminjured to 0)]
 (if: $Rarminjured is 1)[(set: $Rarminjured to 0)]
 (if: $Lleginjured is 1)[(set: $Lleginjured to 0)]
-(if: $Rleginjured is 1)[(set: $Rleginjured to 0)]</tw-passagedata></tw-storydata>
+(if: $Rleginjured is 1)[(set: $Rleginjured to 0)]</tw-passagedata><tw-passagedata pid="81" name="Party stats button" tags="header" position="350,1500" size="100,100">{&lt;div class=&quot;party-stats-button&quot;&gt;(link-rerun: &quot;Party stats&quot;)[(display: &quot;Party stats screen&quot;)]&lt;/div&gt;}</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim

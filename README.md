@@ -16,7 +16,12 @@ To change a passage's background, add or remove those tags on it in Twine. Untag
 Edit the story in Twine, publish it to a file, and save that file over `index.html`.
 To bring this version into Twine, use Library → Import and choose `index.html`.
 
-## Injuries and the Inventory
-Clicking **Inventory** shows the `Inventory screen` passage: your items plus a body model that highlights injured limbs.
-`$Larminjured`, `$Rarminjured`, `$Lleginjured`, `$Rleginjured` use **0** = fine, **1** = injured, **2** = badly injured.
-Resting (the `Rest recovery` passage, run when you leave camp) heals 1s but not 2s. A full heal from Dusk sets the limb back to 0.
+## Party stats
+A **Party stats** button sits in the top-right corner of every passage (from the `header`-tagged passage `Party stats button`).
+It opens the `Party stats screen` passage: your name, health and injuries (body model), each party member's health, and your items.
+Friendship values and `$Loopnumber` are deliberately not shown.
+
+- `$Party` lists who is in the party (set in `Adventure start`). To have someone leave or return: `(set: $Party to $Party - (a: "Dawn"))` / `+ (a: "Dawn")`.
+- Health bars use `$Youhealth` (max 15), `$Kinhealth` (40), `$Alkinhealth` (30), `$Duskhealth` (20), `$Dawnhealth` (20), `$Vylinhealth` (15).
+- `$Larminjured`, `$Rarminjured`, `$Lleginjured`, `$Rleginjured` use **0** = fine, **1** = injured, **2** = badly injured.
+  Resting (the `Rest recovery` passage, run when you leave camp) heals 1s but not 2s. A full heal from Dusk sets the limb back to 0.
