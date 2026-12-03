@@ -985,7 +985,7 @@ He still smiles, even though he instantly sees through your lie.
         ]]
         (hide: ?2)
         (set:$Duskfriend to $Duskfriend + 2)
-        ]]
+        ]]]
         |2&gt;[(link: &quot;-Stay far back&quot;)[
                 Dusk in next to you, breathing hard, and he shakes his head, &quot;I&#39;m sorry, $Player, you&#39;ll need to wait. I used all my magic on those last two spells. You should be able to survive until our next safe spot, right?&quot;
         You nod, and Dusk gives you a placating smile.
@@ -1018,12 +1018,12 @@ He still smiles, even though he instantly sees through your lie.
         (go-to: &quot;Rest&quot;)
         ]
         ]
-        (hide:?4)]
+        (hide:?4)]]
         (hide: ?1)
         ]]
-    ]]]
+    ]]
     (else:)[
-        That seems easy enough, when it comes down to it. That strange creature wants to get at him, you want to stop the creature. It&#39;s a simple, defensinve fight, even if it&#39;s in the dark. You use your sword (if: $Larminjured = 1)[,though your shield lies limp at your side in your injured arm,](else:)[and shield] to defend Dusk as he asked. You&#39;re sure he&#39;ll appreshiate it, even if it wasn&#39;t the defender he asked for.
+        That seems easy enough, when it comes down to it. That strange creature wants to get at him, you want to stop the creature. It&#39;s a simple, defensinve fight, even if it&#39;s in the dark. You use your sword (if: $Larminjured is 1)[,though your shield lies limp at your side in your injured arm,](else:)[and shield] to defend Dusk as he asked. You&#39;re sure he&#39;ll appreshiate it, even if it wasn&#39;t the defender he asked for.
         The creature lunges at you again and again, but your focus is singlular and unbreakable. You&#39;ve come a long way since joining this party, and you&#39;re sure Kin&#39;eer would be very proud of your swordplay.
         It tries to get around you, but with its newfound focus, Kin&#39;eer is able to catch a breather, and attacks the creature from behind. It screams, high and shrill, but you don&#39;t let your guard down, refusing to think that this fight is over already. An arrow from Dawn imbeds itself into the figure, Kin&#39;eer attacks it again, and with its last twitching movments, it slashes up at your face. You lean back, barely doging, and you reply with your sword to where you aproximate its chest is.
         Dusk finishes his spell in the same moment, and the room explodes in light. If the creature was screaming before, it&#39;s hard to describe what it&#39;s doing now. The noise grows louder, more violent, more pained, and more ear-piercing. It lashes out again, apparently not as close to death as you expected, despite the arrow in it and the two hits from Kin&#39;eer.
@@ -1045,7 +1045,7 @@ He still smiles, even though he instantly sees through your lie.
        You hear Kin&#39;eer bash into something in front of you, and the party stops in its tracks. There&#39;s a solid metal door that looks like it could take enough of a beating to hide behind safely. Kin&#39;eer bashes her shoulder into it once, twice, three times. It doesn&#39;t budge. It&#39;s securly closed, tight and you hope not locked.
         (link: &quot;-Open the door&quot;)[
         (go-to: &quot;Room 3&quot;)]
-        ]]]
+        ]]
         |3&gt;[(link: &quot;-\&quot;We should rest here.\&quot;&quot;)[
         Everyone raises their eyebrows at you, confused, but then Vylin pitches in, &quot;Actually, I think they might be right. Dusk&#39;s light spell is here, and I know you all can see fine in the dark but Alkin and I were struggling. If we&#39;re going to rest, I&#39;d like to do it here.&quot;
         Dusk seems suspicous of this logic, &quot;Are you sure? If another one of these creatures-&quot;
@@ -1068,7 +1068,7 @@ He still smiles, even though he instantly sees through your lie.
         ]]
         (hide: ?2)
         (set:$Duskfriend to $Duskfriend + 2)
-        ]]
+        ]]]
         |2&gt;[(link: &quot;-Stay far back&quot;)[
         Dawn joins the group around you, checking the body of the Void, &quot;Let&#39;s just hope there aren&#39;t more of those. That spell of yours, Dusk, is making it much easier to see that this place is... not good.&quot;
         All of you look around, finally taking account of your surroundings after Dusk cast that more powerful light spell during the fight. This secret passageway is damp, dark, cramped, and a thousand other adjectives you don&#39;t feel like listing. What this really means is that you should probably keep going, and soon before any more of the Voids crawl up through the many cracks you can see in the walls. The only question is: where?
@@ -1102,7 +1102,7 @@ He still smiles, even though he instantly sees through your lie.
         (go-to: &quot;Rest&quot;)
         ]
         ]
-        (hide:?4)]
+        (hide:?4)]]
         (hide: ?1)
         ]]
     ]
@@ -1112,19 +1112,19 @@ He still smiles, even though he instantly sees through your lie.
     You hear a voice, deep and powerful, &quot;You did well. Short as a candle or as total as a wildfire, it always ends here.&quot;
     You look to the voice, but no one is there. You understand that there can&#39;t be anyone else here, for there&#39;s no way in or out of this room. Every way you look, the room is walls, windows, and fading dark as you grow more accustomed to the place....
     The voice laughs, &quot;Do not fear. There may be no way out of this room, but &#39;out&#39; is not the only way to leave. I will send you &#39;back&#39;.&quot;
-    (if: $Loopnumber = 1)[
+    (if: $Loopnumber is 1)[
     You don&#39;t know what he means. You don&#39;t know where you are. You barely know who you are. One thing that you know is that this voice is your enemy, and that you do not want to be here.
     You reach for a weapon you don&#39;t have, and your mind shatters like a mosaic of possibilities.
     (link: &quot;-Go back?&quot;)[
     (Go-to: &quot;Adventure start&quot;)
     ]]
-    (if: $Loopnumber = 2)[
+    (if: $Loopnumber is 2)[
     You&#39;ve heard that before. You&#39;ve heard all of this before! You know it, you know it, you know it, but WHY?! You head feels swollen, full, about to burst, and a thousand other things. Simply, you feel like death.
     You fumble for a weapon you do not have, and your mind explodes like a dead, disseased animal.
     (link: &quot;-Go back?&quot;)[
     (go-to: &quot;Adventure start&quot;)
     ]]
-    (if: $Loopnumber = 3)[
+    (if: $Loopnumber &gt;= 3)[
     Back? You remember. The wizard tower, the fights, the pain, the fear, the adventure. FLashes of it but never the whole picture. You reach for a weapon you don&#39;t have, and it&#39;s dissapearence doesn&#39;t even surprize you for some reason. You know that you have no choice in what&#39;s aboout to happen.
     (link: &quot;-Go back.&quot;)[
     (go-to: &quot;Adventure start&quot;)
