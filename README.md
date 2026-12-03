@@ -29,7 +29,11 @@ Friendship values and `$Loopnumber` are deliberately not shown.
 ## Story variables added for Chapter 1
 - `$Gold`: the party's money (starts at 10). Shown in Party stats; spent and earned at the Merchant.
 - `$Poisoned`: 1 while the player is poisoned (the hallway cut). The `header` passage `Poison` takes 1 HP per passage (never below 1) until someone cures it.
-- `$Secretfound`: 1 once the party knows about the secret passage, so the explosion scenes don't "discover" it twice.
+- `$Route`: `"lock"` if Dawn picked the front door (mercenaries inside), `"break"` if Kin'eer broke it (guards). Shared passages use it to say "guards" or "mercenaries".
+- `$Metvoid`: 1 once the party has seen one of the creatures (or its body), so later passages can say "another one" instead of describing a first sighting.
+- `$Trapknown`: 1 once the party knows the door past the first room is trapped.
+- `$Vylinsling`: 1 on the route where Vylin's arm is in a sling.
+- `$Secretfound`: 1 once the party knows about the secret passage, so the explosion scenes don't "discover" it twice. (With `$Metvoid`, they also say *how* it was found.)
 - `$Room3way`: how the player reached Room 3 (`chased`, `passage`, `stairs`, `roped`, `dropped`, `rescue`, `fell`, `split-below`, `split-above`); Room 3's text depends on it.
 - `$Fallen`, `$Abovegroup`, `$Alone`: who fell through the false floor, who was with you when you fell, and whether you went on to the Merchant alone.
 - `$Loopnumber`: which life the player is on (1 until they die). It only goes up when the player picks "Go back" in `Death`, so visiting `Adventure start` from "Reminisce on your party" doesn't count. Use `(if: $Loopnumber is 1)[...](else:)[...]` for text that should change once the player has died.
@@ -42,3 +46,6 @@ The background music is started by the Story JavaScript (Story → Details → J
 It loops for the whole story, never restarts when you change passages, and resumes where it left off after a page reload.
 Browsers don't allow sound until the player clicks or presses a key, so it begins on the first click.
 The **Mute** button silences it without stopping it, and the choice is remembered on that browser.
+
+## Writing for more than one path
+Many passages can be reached from different routes. Before mentioning something that only happens on some routes, wrap it in a check on the variables above, e.g. `(if: $Route is "break")[guards](else:)[mercenaries]`.
