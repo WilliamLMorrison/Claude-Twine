@@ -141,17 +141,26 @@ tw-dialog {
 .bm-hurt-text { color: #ff8a7a; }
 .bm-bad-text  { color: #ff5a4a; font-weight: 600; }
 
-/* ---------- Party stats button (top-right, on every passage) ---------- */
-.party-stats-button { position: fixed; top: 14px; right: 14px; z-index: 50; }
-.party-stats-button tw-link {
-  display: inline-block; padding: .3em .9em; font-size: 1.05rem;
+/* ---------- Top-right controls (Party stats + Mute), on every passage ---------- */
+tw-story { padding-top: max(4vh, 68px); }
+.top-controls { position: fixed; top: 14px; right: 14px; z-index: 50; display: flex; gap: 8px; }
+.top-controls tw-link, .music-toggle {
+  display: inline-block; padding: .3em .9em; font: 600 1.05rem "EB Garamond", Garamond, Georgia, serif;
+  color: #e9c47a; cursor: pointer;
   background: rgba(14, 18, 30, 0.92); border: 1px solid rgba(233, 196, 122, 0.6);
   border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.5);
 }
-.party-stats-button tw-link:hover { border-color: #ffe1a3; }
+.top-controls tw-link:hover, .music-toggle:hover { border-color: #ffe1a3; color: #ffe1a3; }
+.music-toggle[aria-pressed="true"] { color: #a89f8a; border-color: rgba(168, 159, 138, 0.6); }
 
 /* ---------- Party stats popup ---------- */
-tw-dialog { max-width: 34em; }
+/* Popup sizing: never taller or wider than the screen; Close always visible */
+tw-dialog {
+  box-sizing: border-box; width: 34em; max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+  overflow-y: auto; font-size: 1.05rem; padding: 1.4em 1.8em 0;
+}
+tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: rgba(14, 18, 30, 0.97); }
 .ps-title { font-weight: 600; color: #ffcf8a; font-size: 1.3em; letter-spacing: .03em; }
 .ps-section { margin-top: .7em; padding-bottom: .1em; font-weight: 600; color: #e9c47a;
   border-bottom: 1px solid rgba(233, 196, 122, 0.25); }
@@ -167,6 +176,27 @@ tw-dialog { max-width: 34em; }
 .ps-hp { flex: 0 0 3.5em; text-align: right; font-variant-numeric: tabular-nums; }
 .ps-ok { color: #a9c98f; }
 .ps-alone { color: #a89f8a; font-style: italic; }
+
+/* ---------- Small screens (keep these last so they win) ---------- */
+@media (max-height: 760px) {
+  tw-dialog { font-size: .95rem; padding-top: 1em; }
+  .ps-you .body-model { zoom: .75; }
+  .ps-section { margin-top: .45em; }
+  .ps-row { margin: .1em 0; }
+}
+@media (max-width: 520px) {
+  tw-dialog { padding: 1em 1.1em 0; }
+  .ps-you { flex-direction: column; align-items: stretch; gap: 0; }
+  .ps-you .body-model { margin: 0 auto; zoom: .8; }
+  .ps-name { flex-basis: 6.2em; }
+  .top-controls { top: 8px; right: 8px; gap: 6px; }
+  .top-controls tw-link, .music-toggle { font-size: .95rem; padding: .25em .7em; }
+}
+/* Phones: Harlowe puts its undo/redo arrows above the story here, at a huge size */
+@media (max-width: 575px) {
+  tw-sidebar { flex-direction: row; justify-content: flex-start; gap: 1em; }
+  tw-sidebar tw-icon { font-size: 28px; line-height: 1.2; margin: 0; }
+}
 </style><script role="script" id="twine-user-script" type="text/twine-javascript">/* Load the scene backgrounds up front so they don't pop in mid-scene. */
 ["assets/Background2.png", "assets/Background3.png"].forEach(function (src) {
   new Image().src = src;
@@ -236,6 +266,33 @@ tw-dialog { max-width: 34em; }
   }
   ["pointerdown", "keydown", "touchstart"].forEach(function (e) { document.addEventListener(e, start, true); });
   start();
+})();
+
+
+/* Mute button (in the "Party stats button" header passage). Muting keeps the
+   music running silently, so unmuting carries on from the same spot. The
+   choice is remembered between visits. */
+(function () {
+  var music = window.storyMusic;
+  if (!music) return;
+  music.muted = localStorage.getItem("storyMusicMuted") === "1";
+  function sync() {
+    document.querySelectorAll(".music-toggle").forEach(function (b) {
+      var label = music.muted ? "Unmute" : "Mute";
+      if (b.textContent !== label) b.textContent = label;
+      b.setAttribute("aria-pressed", music.muted ? "true" : "false");
+      b.setAttribute("aria-label", music.muted ? "Unmute music" : "Mute music");
+    });
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".music-toggle")) return;
+    music.muted = !music.muted;
+    localStorage.setItem("storyMusicMuted", music.muted ? "1" : "0");
+    sync();
+  });
+  var story = document.querySelector("tw-story");
+  if (story) new MutationObserver(sync).observe(story, { childList: true, subtree: true });
+  sync();
 })();
 </script><tw-tag name="Vylin-injured" color="blue"></tw-tag><tw-tag name="Extra-info" color="blue"></tw-tag><tw-tag name="Start" color="green"></tw-tag><tw-tag name="Potion-get" color="purple"></tw-tag><tw-tag name="Dawn-angry" color="blue"></tw-tag><tw-tag name="Dawn-injured" color="green"></tw-tag><tw-tag name="Dusk-tired" color="blue"></tw-tag><tw-tag name="You-hurt" color="green"></tw-tag><tw-tag name="Coderemember" color="green"></tw-tag><tw-passagedata pid="1" name="Adventure start" tags="Start" position="200,100" size="100,100">
 	You were hired by a wizard to explore his tower in the woods. He got locked out and a rival wizard has taken up residence there. It&#39;s your job to explore the tower and confront the rival wizard. You are with a party you&#39;ve adventured with many times before. Kin&#39;eer the paladin, Alkin the warrior, Dusk the sorcerer, Dawn the ranger, Vylin the noble bard, and of course you! (Input name here):(input: bind $Player)
@@ -1335,7 +1392,7 @@ He still smiles, even though he instantly sees through your lie.
 }], &quot;Close&quot;)</tw-passagedata><tw-passagedata pid="80" name="Rest recovery" tags="" position="225,1500" size="100,100">(if: $Larminjured is 1)[(set: $Larminjured to 0)]
 (if: $Rarminjured is 1)[(set: $Rarminjured to 0)]
 (if: $Lleginjured is 1)[(set: $Lleginjured to 0)]
-(if: $Rleginjured is 1)[(set: $Rleginjured to 0)]</tw-passagedata><tw-passagedata pid="81" name="Party stats button" tags="header" position="350,1500" size="100,100">{&lt;div class=&quot;party-stats-button&quot;&gt;(link-rerun: &quot;Party stats&quot;)[(display: &quot;Party stats screen&quot;)]&lt;/div&gt;}</tw-passagedata></tw-storydata>
+(if: $Rleginjured is 1)[(set: $Rleginjured to 0)]</tw-passagedata><tw-passagedata pid="81" name="Party stats button" tags="header" position="350,1500" size="100,100">{&lt;div class=&quot;top-controls&quot;&gt;(link-rerun: &quot;Party stats&quot;)[(display: &quot;Party stats screen&quot;)]&lt;button type=&quot;button&quot; class=&quot;music-toggle&quot; aria-pressed=&quot;false&quot;&gt;Mute&lt;/button&gt;&lt;/div&gt;}</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim

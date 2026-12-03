@@ -17,7 +17,7 @@ Edit the story in Twine, publish it to a file, and save that file over `index.ht
 To bring this version into Twine, use Library → Import and choose `index.html`.
 
 ## Party stats
-A **Party stats** button sits in the top-right corner of every passage (from the `header`-tagged passage `Party stats button`).
+**Party stats** and **Mute** buttons sit in the top-right corner of every passage (from the `header`-tagged passage `Party stats button`).
 It opens the `Party stats screen` passage: your name, health and injuries (body model), each party member's health, and your items.
 Friendship values and `$Loopnumber` are deliberately not shown.
 
@@ -30,3 +30,4 @@ Friendship values and `$Loopnumber` are deliberately not shown.
 The background music is started by the Story JavaScript (Story → Details → JavaScript in Twine), not by a passage.
 It loops for the whole story, never restarts when you change passages, and resumes where it left off after a page reload.
 Browsers don't allow sound until the player clicks or presses a key, so it begins on the first click.
+The **Mute** button silences it without stopping it, and the choice is remembered on that browser.
