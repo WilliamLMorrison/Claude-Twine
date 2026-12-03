@@ -177,6 +177,9 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
 .ps-ok { color: #a9c98f; }
 .ps-alone { color: #a89f8a; font-style: italic; }
 
+.ps-gold { margin-top: .2em; color: #e9c47a; }
+.ps-use { margin-top: .3em; }
+
 /* ---------- Small screens (keep these last so they win) ---------- */
 @media (max-height: 760px) {
   tw-dialog { font-size: .95rem; padding-top: 1em; }
@@ -316,7 +319,8 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
 (set: $Rarminjured to 0)
 (set: $Lleginjured to 0)
 (set: $Rleginjured to 0)
-(set: $Items to (a:&quot;Shield&quot;, &quot;Short sword&quot;, &quot;10 gold&quot;))
+(set: $Items to (a:&quot;Shield&quot;, &quot;Short sword&quot;))
+(set: $Gold to 10)(set: $Poisoned to 0)(set: $Secretfound to 0)(set: $Room3way to &quot;passage&quot;)(set: $Fallen to &quot;&quot;)(set: $Abovegroup to (a:))(set: $Alone to 0)(set: $Lorelantern to 0)(set: $Ending to &quot;&quot;)(set: $Voidmove to &quot;&quot;)
 (set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
 (set:$Loopnumber to $Loopnumber + 1)</tw-passagedata><tw-passagedata pid="2" name="Reminisce on your party" tags="Extra-info" position="100,100" size="100,100">	You think about your party before you decide to tackle the problem of the adventure in front of you.
     Kin&#39;eer is the no-nonsense paladin. She comes from a royal family of elves, having been a general herself before she got into a fight she wasn&#39;t meant to win. After that betrayal she left her homeland, and found Alkin and Dawn stealing a boat for their own reasons. They started adventuring together that day, all just surviving together before all of you joined together.
@@ -351,7 +355,7 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
     Instead, you look around the room, knowing that you need to secure the location before you do anything else. The first thing that caught your eye is the door across the room. It doesn&#39;t even look like it can lock. You think it might lead into the next room, and you should probably make sure it&#39;s clear of enemies.
 -[[Open door]]
 -[[Check the room]]</tw-passagedata><tw-passagedata pid="7" name="Open the next door" tags="Tower" position="475,400" size="100,100">	You simply walk over to the unlocked door. If the entire tower is this poorly guarded, you have a feeling that you&#39;ll get this money pretty easily. Thank goodness, you&#39;ve been needing the money. You haven&#39;t gotten a good night&#39;s rest in... you don&#39;t even know how long. Inns are expensive. The thoughts of a warm, toasty, cozy, soft bed envelop your thoughts as you casually open the door....
--[[Wait a minute -&gt; BOOM]]</tw-passagedata><tw-passagedata pid="8" name="Help your party clear the room" tags="Potion-get Tower" position="125,550" size="100,100">(set:$Items to $Items + (a: &quot;Potion&quot;))
+-[[Wait a minute-&gt;BOOM]]</tw-passagedata><tw-passagedata pid="8" name="Help your party clear the room" tags="Potion-get Tower" position="125,550" size="100,100">(set:$Items to $Items + (a: &quot;Potion&quot;))
     Right, clear the room first. Kin&#39;eer would chastise you for wandering off on your own if you went to the next room before this one was secure.
     You decide to check on the bodies in the corner, making sure they don&#39;t have anything important on them, like a key. You don&#39;t find anything quite like that, but you do find an interesting potion. You&#39;re not entirely sure on what it does, but you can probably just ask Dusk when he gets done healing the injured guard.
     Suddenly, you hear two clicks, one by the door you didn&#39;t open and one by the bookshelf that you fought by. Vylin is standing with a book halfway removed from the shelf. It&#39;s a hidden lever!
@@ -369,7 +373,7 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
     Vylin tilts his head, asking, &quot;Who makes a trap like that? What&#39;s the point of having a trap you can delay but not disarm?&quot;
 -[[&quot;To fool people into opening it, thinking they disarmed the trapped door when they really didn&#39;t?&quot;]]
 -[[&quot;This is a wizard tower. It might be that the delay is long enough for a wizard to counter-spell it.&quot;]]</tw-passagedata><tw-passagedata pid="9" name="Open door" tags="Vylin-injured Tower" position="575,400" size="100,100">	You simply walk over to the door. You&#39;re thinking about Vylin. You know that Dusk is a good healer, but that was a lot of blood. You didn&#39;t get the best look, but still, it&#39;s hard not to worry.... But maybe you should save the worrying for later, you have a new room to clear right as you open this... door?
--[[Oh no -&gt; BOOM]]</tw-passagedata><tw-passagedata pid="10" name="Check the room" tags="Vylin-injured Tower" position="750,150" size="100,100">	Right, first you should check the rest of the room. What if there had been enemies in there and you had started a fight while Dusk was in the middle of healing Vylin? Or what if the door was trapped?! You didn&#39;t even think about that until you stopped to think about it for a second. Thank goodness you didn&#39;t let your curiosity get the better of you.
+-[[Oh no-&gt;BOOM]]</tw-passagedata><tw-passagedata pid="10" name="Check the room" tags="Vylin-injured Tower" position="750,150" size="100,100">	Right, first you should check the rest of the room. What if there had been enemies in there and you had started a fight while Dusk was in the middle of healing Vylin? Or what if the door was trapped?! You didn&#39;t even think about that until you stopped to think about it for a second. Thank goodness you didn&#39;t let your curiosity get the better of you.
     First, you look around the room for anything important, and your eyes fall on the bookshelf that the mercenaries on the left were investigating. You look about at the point they were looking at, and find books strewn about like they were looking for something. Then your eyes fall on a book that&#39;s not dusty, but looks like it hasn&#39;t been moved. Curious, you pull the book off the shelf, but it only comes off halfway before stopping, which is when you hear a click coming from the door.
     Everyone in the party, except for Dusk and Vylin, looks up at you and the door. Dawn walks over, checking the book you just pulled from the shelf.
     She nods, &quot;Good find. Door was probably trapped.&quot;
@@ -390,7 +394,7 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
     You see how she favors her left leg, and you can see the soot all across her clothes. She&#39;ll probably survive, but she&#39;s not in the best shape.
 -[[Make her go to Dusk for healing]]
 -[[Accept her assurance]]</tw-passagedata><tw-passagedata pid="12" name="Look for another way" tags="Vylin-injured Potion-get Tower" position="800,275" size="100,100">	You nod towards Alkin, explaining that you believe there&#39;s another path through. Kin&#39;eer and Dawn both start scouring the room, looking for anything that might have been less obvious than the book you found.
-    Alkin, on the other hand, starts looking over the bodies of the mercenaries. He instantly finds a few items of interest. Some gold, a nice sword that looks like it&#39;s made of dwarven metal, and lastly a potion. You tell Alkin that Dusk could probably identify the potion, which is when Dusk and Vylin walk into the room.
+    Alkin, on the other hand, starts looking over the bodies of the mercenaries. He instantly finds a few items of interest. Some gold, a nice sword that looks like it&#39;s made of dwarven metal, and lastly a potion. Alkin tosses the coin purse to Kin&#39;eer, who adds it to the party&#39;s funds without a word.(set: $Gold to it + 5) You tell Alkin that Dusk could probably identify the potion, which is when Dusk and Vylin walk into the room.
     Dusk waves happily, &quot;Hey, Vylin is healed!&quot;
     Vylin chuckles at the dramatic entrance, though he looks tired. His arm is in a makeshift sling and his face is pale, though he&#39;s walking fine.
     Dawn walks over, checking over the sling herself. There&#39;s no sense of worry on her face, but you have a feeling that she&#39;s more concerned than she&#39;s pretending to be.
@@ -404,11 +408,12 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
 -[[Go back and through the trapped door out of curiosity]]
 -[[Let Dusk Check the Potion]]
 -[[Go back and make sure you really didn&#39;t miss anything]]
--[[Naw, time to keep going]]</tw-passagedata><tw-passagedata pid="13" name="Let Kin&#39;eer break the door" tags="" position="1800,0" size="100,100">	Dawn rolls her eyes, putting her lockpicking tools away as Kin&#39;eer rolls her shoulders in preparation to break the door. You all back up just in case there is a trap, and then Kin&#39;eer takes down the door.... The door comes right off its hinges, and if there really was a trap then it didn&#39;t activate. You all approach Kin&#39;eer, checking to see if she&#39;s okay, but she holds up her hand, motioning for you to stop.... Then you hear it too: voices and loud footsteps.
+-[[Naw, time to keep going]]
+(set: $Secretfound to 1)</tw-passagedata><tw-passagedata pid="13" name="Let Kin&#39;eer break the door" tags="" position="1800,0" size="100,100">	Dawn rolls her eyes, putting her lockpicking tools away as Kin&#39;eer rolls her shoulders in preparation to break the door. You all back up just in case there is a trap, and then Kin&#39;eer takes down the door.... The door comes right off its hinges, and if there really was a trap then it didn&#39;t activate. You all approach Kin&#39;eer, checking to see if she&#39;s okay, but she holds up her hand, motioning for you to stop.... Then you hear it too: voices and loud footsteps.
     &quot;Intruders! This way!&quot;
     Ah, it would seem that the tower is guarded by people, not spells. Now you&#39;re about to have a fight on your hands, but they&#39;re not here quite yet, so maybe there&#39;s a way for you to make sure this doesn&#39;t go wrong.
 -[[Push into the hallway and fight there]]
--[[Retreat and fight in the woods]]</tw-passagedata><tw-passagedata pid="14" name=" BOOM" tags="Tower" position="525,525" size="100,100">&lt;img src=&quot;https://www.aacounty.org/sites/default/files/styles/large/public/2024-07/explosion.png?itok=l8VXd65B&quot; style=&quot;width:740px&quot;&gt;
+-[[Retreat and fight in the woods]]</tw-passagedata><tw-passagedata pid="14" name="BOOM" tags="Tower" position="525,525" size="100,100">&lt;img src=&quot;https://www.aacounty.org/sites/default/files/styles/large/public/2024-07/explosion.png?itok=l8VXd65B&quot; style=&quot;width:740px&quot;&gt;
 
 -(link: &quot;SHIELD!&quot;)[
     (if: $Vylinhealth is 15)[
@@ -428,7 +433,7 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
     ]
     (enchant: ?page, (background: (orange)) )</tw-passagedata><tw-passagedata pid="15" name="Push into the hallway and fight there" tags="You-hurt Tower" position="1675,125" size="100,100">(set: $Party to (a:&quot;Kin&#39;eer&quot;, &quot;Alkin&quot;))
 (set: $Youhealth to 10)
-(set: $Rarminjured to 1)
+(set: $Rarminjured to 1)(set: $Poisoned to 1)
     You push forward, drawing your sword and shield, ready to fight like you always do. You&#39;ve not run away from simple fights before, so why start now? Alkin and Kin&#39;eer seem to agree, pushing past the entrance and into the hallway. Dusk, Dawn, and Vylin all fall back, though. You think about getting them to join so you don&#39;t get split up, but the guards are onto you too fast. There&#39;s over a dozen of them and you get surrounded in the hallway instantly, all three of you back-to-back so you don&#39;t get flanked. Out of Alkin, Kin&#39;eer, and you, you&#39;re definitely the least experienced fighter. It&#39;s not your fault -- they&#39;ve been adventuring years longer than you have -- but you still feel like a definite weak link as three guards lock blades with you. Kin&#39;eer stabs a guard she&#39;s fighting as a spear glides across her armor, and you hear Alkin&#39;s war hammer crush into someone&#39;s bones, but all of you are still losing ground. Some of the guards in the back realize this and start chasing Dawn, Dusk, and Vylin into the woods, which leaves you three better off, but still not in a good place.
     Suddenly, you feel a small cut across the back of your forearm, and your hand feels numb. You&#39;ve been hit. Some of the guards have started to realize you&#39;re the weakest, and they&#39;re starting to focus you now that you&#39;re injured. Kin&#39;eer and Alkin are still handling their fights fine, and are even doing better now that they have less enemies on them, but you&#39;re overwhelmed. You don&#39;t know if you can just keep fighting, but you have to, right?
 -[[Keep fighting by yourself]]
@@ -436,7 +441,18 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
 	You instantly start backing up outside the tower and into the tree-line. Dawn, Vylin, and Dusk are already behind you, seeming to have thought of the same thing. Kin&#39;eer and Alkin have pushed forward, wanting to take the fight inside. You hesitate, trying to keep Kin&#39;eer and Alkin from getting separated, but it&#39;s no use. The guards that were inside have rushed out and surrounded them. You could rush forward and help, but some guards have started chasing you, Dawn, Vylin, and Dusk, so you retreat to follow your original plan. Can&#39;t change your mind now, and besides, Kin&#39;eer and Alkin are both great warriors, they&#39;ll be fine.
     The woods, though, aren&#39;t the easiest to navigate. You&#39;re stumbling through with Vylin, Dusk a little ways ahead, but Dawn has practically disappeared. You have a feeling she&#39;ll be fine, but that means that Dusk, Vylin, and you will need to figure out how to deal with these guards. You&#39;re a smaller group so you&#39;re at a disadvantage, but now with the trees it&#39;ll be much easier to not get surrounded. This might be the most even the fight gets, but you could also keep running in hopes that you can find somewhere better to fight.
 -[[Keep running]]
--[[Turn and fight now]]</tw-passagedata><tw-passagedata pid="17" name="Keep running" tags="" position="1800,300" size="100,100">	You keep running, following Dusk in front of you. You hear the footsteps of the guards behind you, but they&#39;re in full armor so they struggle to keep up. As you keep running you even think you hear one of them yelp in pain, but something else distracts you. You see a river, and suddenly know where you are. You passed this place to get to the wizard&#39;s tower, </tw-passagedata><tw-passagedata pid="18" name="Turn and fight now" tags="" position="2025,275" size="100,100">(set: $Party to (a:&quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
+-[[Turn and fight now]]</tw-passagedata><tw-passagedata pid="17" name="Keep running" tags="" position="1800,300" size="100,100">	You keep running, following Dusk in front of you. You hear the footsteps of the guards behind you, but they&#39;re in full armor so they struggle to keep up. As you keep running you even think you hear one of them yelp in pain, but something else distracts you. You see a river, and suddenly know where you are. You passed this place to get to the wizard&#39;s tower, which means the clearing is just up ahead. Dusk wasn&#39;t running away at all. He was running *somewhere*.
+    You burst out of the trees into a wide clearing by the river, and Dusk skids to a stop in the middle of it and turns around, hands already glowing. Vylin stumbles in after you and turns too, lyre in hand. The guards come crashing out of the trees a few moments later, red-faced and panting in their heavy armor....
+    ...and then the arrows start.
+    They come from the treeline on the other side of the clearing, one after another, fast and precise. Two guards drop before the rest even realize what&#39;s happening. By the time they do, Dusk&#39;s magic and Vylin&#39;s firebolts are already on them, and you meet the last guard standing with your sword. It&#39;s over in moments. Not a single one of you is so much as scratched.
+    Dawn drops out of a tree on the far side of the clearing, landing lightly, and walks over, pulling her arrows out of the fallen guards as she goes.
+    &quot;Finally,&quot; she says, &quot;Someone who can follow a plan.&quot;
+    It might be the nicest thing she&#39;s ever said to you.(set: $Dawnfriend to it + 5)(set: $Party to (a: &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
+    You all head back to the tower to help Kin&#39;eer and Alkin, but by the time you get there they&#39;re already cleaning up the bodies of the guards they fought. Alkin is hurt, a long cut down his arm that he&#39;s trying very hard to pretend isn&#39;t there. Since you&#39;re not hurt at all, Dusk heals him without anyone needing to argue about it, while Alkin grumbles the whole time that dwarves get scratches like that before breakfast.(set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
+    Once everyone&#39;s patched up, Kin&#39;eer and Alkin drag the guards&#39; bodies inside the tower, out of sight of the road, and lay them in the corner of the first room. One of the guards is still alive, barely, and Dusk kneels next to him with a sigh and gets to work. Of course he does.
+    The room the guards came from is the first real room of the tower: bookshelves, a long table, a fireplace that hasn&#39;t been lit in a long time. Vylin wanders over to the bookshelves, and you spot a door on the far side of the room. It&#39;s not locked as far as you can tell, so you could probably go ahead and open it.
+-[[Open the next door]]
+-[[Help your party clear the room]]</tw-passagedata><tw-passagedata pid="18" name="Turn and fight now" tags="" position="2025,275" size="100,100">(set: $Party to (a:&quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
 (set: $Larminjured to 1)
 	Well, no use hesitating. You need to go help Kin&#39;eer and Alkin as soon as possible, too. You turn to fight, and Vylin follows your lead. Dusk keeps running, but when he notices you two stop he also joins the fight. Dawn is still nowhere in sight.
     You turned first, so you&#39;re the front line, which has never quite been your job before. Sure, you can hold yourself in a fight, but these are seven trained guards versus just you three. Sure, you use the trees to keep yourself from getting stabbed in the back, but these are no easy duels. You seem to always be fighting two or three guards at a time even as you backpedal. Dusk and Vylin take some guards themselves, but they don&#39;t seem to be doing much better. You get distracted worrying about them, and take a sword to the arm. It hurts, but it&#39;s your non-dominant hand, so you keep fighting because you have to. You strike down one guard, then another, chipping at them as you use the trees. It&#39;s hard, you&#39;re hurt, but eventually with the help of Dusk and Vylin&#39;s magic you win.
@@ -508,11 +524,11 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
     &quot;These are perfect. Vylin, help me administer them while I keep the poison from spreading. $Player is handling it well, but we stopped it in time.&quot;
     Vylin nods, &quot;Right. I think I know this remedy. Like this?&quot;
     Vylin starts to mix some of the herbs, crushing them and mixing them in the pouch in specific amounts and orders. Dusk nods as he goes back to chanting.
-    It doesn&#39;t take too long for Dusk and Vylin to finish dressing your wound, but Dusk looks exhausted now, and your wound isn&#39;t quite healed in any impactful way.(set: $Party to (a:&quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))(set: $Youhealth to (min: $Youhealth + 5, 15))
+    It doesn&#39;t take too long for Dusk and Vylin to finish dressing your wound, but Dusk looks exhausted now, and your wound isn&#39;t quite healed in any impactful way.(set: $Poisoned to 0)(set: $Party to (a:&quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))(set: $Youhealth to (min: $Youhealth + 5, 15))
     &quot;Sorry $Player, that&#39;s all I can do. If I try healing the wound now I might make the poison&#39;s cure useless, and right now that&#39;s more important than anything else. How are you feeling?&quot;
     |5&gt;[(Link: &quot;-\&quot;Like I&#39;ve just been stabbed and poisoned.\&quot;&quot;)[
     Dusk shrugs, &quot;Probably a good thing. It&#39;d be worse if you felt great, because that would mean that the poison was getting to your head.&quot;
-    Kin&#39;eer and Alkin then return from the tower, and Alkin looks like he has just seen a ghost.(set: $Party to (a:&quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
+    Kin&#39;eer and Alkin then return from the tower, and Alkin looks like he has just seen a ghost.(set: $Secretfound to 1)(set: $Party to (a:&quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
     Kin&#39;eer speaks up first, &quot;We cleared the next room, and found a split in the path. A monster came out of a secret exit in the wall, and during the fight I opened a trapped door to another room. It exploded but it did more damage to the monster than it did me. If $Player is in a state to walk, we should get going.&quot;
     Everyone looks at you, and you get to your feet steadily if not easily. You feel a bit weak, but as long as another fight doesn&#39;t start, you&#39;ll probably be fine.
     You go to the next room, and in the middle of it you see a slightly humanoid figure laying on the ground. It seems to be some sort of black slime that&#39;s melting into a puddle of inky liquid.
@@ -530,7 +546,7 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
     ]]
     |6&gt;[(Link: &quot;-\&quot;Alive, so it could be worse.\&quot;&quot;)[
     Dawn actually smiles at that, nodding, &quot;Good way to think about it.&quot;
-    Kin&#39;eer and Alkin then return from the tower, and Alkin looks like he has just seen a ghost.(set: $Party to (a:&quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
+    Kin&#39;eer and Alkin then return from the tower, and Alkin looks like he has just seen a ghost.(set: $Secretfound to 1)(set: $Party to (a:&quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
     Kin&#39;eer speaks up first, &quot;We cleared the next room, and found a split in the path. A monster came out of a secret exit in the wall, and during the fight I opened a trapped door to another room. It exploded but it did more damage to the monster than it did me. If $Player is in a state to walk, we should get going.&quot;
     Everyone looks at you, and you get to your feet steadily if not easily. You feel a bit weak, but as long as another fight doesn&#39;t start, you&#39;ll probably be fine.
     You go to the next room, and in the middle of it you see a slightly humanoid figure laying on the ground. It seems to be some sort of black slime that&#39;s melting into a puddle of inky liquid.
@@ -549,7 +565,7 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
     ]]
     |7&gt;[(Link: &quot;-\&quot;Better. Thank you.\&quot;&quot;)[
     Dusk smiles, &quot;You&#39;re welcome.&quot;
-    Kin&#39;eer and Alkin then return from the tower, and Alkin looks like he has just seen a ghost.(set: $Party to (a:&quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
+    Kin&#39;eer and Alkin then return from the tower, and Alkin looks like he has just seen a ghost.(set: $Secretfound to 1)(set: $Party to (a:&quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
     Kin&#39;eer speaks up first, &quot;We cleared the next room, and found a split in the path. A monster came out of a secret exit in the wall, and during the fight I opened a trapped door to another room. It exploded but it did more damage to the monster than it did me. If $Player is in a state to walk, we should get going.&quot;
     Everyone looks at you, and you get to your feet steadily if not easily. You feel a bit weak, but as long as another fight doesn&#39;t start, you&#39;ll probably be fine.
     You go to the next room, and in the middle of it you see a slightly humanoid figure laying on the ground. It seems to be some sort of black slime that&#39;s melting into a puddle of inky liquid.
@@ -617,15 +633,52 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
     She helps you to your feet, and though you&#39;re still wobbly you have a strange feeling that you need to get away from this tower for a moment.
     The walk in the woods is easy, though, and Dawn, Dusk, and Vylin are easy enough to find. They even seem to have handled most of the guards themselves. There&#39;s still a few guards but Kin&#39;eer and Alkin are already rushing forward to help. None of them seem injured so you could probably just stay back... Then again, you could go and help in the already ending fight, even though you&#39;re injured. What&#39;s the worst that happens?
 -[[Help in the fight]]
--[[Stay back]]</tw-passagedata><tw-passagedata pid="29" name="Ignore the sound" tags="Tower" position="1725,650" size="100,100"></tw-passagedata><tw-passagedata pid="30" name="Check out the sound" tags="Tower" position="1825,575" size="100,100"></tw-passagedata><tw-passagedata pid="31" name="Leave and find your party" tags="You-hurt" position="1575,625" size="100,100">(set: $Party to (a:&quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
+-[[Stay back]]</tw-passagedata><tw-passagedata pid="29" name="Ignore the sound" tags="You-hurt Tower" position="1725,650" size="100,100">	You stay right where you are. Whatever it is, it isn&#39;t your problem right now, and you&#39;re in no state to go poking around in the dark. Kin&#39;eer told you to stay out of trouble, and for once you&#39;re actually going to listen.
+    The sound doesn&#39;t agree with your plan. It gets louder. Closer. That wet, dragging shuffle is coming from the doorway of the tower now, and your injured arm starts to throb in time with it, like the poison in your wound is answering a call you can&#39;t hear.
+    Then you see it. A shape peels itself away from the shadows of the doorway, black and glistening and *wrong*. It&#39;s shaped almost like a person, if a person was poured out of ink and left to set. It doesn&#39;t have eyes, but you know exactly what it&#39;s looking at: your arm.
+    It lunges.
+|a&gt;[(link: &quot;-Raise your shield&quot;)[(set: $Youhealth to it - 1)(hide: ?b)
+	You get your shield up just in time, and the creature slams into it like a wave. It&#39;s heavy, and cold, and the impact rattles all the way up into your teeth, but you hold. It pulls back and slams into you again, and again, and every time it hits you&#39;re pushed back a step....
+    ...but every step back is a step you&#39;re still standing on.
+(link: &quot;-Hold on&quot;)[(show: ?ret)]]]
+|b&gt;[(link: &quot;-Scramble back toward the woods&quot;)[(set: $Youhealth to it - 2)(hide: ?a)
+	You scramble backwards, but your legs aren&#39;t as steady as you&#39;d like them to be, and you go down hard. The creature is on you in an instant, and a whip of black lashes across your shoulder. It burns like ice. You kick at it, and it recoils, but only for a moment before it starts crawling towards you again.
+(link: &quot;-Keep kicking&quot;)[(show: ?ret)]]]
+|ret)[
+	An arrow whistles past your ear and punches straight through the creature. It doesn&#39;t seem to hurt it much, but it does make it turn, and that&#39;s all the time Kin&#39;eer needs. She comes charging out of the trees with her mace already swinging, Alkin right behind her, and behind *them* you see Dawn with another arrow drawn, Vylin, and Dusk, hands already glowing.
+    Dusk throws a ball of light into the air above all of you, and the creature screams, high and shrill. It shrinks away from the light like it&#39;s been burned, and Kin&#39;eer and Alkin don&#39;t give it the chance to recover. It&#39;s over in moments, the creature melting into an inky puddle on the stones.
+    Kin&#39;eer turns to you, breathing hard, &quot;You stayed where I told you to stay. Good.&quot; From her, that&#39;s practically a hug.
+    Dusk is already kneeling next to you, but he pauses before he touches your arm, frowning, &quot;$Player... that thing went straight for you. Not for Kin&#39;eer, not for any of us. And your arm, around the cut, is turning grey. How long has it looked like that?&quot;
+    Everyone is looking at you now.
+(set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))(set: $Kinfriend to it + 3)
+-[[Show Dusk your wound.]]
+-[[Continue to explore while injured.]]
+]</tw-passagedata><tw-passagedata pid="30" name="Check out the sound" tags="Tower" position="1825,575" size="100,100">(set: $Party to (a:))
+	You can&#39;t just sit here. If something is in the tower, then it&#39;s in the tower your party is about to walk back into, and you&#39;d rather find out what it is now than have it find them later.
+    You get up, slowly, your injured arm pressed against your chest, and you follow the sound inside. The room the guards came out of is dark. Not night-dark, but *wrong*-dark, like the shadows are thicker than they have any right to be. You can barely make out bookshelves, a long table, a few overturned chairs.... and the dragging sound, coming from somewhere above you.
+    You look up.
+    It&#39;s on the ceiling. Something black and glistening, shaped like a person poured out of ink, clinging to the stone like a spider. It doesn&#39;t have a face, but it turns towards you anyway, and then it lets go.
+(link: &quot;-Throw yourself to the side&quot;)[(set: $Voidmove to &quot;dodge&quot;)(go-to: &quot;Check out the sound: the fight&quot;)]
+(link: &quot;-Raise your shield&quot;)[(set: $Voidmove to &quot;shield&quot;)(set: $Youhealth to it - 2)(go-to: &quot;Check out the sound: the fight&quot;)]
+(link: &quot;-Swing your sword at it&quot;)[(set: $Voidmove to &quot;swing&quot;)(set: $Youhealth to it - 5)(go-to: &quot;Check out the sound: the fight&quot;)]</tw-passagedata><tw-passagedata pid="31" name="Leave and find your party" tags="You-hurt" position="1575,625" size="100,100">(set: $Party to (a:&quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
 	Nope. One thousand times, nope. You get up no matter how lightheaded you are, and you walk away. You&#39;ve walked away from less threatening things, so this brings you absolutely no shame. How else are you supposed to survive adventuring? Surely not curiosity and surely not by ignoring weird sounds, so it&#39;s definitely time to leave.
     Finding your party isn&#39;t even hard, the clash of steel on steel is plenty loud enough for you to follow, even though the fight is basically over once you get there. You watch the last guard go down to one of Dawn&#39;s arrows, and in that same moment your entire party looks at you. None of them seem injured, but you&#39;re trailing blood and Dusk looks worried.
     Dusk runs up to you, motioning for you to sit as he gets out his healing supplies and chastises, &quot;You! What are you doing here?! You&#39;re injured! Do you know how hard it is to heal a patient determined to put themselves in danger?! Just sit, sit, and give me that arm!&quot;
     You comply, head feeling foggy for some reason but it&#39;s going away pretty fast now.
--[[Continue]]</tw-passagedata><tw-passagedata pid="32" name="Continue" tags="You-hurt" position="1450,625" size="100,100">(set: $Rarminjured to 0)(set: $Larminjured to 0)(set: $Youhealth to 15)
+-[[Continue]]</tw-passagedata><tw-passagedata pid="32" name="Continue" tags="You-hurt" position="1450,625" size="100,100">(set: $Rarminjured to 0)(set: $Larminjured to 0)(set: $Youhealth to 15)(set: $Poisoned to 0)
 	As Dusk heals you as gently as he can, Kin&#39;eer walks over to look at you. It&#39;s a mix of disappointment and gratefulness.
     She speaks softer than she usually does, &quot;You&#39;re worse off than before. You should have stayed... but Dusk is right, at least you&#39;re getting healed. I won&#39;t question your choice.&quot;
-    That sentence right there might as well have been a deep bow of respect from her, but you&#39;re trying too hard not to flinch as Dusk heals you to really appreciate it. Kin&#39;eer doesn&#39;t seem to mind as she goes to help clean up after the fight.</tw-passagedata><tw-passagedata pid="33" name="Help in the fight" tags="" position="1275,400" size="100,100"></tw-passagedata><tw-passagedata pid="34" name="Stay back" tags="You-hurt" position="1425,500" size="100,100">	You stay back and simply let Kin&#39;eer and Alkin take out the last of the guards. Overall this fight was a lot messier than it could have been, but only you&#39;re injured so it could be worse. Dusk starts walking over to you and helps you sit. He looks worried for you.
+    That sentence right there might as well have been a deep bow of respect from her, but you&#39;re trying too hard not to flinch as Dusk heals you to really appreciate it. Kin&#39;eer doesn&#39;t seem to mind as she goes to help clean up after the fight.
+    When Dusk finally lets go of your arm you can move your fingers again, and the grey around the cut is gone. You hadn&#39;t even noticed it was grey.
+    Once everyone&#39;s patched up, Kin&#39;eer and Alkin drag the guards&#39; bodies inside the tower, out of sight of the road, and lay them in the corner of the first room. One of the guards is still alive, barely, and Dusk kneels next to him with a sigh and gets back to work. Of course he does.
+    The room the guards came from is the first real room of the tower: bookshelves, a long table, a fireplace that hasn&#39;t been lit in a long time. Vylin wanders over to the bookshelves, and you spot a door on the far side of the room. It&#39;s not locked as far as you can tell, so you could probably go ahead and open it.
+-[[Open the next door]]
+-[[Help your party clear the room]]</tw-passagedata><tw-passagedata pid="33" name="Help in the fight" tags="You-hurt" position="1275,400" size="100,100">	You&#39;re hurt, you&#39;re poisoned, and you can barely stand up straight, but your party is fighting and you&#39;ve never once been the kind of person who watches from the sidelines. You draw your sword with your good hand and charge in.
+    It goes badly almost immediately.
+    The closest guard turns at the sound of your footsteps, and you see his eyes go wide and then narrow when he notices your arm. You raise your sword to block, but it&#39;s slow. *You&#39;re* slow. You hear Kin&#39;eer shout your name, sharper than you&#39;ve ever heard her, and then there&#39;s a cold feeling in your side that doesn&#39;t feel like much of anything at all.
+    The ground is soft. The leaves are nice. Someone is holding your hand, Dusk, you think, and he&#39;s saying &quot;stay with me, stay with me, stay with me,&quot; but his voice keeps getting quieter and quieter, until it isn&#39;t there at all.
+(set: $Youhealth to 0)
+(link: &quot;-???&quot;)[(go-to: &quot;Death&quot;)]</tw-passagedata><tw-passagedata pid="34" name="Stay back" tags="You-hurt" position="1425,500" size="100,100">	You stay back and simply let Kin&#39;eer and Alkin take out the last of the guards. Overall this fight was a lot messier than it could have been, but only you&#39;re injured so it could be worse. Dusk starts walking over to you and helps you sit. He looks worried for you.
     &quot;You should have stayed still, but at least you&#39;re here so I can heal you. Just make sure not to move as I heal you. You know the drill.&quot;
 -[[Continue]]</tw-passagedata><tw-passagedata pid="35" name="&quot;This is a wizard tower. It might be that the delay is long enough for a wizard to counter-spell it.&quot;" tags="Potion-get Tower" position="225,675" size="100,100">	Dusk nods, &quot;My thoughts exactly. Now, I just need to think of a counter-spell. It&#39;s hard, since I can&#39;t think of any way to figure out what the trap is, other than the fact it&#39;s magical.&quot;
     Kin&#39;eer presents an idea, &quot;What if the wizard wasn&#39;t the catalyst for the counter-spell? Perhaps a button, enchanted item, or potion would be used?&quot;
@@ -748,7 +801,17 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
 (set: $Duskfriend to $Duskfriend - 10)
 (set: $Vylinfriend to $Vylinfriend - 10)
 (set: $Kinfriend to $Kinfriend - 5)
-(set: $Alkinfriend to $Alkinfriend - 5)</tw-passagedata><tw-passagedata pid="46" name="Room 2" tags="Tower" position="975,1000" size="100,100"></tw-passagedata><tw-passagedata pid="47" name="Don&#39;t???" tags="Potion-get Tower" position="250,1075" size="100,100">	.... TO HELL WITH THIS! You throw open the door, because who needs a potion?! Someone who&#39;s probably going to get their head removed by a trap they don&#39;t actually have any information on?! NEVER! You throw the door open.
+(set: $Alkinfriend to $Alkinfriend - 5)</tw-passagedata><tw-passagedata pid="46" name="Room 2" tags="Tower" position="975,1000" size="100,100">	The room past the trapped door is... normal. Surprisingly, almost *insultingly* normal. There are bookshelves along the walls, a long table in the middle, a worn rug, and a painting of the woods hanging over a cold fireplace. It looks almost exactly like the room you just came from, right down to the scuff marks on the floor and the chair pushed slightly out from the table.
+    On the far side of the room there&#39;s another door, the only other way out that you can see.
+(if: $Party contains &quot;Kin&#39;eer&quot;)[    Kin&#39;eer stops in the doorway and doesn&#39;t take another step. &quot;This room is a copy,&quot; she says slowly, &quot;of the last one. Wizards do not copy rooms without a reason.&quot;
+](if: $Party contains &quot;Dawn&quot;)[    Dawn sniffs the air, and her ears go flat against her head. &quot;It smells like nothing,&quot; she mutters, &quot;Rooms don&#39;t smell like *nothing*.&quot;
+](if: not ($Party contains &quot;Kin&#39;eer&quot;) and not ($Party contains &quot;Dawn&quot;))[    You can&#39;t put your finger on it, but something about this room makes the back of your neck prickle.
+](if: $Party contains &quot;Vylin&quot; and $Vylinhealth &lt; 5)[    Vylin sinks into the nearest chair the moment he&#39;s through the door, grey-faced and sweating. He&#39;s in no shape to explore anything.
+](if: $Party&#39;s length is 1)[    (print: $Party&#39;s 1st) looks at you, waiting to see what you want to do.
+]
+(if: $Party contains &quot;Dusk&quot;)[-[[Ask Dusk to take a look-&gt;Room 2: Dusk takes a look]]
+]-[[Search the room carefully-&gt;Room 2: Search the room]]
+-[[Head for the far door-&gt;Room 2: The far door]]</tw-passagedata><tw-passagedata pid="47" name="Don&#39;t???" tags="Potion-get Tower" position="250,1075" size="100,100">	.... TO HELL WITH THIS! You throw open the door, because who needs a potion?! Someone who&#39;s probably going to get their head removed by a trap they don&#39;t actually have any information on?! NEVER! You throw the door open.
     
     ***BOOM***
     
@@ -778,12 +841,22 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
     &quot;No. Don&#39;t talk. You need rest, and I&#39;m not in the mood to explain to you how much of an idiot you are.&quot;
     She stands, and walks to the new hole in the wall.
     &quot;We have a new room to clear. Dusk, Vylin, stay here with them while they recover. Dawn, Alkin, you&#39;re with me.&quot;
-    She goes into the next room, and too tired to argue you just lay back down onto the ground, resting with Dusk while Vylin keeps guard.</tw-passagedata><tw-passagedata pid="50" name="Make her go to Dusk for healing" tags="Vylin-injured Dusk-tired Tower" position="925,550" size="100,100">(set: $Party to (a:&quot;Kin&#39;eer&quot;, &quot;Alkin&quot;))(set: $Dawnhealth to 20)
+    She goes into the next room, and too tired to argue you just lay back down onto the ground, resting with Dusk while Vylin keeps guard.
+(set: $Party to (a: &quot;Dusk&quot;, &quot;Vylin&quot;))
+-[[Close your eyes-&gt;Wake up]]</tw-passagedata><tw-passagedata pid="50" name="Make her go to Dusk for healing" tags="Vylin-injured Dusk-tired Tower" position="925,550" size="100,100">(set: $Party to (a:&quot;Kin&#39;eer&quot;, &quot;Alkin&quot;))(set: $Dawnhealth to 20)
 	You shake your head. You refuse to let Dawn continue like this just because she&#39;s stubborn. You command Kin&#39;eer and Alkin to keep putting out fires while you make sure Dawn gets healed. Dawn complains again, indignant and stubborn, but you insist again, and she finally, hesitantly agrees.
     You get back to Dusk, who&#39;s sitting next to Vylin. Vylin is smiling and talking while Dusk drinks water from his canteen. When he sees Dawn, though, he sighs and puts the canteen away. Vylin then sees Dawn and goes silent. He seems immediately worried and stands to help Dawn to sit. She&#39;s hesitant to let him help, because she&#39;s just like that, but she does eventually accept. Dusk immediately notices how she favors her left leg, and he takes her left boot off to start healing there.
     You know Dusk well enough to know that this&#39;ll be the last bit of healing he does for a while, but you also know that Dawn will be fine under his care.
     You go back to the burning room to find it no longer burning. Alkin and Kin&#39;eer did a good job putting out all the fire, but there&#39;s another room to explore, and now it&#39;s just you three.... You hesitate, wondering if you should wait for any of the others before continuing.
-    Kin&#39;eer tries to convince you otherwise, &quot;Alkin, you, and I can all clear the next room fine, I&#39;m sure of it.&quot; </tw-passagedata><tw-passagedata pid="51" name="Accept her assurance" tags="Vylin-injured Tower" position="850,675" size="100,100"></tw-passagedata><tw-passagedata pid="52" name="Go back and through the trapped door out of curiosity" tags="Vylin-injured Potion-get Dusk-tired You-hurt Tower" position="925,825" size="100,100">	You suddenly head back, motioning for everyone to get safely back from the door you&#39;re about to open. Before anyone can stop you, you throw the door wide open. How bad can the trap be, anyway?
+    Kin&#39;eer tries to convince you otherwise, &quot;Alkin, you, and I can all clear the next room fine, I&#39;m sure of it.&quot;
+-[[Go with Kin&#39;eer and Alkin-&gt;Room 2]]
+-[[Wait for the others]]</tw-passagedata><tw-passagedata pid="51" name="Accept her assurance" tags="Vylin-injured Tower" position="850,675" size="100,100">	You nod. Dawn knows her own body, and if she says she&#39;s fine, then she&#39;s fine. Besides, Dusk is busy with Vylin, and he looked tired enough already.
+    Dawn&#39;s ears perk up slightly, like she expected you to argue. &quot;...Thank you,&quot; she says, and you&#39;re pretty sure it&#39;s the first time she&#39;s ever said that to you.
+    Kin&#39;eer frowns at the way Dawn favors her leg, but she doesn&#39;t say anything either. The fires are out, and the smoke is starting to clear, which means you can finally see what the explosion did: the trapped door is gone, nothing left but a scorched hole in the wall, and through it you can see the next room.
+    &quot;Just the four of us, then,&quot; Alkin says, hefting his hammer, &quot;Should be fine. It&#39;s only a room.&quot;
+    Famous last words, probably. But Dawn is already limping towards the hole in the wall, and you&#39;re not about to let her go first.
+(set: $Dawnfriend to it + 4)(set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dawn&quot;))
+-[[Go into the next room-&gt;Room 2]]</tw-passagedata><tw-passagedata pid="52" name="Go back and through the trapped door out of curiosity" tags="Vylin-injured Potion-get Dusk-tired You-hurt Tower" position="925,825" size="100,100">	You suddenly head back, motioning for everyone to get safely back from the door you&#39;re about to open. Before anyone can stop you, you throw the door wide open. How bad can the trap be, anyway?
     
     ***BOOM***
     
@@ -800,7 +873,9 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
 	Before you even open your mouth, Kin&#39;eer points at you accusingly, &quot;No. You stay down for a minute. You&#39;re obviously not in a state to be making decisions.&quot;
     She stands, and walks to the new hole in the wall.
     &quot;We have a new room to clear. Dusk, Vylin, stay here with them while they recover. Dawn, Alkin, you&#39;re with me.&quot;
-    She goes into the next room, the trapped one, and too tired to argue you just lay back down onto the ground, resting while Dusk and Vylin keep guard.</tw-passagedata><tw-passagedata pid="54" name="Let Dusk Check the Potion" tags="Potion-get Vylin-injured Extra-info Tower" position="925,275" size="100,100">	Alkin takes out the potion, &quot;Ah, right! Nearly forgot!&quot;
+    She goes into the next room, the trapped one, and too tired to argue you just lay back down onto the ground, resting while Dusk and Vylin keep guard.
+(set: $Party to (a: &quot;Dusk&quot;, &quot;Vylin&quot;))
+-[[Close your eyes-&gt;Wake up]]</tw-passagedata><tw-passagedata pid="54" name="Let Dusk Check the Potion" tags="Potion-get Vylin-injured Extra-info Tower" position="925,275" size="100,100">	Alkin takes out the potion, &quot;Ah, right! Nearly forgot!&quot;
     He presents the potion to Dusk, who takes it and starts inspecting it. Dawn also walks over and starts sniffing the potion.
     Dusk starts explaining first, &quot;Oh, it&#39;s quite a simple potion. When you drink it, it&#39;ll keep you the same temperature for the next ten seconds, no matter your situation. Middle of a fireball or encased in ice, you&#39;ll be just fine. I&#39;ve seen this spell used to keep rooms to the desired temperature, but this applies it to a person. Quite clever, really.&quot;
     Dawn nods, agreeing.
@@ -830,16 +905,28 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
 (set: $Variablename to (min: $Variablename+1, 2))
 (dialog: bind $Variablename, &quot;Question or dialogue here&quot;, &quot;Answers go here&quot;, &quot;These answers will set $Variablename to the answer&quot;, &quot;Adding up to three answers looks right&quot;, &quot;But if you add four then it starts looking weird&quot;)
 (print: &quot;She said, \&quot;Hello!\&quot;&quot;)
-&lt;audio src= &quot;https://cdn.freesound.org/previews/560/560457_12295155-lq.mp3&quot; autoplay&gt;</tw-passagedata><tw-passagedata pid="57" name="Naw, time to keep going" tags="Tower" position="975,700" size="100,100"></tw-passagedata><tw-passagedata pid="58" name="SHIELD!" tags="Tower" position="425,525" size="100,100">	You have a shield on your back, and you use it, getting it in front of you right before the explosion goes off. You fly back, landing hard on your back as heat engulfs you. You try to sit up and Dusk is already there, helping to put out fire and heal you. The rest of the party is there just moments after, some of them covered in soot and burns from the explosion, but none of them seem to be too hurt. You&#39;re glad, not being sure how you&#39;d feel if anyone had gotten seriously injured because of a single lapse in judgment, but sometimes that&#39;s just how adventuring goes.
+&lt;audio src= &quot;https://cdn.freesound.org/previews/560/560457_12295155-lq.mp3&quot; autoplay&gt;</tw-passagedata><tw-passagedata pid="57" name="Naw, time to keep going" tags="Vylin-injured Secret-passage" position="975,700" size="100,100">(set: $Secretfound to 1)
+	You wave Kin&#39;eer on. There&#39;s nothing else in this room worth the time, and the longer you all stand around, the longer whatever is down there has to get ready for you.
+    Kin&#39;eer&#39;s blue light leads the way into the secret passage, and you&#39;re almost immediately sure that this is a dangerous place to be. The air is damp and cold, and the walls are slick with something you really hope is water. You&#39;re not the only one who feels it. Dawn is in the back of the group, fox ears laying flat against her head, and Vylin is sticking so close to her that his sling keeps bumping her arm. She doesn&#39;t even snap at him for it.
+    &quot;Something is here with us,&quot; she says, loud enough for everyone to hear, &quot;and I can&#39;t see or hear as well as I should be able to. This feels like a trap.&quot;
+    Kin&#39;eer slows down, nonverbally agreeing. Dusk tries to cast his own light spell, but it fizzles out almost as soon as it leaves his hand, swallowed by the dark like a candle dropped into a lake.
+(if: (random: 1,20) &lt;= 10)[    You notice Dawn stop suddenly, looking up and behind her. You turn to look too, but you don&#39;t see what she does. She takes a sudden step back, pulling Vylin with her, and you feel something sharp hit your non-dominant arm!
+(set: $Youhealth to it - 5)(set: $Larminjured to 1)](else:)[    You notice Dawn stop suddenly, looking up and behind her. You look with her, and this time you see it: a sulking, black creature, seemingly made to blend into the darkness that houses it. Dawn yanks Vylin out of the way as it lashes out, and you jump to the side as a strange projectile shoots from its hand.]
+    The rest of the party draws their weapons, and Dusk throws his light up over all of you to try to give everyone the ability to see, but it barely works. The shadowy creature darts around the edges of the light. It goes for Vylin first, sensing the weakest of you, and Dawn throws herself in front of him. It goes for Alkin next, who can&#39;t see in the dark, and Kin&#39;eer&#39;s shield is there to stop it.
+    You and Dusk are left defending yourselves, until Dusk yells, &quot;Hey, Dawn, a little help? I need some cover!&quot;
+    Dawn yells back, deflecting another attack, &quot;A bit busy keeping our prince alive over here!&quot;
+-[[Protect Dusk]]
+-[[Attack the creature]]</tw-passagedata><tw-passagedata pid="58" name="SHIELD!" tags="Tower" position="425,525" size="100,100">	You have a shield on your back, and you use it, getting it in front of you right before the explosion goes off. You fly back, landing hard on your back as heat engulfs you. You try to sit up and Dusk is already there, helping to put out fire and heal you. The rest of the party is there just moments after, some of them covered in soot and burns from the explosion, but none of them seem to be too hurt. You&#39;re glad, not being sure how you&#39;d feel if anyone had gotten seriously injured because of a single lapse in judgment, but sometimes that&#39;s just how adventuring goes.
     Dusk already has you healed before everyone else gets done putting out fire.
     Dawn inspects the door, which is now ash, explaining, &quot;The door was trapped-&quot;
     Vylin rolls his eyes, brushing soot off his sleeve as he interrupts, &quot;No, really? I thought that was-&quot;
     Dawn glares and he stops, nodding with slight fear in his eyes, &quot;Yes, trapped. You were saying?&quot;
     Dawn continues, &quot;The door was trapped, *but* I don&#39;t see any way that we could have disarmed it. There&#39;s a spell here that would&#39;ve delayed the explosion, but I have no idea what the use of that is.&quot;
-    Kin&#39;eer nods as if this makes sense, &quot;A true trap. That door isn&#39;t the intended exit, therefore there must be a secret exit.&quot;
-    Dusk wipes his brow, obviously tired from healing both you and the mercenary from earlier.
-    As he stands, he stretches and points to the wall to his left, casually revealing, &quot;That wall there. The magic in here dissipated when the explosion went off so I can see clearer now. There&#39;s a button hidden as a stone, which will reveal the door.&quot;
-    Alkin walks over to the wall, pressing the stones in the wall. After a few tries, his hand presses down on a stone that moves into the wall with a click. The rest of the stones in the wall start to move, then, and a secret passageway is revealed! Dusk claps happily at the success of his insight.
+    (if: $Secretfound is 0)[Kin&#39;eer nods as if this makes sense, &quot;A true trap. That door isn&#39;t the intended exit, therefore there must be a secret exit.&quot;](else:)[Kin&#39;eer nods grimly, &quot;A true trap. A door built for nothing but hurting whoever opens it.&quot;]
+    Dusk wipes his brow, obviously tired from all the healing he&#39;s done today.
+    (if: $Secretfound is 0)[As he stands, he stretches and points to the wall to his left, casually revealing, &quot;That wall there. The magic in here dissipated when the explosion went off so I can see clearer now. There&#39;s a button hidden as a stone, which will reveal the door.&quot;
+    Alkin walks over to the wall, pressing the stones in the wall. After a few tries, his hand presses down on a stone that moves into the wall with a click. The rest of the stones in the wall start to move, then, and a secret passageway is revealed! Dusk claps happily at the success of his insight.]
+(else:)[    Dusk glances over at the secret passage you already found, still gaping open in the far wall, and sighs, &quot;Well. At least now we know the door wasn&#39;t hiding anything better.&quot;](set: $Secretfound to 1)
     You go to the entrance of the passage with the rest of your party, checking out the new way you can go.... It&#39;s pitch black in there. Kin&#39;eer wreathes her hand in magical blue flame, but even that seems to barely break open the dark. She&#39;s about to step forward when you have an idea.
 -[[Go to the room past the trapped door]]
 -[[Continue down the secret passage]]</tw-passagedata><tw-passagedata pid="59" name="SHIELD(Vylininjured)" tags="Vylin-injured Tower" position="425,625" size="100,100">	You have a shield on your back, and barely manage to get it in front of you when the explosion goes off. You fly across the room and you feel fire engulf you. It hurts, definitely, but the shield mostly protects you.
@@ -855,13 +942,16 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
        (if: (random: 1,20) &lt;= 0)[
         The fear breaks your concentration, and the shield breaks with it. You feel the last bit of the explosion fly out of the broken shield, wreathing your face in heat. You feel your shirt catch fire, then, and you fall back onto the floor. Suddenly you see Dusk standing over you, putting out the fire and healing you in the same moment.
         He has a smile on his face as he heals you, &quot;Nice shield spell, but maybe wait for us next time, yeah?&quot;
-        You try to smile and nod, though it hurts your face a little. The rest of the party also comes closer to you, making sure you&#39;re okay, which you mostly are.    Vylin rolls his eyes, brushing soot off his sleeve as he interrupts, &quot;No, really? I thought that was-&quot;
+        You try to smile and nod, though it hurts your face a little. The rest of the party also comes closer to you, making sure you&#39;re okay, which you mostly are.
+    Dawn inspects the door, which is now ash, explaining, &quot;The door was trapped-&quot;
+    Vylin rolls his eyes, brushing soot off his sleeve as he interrupts, &quot;No, really? I thought that was-&quot;
     Dawn glares and he stops, nodding with slight fear in his eyes, &quot;Yes, trapped. You were saying?&quot;
     Dawn continues, &quot;The door was trapped, *but* I don&#39;t see any way that we could have disarmed it. There&#39;s a spell here that would&#39;ve delayed the explosion, but I have no idea what the use of that is.&quot;
-    Kin&#39;eer nods as if this makes sense, &quot;A true trap. That door isn&#39;t the intended exit, therefore there must be a secret exit.&quot;
-    Dusk wipes his brow, obviously tired from healing both you and the mercenary from earlier. He couldn&#39;t heal you fully, but it doesn&#39;t really hurt anymore, so you accept the healing you got.
-    As he stands, he stretches and points to the wall to his left, casually revealing, &quot;That wall there. The magic in here dissipated when the explosion went off so I can see clearer now. There&#39;s a button hidden as a stone, which will reveal the door.&quot;
-    Alkin walks over to the wall, pressing the stones. After a few tries, his hand presses down on a stone that moves into the wall with a click. The rest of the stones in the wall start to move, then, and a secret passageway is revealed! Dusk claps happily at the success of his insight.
+    (if: $Secretfound is 0)[Kin&#39;eer nods as if this makes sense, &quot;A true trap. That door isn&#39;t the intended exit, therefore there must be a secret exit.&quot;](else:)[Kin&#39;eer nods grimly, &quot;A true trap. A door built for nothing but hurting whoever opens it.&quot;]
+    Dusk wipes his brow, obviously tired from all the healing he&#39;s done today. He couldn&#39;t heal you fully, but it doesn&#39;t really hurt anymore, so you accept the healing you got.
+    (if: $Secretfound is 0)[As he stands, he stretches and points to the wall to his left, casually revealing, &quot;That wall there. The magic in here dissipated when the explosion went off so I can see clearer now. There&#39;s a button hidden as a stone, which will reveal the door.&quot;
+    Alkin walks over to the wall, pressing the stones. After a few tries, his hand presses down on a stone that moves into the wall with a click. The rest of the stones in the wall start to move, then, and a secret passageway is revealed! Dusk claps happily at the success of his insight.]
+(else:)[    Dusk glances over at the secret passage you already found, still gaping open in the far wall, and sighs, &quot;Well. At least now we know the door wasn&#39;t hiding anything better.&quot;](set: $Secretfound to 1)
     You go to the entrance of the passage with the rest of your party, checking out the new way you can go.... It&#39;s pitch black in there. Kin&#39;eer wreathes her hand in magical blue flame, but even that seems to barely break open the dark. She&#39;s about to step forward when you have an idea.
 -[[Go to the room past the trapped door]]
 -[[Continue down the secret passage]]
@@ -874,16 +964,17 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
         Vylin seems the most worried, his voice shrill, &quot;Hey, hey, are you okay? Was that an explosion? Did you just shield an explosion?! I-&quot;
         Dawn lightly touches his shoulder, &quot;Vylin. Calm down. Look: $Player is fine.&quot;
         Dawn takes her hand off Vylin and he takes a few deep breaths, nodding thankfully at her. Kin&#39;eer takes a look past the trapped door.
-        Dusk then points to his left, casually revealing, &quot;That wall there. The magic in here dissipated when the explosion went off so I can see clearer now. There&#39;s a button hidden as a stone, which will reveal the door.&quot;
-    Alkin walks over to the wall, pressing the stones. After a few tries, his hand presses down on a stone that moves into the wall with a click. The rest of the stones in the wall start to move, then, and a secret passageway is revealed! Dusk claps happily at the success of his insight.
+        (if: $Secretfound is 0)[Dusk then points to his left, casually revealing, &quot;That wall there. The magic in here dissipated when the explosion went off so I can see clearer now. There&#39;s a button hidden as a stone, which will reveal the door.&quot;
+    Alkin walks over to the wall, pressing the stones. After a few tries, his hand presses down on a stone that moves into the wall with a click. The rest of the stones in the wall start to move, then, and a secret passageway is revealed! Dusk claps happily at the success of his insight.]
+(else:)[    Dusk glances over at the secret passage you already found, still gaping open in the far wall, and sighs, &quot;Well. At least now we know the door wasn&#39;t hiding anything better.&quot;](set: $Secretfound to 1)
     You go to the entrance of the passage with the rest of your party, checking out the new way you can go.... It&#39;s pitch black in there. Kin&#39;eer wreathes her hand in magical blue flame, but even that seems to barely break open the dark. She&#39;s about to step forward when you have an idea.
 -[[Go to the room past the trapped door]]
 -[[Continue down the secret passage]]
     ]</tw-passagedata><tw-passagedata pid="61" name="MAGIC(Vylininjured)" tags="Vylin-injured Tower" position="625,625" size="100,100">	You cast a spell that you remember Dusk teaching you a while ago. A simple shield spell, but you try to use it to contain the explosion so it doesn&#39;t spread. You have your shield on your back, but that wouldn&#39;t protect anyone else, and they&#39;re too close to the explosion to be able to shield themselves.
     You see the glint of your magic cover the air in front of you, and not a millisecond later you see the air swell with fire. The strain on the part of your mind that focuses on magic grows, but you&#39;ve cast spells like this before. It just requires complete concentration.... A flick of flame breaks through the shield, and fear stabs at your mind.
     (if: (random: 1,20) &lt;= 10)[
-        The fear breaks your concentration, and the shield breaks with it. You feel the last bit of the explosion fly out of the broken shield, wreathing your face in heat. You feel your shirt catch fire, then, and you fall back onto the floor. Suddenly you see Dusk standing over you,
-    Dusk wipes his brow, obviously tired from healing both you and the mercenary from earlier. He couldn&#39;t heal you fully, but it doesn&#39;t really hurt anymore, so you accept the healing you got.
+        The fear breaks your concentration, and the shield breaks with it. You feel the last bit of the explosion fly out of the broken shield, wreathing your face in heat. You feel your shirt catch fire, then, and you fall back onto the floor. Suddenly you see Dusk standing over you, putting out the fire and healing you in the same moment.
+    Dusk wipes his brow, obviously tired from all the healing he&#39;s done today. He couldn&#39;t heal you fully, but it doesn&#39;t really hurt anymore, so you accept the healing you got.
         But then you hear Dusk yell, &quot;DAWN, KIN&#39;EER! COME OVER HERE NOW!&quot;
     You look over and see Vylin lying down in a pool of blood. There&#39;s a large piece of wood lodged into his side, and his arm isn&#39;t fully healed either. Dawn instantly puts pressure on the wound and Kin&#39;eer inspects the wood. Both Kin&#39;eer and Dawn have cold, serious expressions on their face while Dusk looks like he&#39;s trying very hard not to panic. Alkin walks over to you, making sure you&#39;re okay, though he isn&#39;t really a healer. You tell him you feel fine, but really you&#39;re worried about Vylin....
     Alkin helps you to your feet as he tries to console you, &quot;Vylin will be okay. I&#39;ve seen both Kin&#39;eer and Dusk heal worse wounds than that, and that&#39;s when they weren&#39;t working together.... Come on, we can go check the next room, since it&#39;s hopefully not trapped anymore.&quot;
@@ -899,8 +990,9 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
         Vylin, though his own arm is in a sling, still seems the most worried for you, his voice shrill, &quot;Hey, hey, are you okay? Was that an explosion? Did you just shield an explosion?! I-&quot;
         Dawn lightly touches his shoulder, &quot;Vylin. Calm down. Look: they&#39;re fine.&quot;
         Dawn takes her hand off Vylin and he takes a few deep breaths, nodding thankfully at her. Kin&#39;eer takes a look past the trapped door.
-        Dusk then points to his left, casually revealing, &quot;That wall there. The magic in here dissipated when the explosion went off so I can see clearer now. There&#39;s a button hidden as a stone, which will reveal the door.&quot;
-    Alkin walks over to the wall, pressing the stones. After a few tries, his hand presses down on a stone that moves into the wall with a click. The rest of the stones in the wall start to move, then, and a secret passageway is revealed! Dusk claps happily at the success of his insight.
+        (if: $Secretfound is 0)[Dusk then points to his left, casually revealing, &quot;That wall there. The magic in here dissipated when the explosion went off so I can see clearer now. There&#39;s a button hidden as a stone, which will reveal the door.&quot;
+    Alkin walks over to the wall, pressing the stones. After a few tries, his hand presses down on a stone that moves into the wall with a click. The rest of the stones in the wall start to move, then, and a secret passageway is revealed! Dusk claps happily at the success of his insight.]
+(else:)[    Dusk glances over at the secret passage you already found, still gaping open in the far wall, and sighs, &quot;Well. At least now we know the door wasn&#39;t hiding anything better.&quot;](set: $Secretfound to 1)
     You go to the entrance of the passage with the rest of your party, checking out the new way you can go.... It&#39;s pitch black in there. Kin&#39;eer wreathes her hand in magical blue flame, but even that seems to barely break open the dark. She&#39;s about to step forward when you have an idea.
 -[[Go to the room past the trapped door]]
 -[[Continue down the secret passage]]
@@ -929,7 +1021,59 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
      You and Dusk are both defending yourselves, but he yells at Dawn, &quot;Hey, Dawn, a little help? I need some cover!&quot;
      Dawn yells back, deflecting an attack with her katana, saving Vylin, &quot;A bit busy over here!&quot;
      -[[Protect Dusk]]
-     -[[Attack the creature]]</tw-passagedata><tw-passagedata pid="64" name="Agree with Dawn" tags="Tower" position="650,875" size="100,100"></tw-passagedata><tw-passagedata pid="65" name="Swap with Vylin" tags="Tower" position="775,875" size="100,100"></tw-passagedata><tw-passagedata pid="66" name="Go check the next room" tags="Tower" position="675,1000" size="100,100"></tw-passagedata><tw-passagedata pid="67" name="Stay in this room" tags="Tower" position="550,1125" size="100,100"></tw-passagedata><tw-passagedata pid="68" name="&quot;Maybe we would&#39;ve handled it better if you helped.&quot;" tags="" position="2000,450" size="100,100">	Dawn glares at you, &quot;Maybe I would&#39;ve helped if you remembered that there&#39;s a clearing that way, where Dusk was leading the guards so I could pick them off for you. You&#39;re the one who decided to take that fight early, in the middle of the woods!&quot;
+     -[[Attack the creature]]</tw-passagedata><tw-passagedata pid="64" name="Agree with Dawn" tags="Secret-passage" position="650,875" size="100,100">(set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Dawn&quot;))(set: $Dawnfriend to it + 3)(set: $Secretfound to 1)
+	You nod. It&#39;s a good plan, and you&#39;re not about to argue with Dawn when she&#39;s actually agreeing with you for once.
+    Dusk, Vylin, and Alkin head for the ruined door. Dusk gives you a little wave and mouths *be careful*, and then they&#39;re gone, and it&#39;s just you, Dawn, and Kin&#39;eer standing at the mouth of the secret passage.
+    Kin&#39;eer&#39;s blue light leads the way. The passage is damp and cold, the walls slick with something you really hope is water, and the dark presses in from all sides like it wants to swallow the light whole. Dawn walks behind you, so quiet that you keep having to look back to make sure she&#39;s still there. She always is, and her ears are always flat.
+    &quot;Something&#39;s following us,&quot; she says, after a while.
+    Kin&#39;eer doesn&#39;t stop walking, &quot;How far?&quot;
+    &quot;Close.&quot; A pause. &quot;Closer.&quot;
+    You turn, and at the very edge of Kin&#39;eer&#39;s blue light you see it: a shape like a person poured out of ink, peeling itself off the ceiling. Then you see the one behind it. And the one behind *that*.
+    Kin&#39;eer sees them too, and for just a moment, you see something on her face you&#39;ve never seen there before. Fear.
+(link: &quot;-Stand and fight&quot;)[(go-to: &quot;Agree with Dawn: stand and fight&quot;)]
+(link: &quot;-Run&quot;)[(go-to: &quot;Agree with Dawn: run&quot;)]</tw-passagedata><tw-passagedata pid="65" name="Swap with Vylin" tags="Tower" position="775,875" size="100,100">(set: $Party to (a: &quot;Dusk&quot;, &quot;Alkin&quot;))(set: $Vylinfriend to it + 3)(set: $Secretfound to 1)
+	You shake your head. If you&#39;re splitting up, you&#39;d rather be with Dusk and Alkin, and you tell Vylin he should go with Dawn and Kin&#39;eer instead.
+    Nobody argues. Vylin actually looks a little *happy* about it, if you&#39;re honest, and he&#39;s at Dawn&#39;s side before she can even finish rolling her eyes. Dawn doesn&#39;t say a word, but she doesn&#39;t tell him to go away, either. Kin&#39;eer gives you a nod, and the three of them disappear into the dark of the secret passage, her blue light shrinking until it&#39;s gone.
+    Then it&#39;s just you, Dusk, and Alkin, stepping through the ruined door.
+    The room on the other side is... normal. Surprisingly, almost *insultingly* normal. Bookshelves, a long table, a worn rug, and a painting of the woods over a cold fireplace. It looks almost exactly like the room you just left. There&#39;s another door on the far side.
+    Alkin stamps his boot on the stone and frowns, &quot;Floor&#39;s wrong. Stone doesn&#39;t sound like that. Too... hollow.&quot;
+    Dusk is squinting at the room like he&#39;s trying to read in the fog, &quot;There&#39;s magic all over this place. A *lot* of it.&quot;
+|a&gt;[(link: &quot;-Let Dusk take a closer look&quot;)[(hide: ?b)
+	You wait while Dusk works. He walks the edge of the room slowly, then crouches down at the edge of the rug and goes very still.
+    &quot;The middle of the floor isn&#39;t real,&quot; he says, &quot;It&#39;s a pit. And there&#39;s-&quot; He stops, tilting his head. &quot;Do you hear that?&quot;
+    You do. Voices, far below you. Shouting. Then a clang, like a metal door being slammed, and a voice you would know anywhere bellowing, &quot;*Hold it shut!*&quot;
+    &quot;Kin&#39;eer!&quot; Alkin yells at the floor.
+    Dusk pulls the illusion away like a sheet off a bed, and the rug and the table vanish. Underneath is a wide pit, and at the bottom of it is a big stone room, where Kin&#39;eer, Dawn, and Vylin have their backs pressed against a metal door that something on the other side is very clearly trying to get through.
+(set: $Duskfriend to it + 2)
+(link: &quot;-Get down there&quot;)[(show: ?ret)]]]
+|b&gt;[(link: &quot;-Cross the room&quot;)[(hide: ?a)
+	You shrug and start across the room. Hollow floors are probably normal in a wizard&#39;s tower-
+    Your foot goes straight through the rug like it isn&#39;t there, and so does the rest of you. You have exactly enough time to realize you&#39;re falling before a hand grabs the back of your collar and you jerk to a stop, dangling over nothing.
+    &quot;*Got ya!*&quot; Alkin grunts, flat on his belly at the edge of the rug, &quot;Stars above, you&#39;re heavier than you look!&quot;
+    You hang there, swinging, and look down. There&#39;s a wide pit underneath the illusion, and at the bottom of it is a big stone room, where Kin&#39;eer, Dawn, and Vylin have their backs pressed against a metal door that something on the other side is very clearly trying to get through.
+    Kin&#39;eer looks up and sees you dangling from the ceiling, and her expression doesn&#39;t change in the slightest, &quot;Good. You&#39;re here. Come down and help.&quot;
+    Dusk pulls the illusion away like a sheet off a bed while Alkin hauls you back up.
+(set: $Alkinfriend to it + 3)
+(link: &quot;-Get down there&quot;)[(show: ?ret)]]]
+|ret)[
+	Around the edge of the pit, an old set of stone stairs spirals down into the dark. You, Dusk, and Alkin take them three at a time.
+(set: $Room3way to &quot;split-above&quot;)(set: $Kinhealth to it - 4)(set: $Vylinhealth to (max: it - 3, 1))(set: $Dawnhealth to it - 2)
+-[[Run down the stairs-&gt;Room 3]]
+]</tw-passagedata><tw-passagedata pid="66" name="Go check the next room" tags="Vylin-injured Tower" position="675,1000" size="100,100">(set: $Party to (a: &quot;Alkin&quot;))
+	You let Alkin help you up, and the two of you leave the others to work on Vylin. You can still hear Dusk&#39;s voice behind you, calm and steady, telling Vylin to look at him, keep looking at him, *stay awake*. You try not to listen too closely.
+    The trapped door is gone, nothing left but a scorched hole in the wall, and the smoke is just starting to clear. Alkin goes first, hammer in hand, and you follow.
+    &quot;Just you and me, then,&quot; he says, trying to sound cheerful about it, &quot;Like the old days. Well. Like a few weeks ago. Same thing.&quot;
+-[[Step into the next room-&gt;Room 2]]</tw-passagedata><tw-passagedata pid="67" name="Stay in this room" tags="Vylin-injured Tower" position="550,1125" size="100,100">	You shake your head. You&#39;re not going anywhere until you know Vylin is going to be okay.
+    Alkin doesn&#39;t argue. He just sits down next to you on the scorched floor, and together you watch the others work. Dawn keeps pressure on the wound while Kin&#39;eer and Dusk heal side by side, Kin&#39;eer&#39;s prayers and Dusk&#39;s chanting overlapping until you can&#39;t tell where one ends and the other begins. The wood comes out, finally, and Vylin screams, and then he goes very, very quiet.
+    Too quiet.
+    Nobody breathes. Dusk&#39;s hands are glowing so bright it hurts to look at them, and his face is white, and he&#39;s saying &quot;come on, come on, come on, *come on*-&quot;
+    Vylin coughs.
+    It&#39;s the best sound you&#39;ve ever heard. Dawn sits back on her heels and puts her face in her hands, and her shoulders shake once, and when she lowers them again her face is perfectly blank. Nobody says anything about it.
+    It&#39;s a long while before anyone is ready to move. Vylin can walk, barely, leaning on Alkin, who carries him more than he helps him. Dusk looks like he could sleep for a week. But when Vylin looks up and finds you still there, he manages a weak smile.
+    &quot;You stayed,&quot; he says, &quot;Thanks. I- I don&#39;t really remember much. But I remember you were there.&quot;
+(set: $Vylinhealth to 3)(set: $Vylinfriend to it + 5)(set: $Duskhealth to it - 4)(set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
+	The smoke has finally cleared, and through the scorched hole where the trapped door used to be, you can see the next room.
+-[[Go into the next room-&gt;Room 2]]</tw-passagedata><tw-passagedata pid="68" name="&quot;Maybe we would&#39;ve handled it better if you helped.&quot;" tags="" position="2000,450" size="100,100">	Dawn glares at you, &quot;Maybe I would&#39;ve helped if you remembered that there&#39;s a clearing that way, where Dusk was leading the guards so I could pick them off for you. You&#39;re the one who decided to take that fight early, in the middle of the woods!&quot;
     Your injured arm throbs in pain with your rise in indignation. You&#39;re about to snap back when Dusk gets between you, trying to placate you both with a smile.
     He speaks in a calm voice, &quot;Hey, we won the fight. No fight goes perfectly, and we all did what we thought was best. Remember: Kin&#39;eer and Alkin have their fight, which we should go help with. We&#39;re a team, we can figure out a fight, right? We&#39;ve done it a hundred times before.&quot;
     You don&#39;t feel like letting this go just yet, but at least Dusk is right about one thing: Kin&#39;eer and Alkin need your help. Dawn appears to agree, and you all start heading back to the tower. Dawn walks slightly apart from and in front of everyone else, obviously upset. Vylin sighs and walks to the front of the group to talk with her. You can&#39;t hear what they&#39;re talking about but you see Dawn snap at Vylin, which makes Vylin flinch. This just makes you angrier at Dawn, but then you see Vylin compose himself and he starts talking calmly back to Dawn. Courageous, but Dawn isn&#39;t easy to appease.... But she doesn&#39;t snap back, instead she starts talking at a reasonable volume, which makes Vylin visibly relax. Dusk hangs back to talk with you.
@@ -992,9 +1136,64 @@ He still smiles, even though he instantly sees through your lie.
 ]
 (hide: ?5)
 ]]]]
-(set: $Dawnfriend to $Dawnfriend-15)</tw-passagedata><tw-passagedata pid="69" name="Let it go. No use getting into an argument." tags="" position="2225,500" size="100,100"></tw-passagedata><tw-passagedata pid="70" name="Let Dusk heal you" tags="" position="1950,550" size="100,100">(set: $Larminjured to 0)(set: $Youhealth to 15)
-</tw-passagedata><tw-passagedata pid="71" name="Ask Dusk to heal Alkin" tags="" position="2050,550" size="100,100">(set: $Alkinhealth to 30)(set: $Youhealth to (min: $Youhealth + 5, 15))
-</tw-passagedata><tw-passagedata pid="72" name="Ignore feeling" tags="Tower" position="1375,125" size="100,100"></tw-passagedata><tw-passagedata pid="73" name="Spooky" tags="Tower" position="1375,225" size="100,100"></tw-passagedata><tw-passagedata pid="74" name="Protect Dusk" tags="Secret-passage" position="1200,825" size="100,100">	However dangerous it is, you have a responsibility to your party, and that includes Dusk. You rush over to guard him, and he crouches down towards the ground behind you.
+(set: $Dawnfriend to $Dawnfriend-15)</tw-passagedata><tw-passagedata pid="69" name="Let it go. No use getting into an argument." tags="" position="2225,500" size="100,100">	You bite your tongue. Dawn&#39;s not wrong, exactly, and you&#39;re not going to win an argument with her when you&#39;re bleeding and she&#39;s not. You just shrug, and nod, and let it go.
+    Dawn blinks at you, like she was ready for a fight and doesn&#39;t know what to do now that there isn&#39;t one. Then she nods back, once, and turns towards the tower.
+    Dusk falls into step next to you as you all start walking back, and he&#39;s smiling, &quot;That was very grown-up of you. Honestly, I was ready to jump between you two again.&quot;
+    You tell him you&#39;re too tired to fight with anyone who isn&#39;t trying to stab you.
+    He laughs, &quot;Fair. For what it&#39;s worth, I forgot about the clearing too. I was mostly running in a direction and hoping. Dawn&#39;s just... Dawn. She&#39;d never say it, but I think she was worried when you turned around. She just shows it by being angry.&quot;
+    Up ahead, Vylin is walking next to Dawn, and you&#39;re pretty sure you see her almost smile at something he says.
+    Sure enough, the tower comes into view, and Kin&#39;eer and Alkin are already cleaning up the bodies of the guards they fought.(set: $Party to (a:&quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
+    Alkin looks up, smiling and waving, &quot;Looks like you all dealt with your fight well enough! Oh, but you....&quot;
+    Alkin and Kin&#39;eer notice how you&#39;re hurt, but at this point you just shrug. Dusk motions for you to sit down, and he starts to heal you. As he does so you also notice that Alkin himself is hurt, and trying very hard to pretend he isn&#39;t.(set: $Alkinhealth to $Alkinhealth - 8)(set: $Duskfriend to it + 2)
+-[[Let Dusk heal you]]
+-[[Ask Dusk to heal Alkin]]</tw-passagedata><tw-passagedata pid="70" name="Let Dusk heal you" tags="" position="1950,550" size="100,100">(set: $Larminjured to 0)(set: $Youhealth to 15)(set: $Dawnfriend to it - 2)
+	You let Dusk work. Nobody objects. Your arm is the one bleeding, after all, and the warm-cold rush of Dusk&#39;s healing feels better than any bed you&#39;ve slept in for weeks. You flex your fingers when he&#39;s done, and they actually listen to you.
+    You do catch Dawn watching, though. Her eyes go from you, to Alkin, who&#39;s quietly wrapping a cloth around his own arm, and back to you, and her ears twitch once before she looks away. She doesn&#39;t say anything. She doesn&#39;t have to.
+    Once everyone&#39;s patched up enough, Kin&#39;eer and Alkin drag the guards&#39; bodies inside the tower, out of sight of the road, and lay them in the corner of the first room. One of the guards is still alive, barely, and Dusk kneels next to him with a sigh and gets to work. Of course he does.
+    The room the guards came from is the first real room of the tower: bookshelves, a long table, a fireplace that hasn&#39;t been lit in a long time. Vylin wanders over to the bookshelves, and you spot a door on the far side of the room. It&#39;s not locked as far as you can tell, so you could probably go ahead and open it.
+-[[Open the next door]]
+-[[Help your party clear the room]]</tw-passagedata><tw-passagedata pid="71" name="Ask Dusk to heal Alkin" tags="" position="2050,550" size="100,100">(set: $Youhealth to (min: $Youhealth + 5, 15))(set: $Alkinhealth to 30)(set: $Alkinfriend to it + 5)
+	You wave Dusk off and point at Alkin.
+    Alkin immediately puts his hands up, &quot;Oh no. No, no, no. I&#39;m fine! This is a scratch! Dwarves have scratches like this every day before breakfast. Heal the one who&#39;s bleeding all over the grass!&quot;
+    Dusk looks between the two of you, and then he very calmly takes Alkin&#39;s arm, rolls up his sleeve, and reveals a cut a lot deeper than a scratch.
+    &quot;...Before a *big* breakfast,&quot; Alkin mutters.
+    Dusk heals him while he grumbles, and when he&#39;s done Alkin flexes his arm, then claps you on the back hard enough to rattle your teeth, &quot;Thank you, friend. Truly. I&#39;ll owe you a drink when we&#39;re out of this place.&quot; Dusk still manages to spare a little for you, too, enough that you&#39;re not bleeding anymore, even if your arm is still stiff and sore.
+    Once everyone&#39;s patched up enough, Kin&#39;eer and Alkin drag the guards&#39; bodies inside the tower, out of sight of the road, and lay them in the corner of the first room. One of the guards is still alive, barely, and Dusk kneels next to him with a sigh and gets to work. Of course he does.
+    The room the guards came from is the first real room of the tower: bookshelves, a long table, a fireplace that hasn&#39;t been lit in a long time. Vylin wanders over to the bookshelves, and you spot a door on the far side of the room. It&#39;s not locked as far as you can tell, so you could probably go ahead and open it.
+-[[Open the next door]]
+-[[Help your party clear the room]]</tw-passagedata><tw-passagedata pid="72" name="Ignore feeling" tags="Tower" position="1375,125" size="100,100">	You shake your head, and Kin&#39;eer seems to accept that, turning back to the room. She raises her hand, and her magic wreathes it in blue flame. In the light you can see bookshelves, a long table, and chairs knocked over in the guards&#39; rush to get out.
+    You take a step further in, and that&#39;s when you notice the smell. Damp. Cold. Like the bottom of a well.
+    You don&#39;t have time to say anything before it drops on you from the ceiling.
+    It&#39;s heavy, and cold, and *wet*, and it knocks you flat on your back. Something black and glistening is on top of you, shaped like a person poured out of ink, and it&#39;s going for your arm. For your *wound*.
+(set: $Youhealth to it - 2)
+(link: &quot;-Yell for Kin&#39;eer&quot;)[(set: $Voidmove to &quot;call&quot;)(go-to: &quot;Ignore feeling: the fight&quot;)]
+(link: &quot;-Fight it off yourself&quot;)[(set: $Voidmove to &quot;fight&quot;)(set: $Youhealth to it - 3)(go-to: &quot;Ignore feeling: the fight&quot;)]</tw-passagedata><tw-passagedata pid="73" name="Spooky" tags="Tower" position="1375,225" size="100,100">	You nod, and Kin&#39;eer&#39;s whole posture changes. She doesn&#39;t argue, or ask what you mean. She just raises her shield, wreathes her free hand in blue flame, and steps in front of you.
+    &quot;Stay behind me,&quot; she says quietly, &quot;and tell me if it gets worse.&quot;
+    In the blue light you can see bookshelves, a long table, chairs knocked over in the guards&#39; rush to get out. And a smell. Damp, cold, like the bottom of a well. You open your mouth to say so, but Kin&#39;eer is already moving.
+    She spins and slams her shield upwards, and something black and glistening that was dropping from the ceiling right onto *you* hits it instead and goes flying across the room. It lands in a splash, then pulls itself back up, shaped like a person poured out of ink.
+    Kin&#39;eer doesn&#39;t even look surprised, &quot;There you are.&quot;
+|a&gt;[(link: &quot;-Stay behind Kin&#39;eer&quot;)[(hide: ?b)
+	You stay behind her, like she asked, and watch Kin&#39;eer do what Kin&#39;eer does best. The creature lashes at her, again and again, and she takes every hit on her shield, giving ground one careful step at a time and never letting it get past her to you. Her mace doesn&#39;t seem to hurt it much. Her blue fire does, a little, and it starts keeping its distance from her hand.
+(set: $Kinfriend to it + 5)(set: $Kinhealth to it - 4)
+(link: &quot;-Keep watching&quot;)[(show: ?ret)]]]
+|b&gt;[(link: &quot;-Help her fight&quot;)[(hide: ?a)(set: _roll to (random: 1,20))
+	You draw your sword, injured arm or not, and step up next to her. Kin&#39;eer shoots you a look, but she doesn&#39;t tell you to go back.
+(if: _roll &lt; 8)[	The creature notices you the moment you step out from behind her shield, and it goes straight for your wound. You get your sword up, but it&#39;s slow, and the creature&#39;s whip catches you across the forearm. The cold goes all the way to the bone.(set: $Youhealth to it - 3)](else:)[	Together you push the creature back. It keeps trying to get at you, but every time it does Kin&#39;eer is there, and every time it goes for Kin&#39;eer you get a cut in. It&#39;s not hurting it much, but it&#39;s keeping it off balance.]
+(set: $Kinhealth to it - 6)
+(if: $Youhealth &lt;= 0)[
+	Your legs go out from under you. Kin&#39;eer shouts your name, and you see her turn, and you see the creature use that moment to get past her. It&#39;s the last thing you see.
+(link: &quot;-???&quot;)[(go-to: &quot;Death&quot;)]
+](else:)[(link: &quot;-Keep fighting&quot;)[(show: ?ret)]]]]
+|ret)[
+	Then the room fills with light, *real* light, and the creature shrieks. Dusk is in the doorway with his hands raised, the rest of your party right behind him. Alkin&#39;s hammer and Dawn&#39;s arrows finish what Kin&#39;eer started, and the creature melts into a puddle of inky black.
+    Dusk heals the poison out of your arm without being asked, and Kin&#39;eer, for once, lets him heal the cuts on her arms, too.
+    &quot;You were right,&quot; she tells you, as Dusk works, &quot;There was something wrong in this room. Thank you for telling me.&quot;
+(set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))(set: $Poisoned to 0)(set: $Youhealth to (max: it, 9))(set: $Kinhealth to (min: it + 6, 40))(set: $Secretfound to 1)
+	When everyone has caught their breath, Alkin finds where the creature came from: a section of the far wall hanging open like a door, and behind it, a passage so dark it looks solid. On the other side of the room there&#39;s a heavy wooden door, completely untouched.
+    Two ways forward. The door, or the dark.
+-[[Open the door-&gt;BOOM]]
+-[[Continue down the secret passage]]
+]</tw-passagedata><tw-passagedata pid="74" name="Protect Dusk" tags="Secret-passage" position="1200,825" size="100,100">	However dangerous it is, you have a responsibility to your party, and that includes Dusk. You rush over to guard him, and he crouches down towards the ground behind you.
     You know runic magic when you see it, and suddenly you understand why he needs protection. You raise your sword, determined to protect Dusk until he gets his spell finished.
         (if: (random: 1,20) &lt;= 5)[
         (set: $Youhealth to $Youhealth - 5)
@@ -1025,7 +1224,7 @@ He still smiles, even though he instantly sees through your lie.
        Before you can even nod or shake your head, there&#39;s a wet sound behind you. You look back at Dawn, and she&#39;s also looking up and behind her.... You see it: a Void hanging from the ceiling, dripping onto the floor as it reforms in front of you.... Dawn slowly draws her sword, but Dusk grabs her arm. No one except Dusk ever touches Dawn, and even Dusk is hesitant to ever do that. Dawn jumps, turns, and notices alongside you why Dusk is pulling the both of you down the corridor.... There&#39;s another. And another. And another. The walls move as if a watery wall of death....
        Kin&#39;eer is the first to dart down the corridor, armor clanging, immediately followed by Dawn, Dusk, Vylin, you, then Alkin. You think you see many things out of the corner of your eye, but you don&#39;t believe any of them. You see hundreds, maybe more of the Voids. You see a few that are as large as the entire first room, you see some that are smaller than Dawn. All you know is that, no, you&#39;re not in a hallway. Not anymore. You are in a lair, and there is no turning back from the wave of deformed monsters following you.
        You hear Kin&#39;eer bash into something in front of you, and the party stops in its tracks. There&#39;s a solid metal door that looks like it could take enough of a beating to hide behind safely. Kin&#39;eer bashes her shoulder into it once, twice, three times. It doesn&#39;t budge. It&#39;s securely closed, tight and you hope not locked.
-        (go-to: &quot;Room 3&quot;)
+        (link: &quot;-Open the door&quot;)[(set: $Room3way to &quot;chased&quot;)(go-to: &quot;Room 3&quot;)]
         ]
         |3&gt;[(link: &quot;-\&quot;We should rest here.\&quot;&quot;)[
         Everyone raises their eyebrows at you, confused, but then Vylin pitches in, &quot;Actually, I think they might be right. Dusk&#39;s light spell is here, and I know you all can see fine in the dark but Alkin and I were struggling. If we&#39;re going to rest, I&#39;d like to do it here.&quot;
@@ -1036,7 +1235,11 @@ He still smiles, even though he instantly sees through your lie.
         Kin&#39;eer shakes her head, &quot;It doesn&#39;t matter. $Player is injured, and they want to rest here, so this is where we&#39;re staying.&quot;
         (link: &quot;-Rest&quot;)[
         (if: (random: 1,20) &lt;= 3)[
-        As you&#39;re setting up camp
+        As you&#39;re setting up camp, you notice Dawn perk up, reaching for a weapon. You know what that means. She doesn&#39;t say a word. You breathe, in, out, and look up at the ceiling, where the light stops. You stare right at it, and you see the Void descend into the light.... Slowly, you draw your weapon. You can handle this, and Dawn walks up to your side to join in this fight.... Where&#39;s everyone else, though? You turn to look, knowing that your fight is at a slow standoff at the moment....
+        No. No it&#39;s not. There is blood on the floor behind you, and you see Alkin&#39;s body on the floor, hole in his chest.... There&#39;s two Voids standing over him. Two more of the creatures. You go back to back with Dawn, stomach dropping, but then you hear a yell. You see Dusk and Vylin fighting another Void together, bigger than all the others combined.... You feel a pull at your stomach. It feels like... Death?
+        You have felt this feeling before. That cold hand. You have been revived with magic before on your adventure, which is why Alkin&#39;s situation is only mildly traumatizing, but... this is different. This is not the same.... You notice Dawn shaking behind you, and you fall to your knees. A Void approaches you, and you can swear it&#39;s laughing. You close your eyes.
+        (link: &quot;-Continue?&quot;)[
+        (go-to: &quot;Death&quot;)]
         ]
         (else:)[
         (go-to: &quot;Rest&quot;)
@@ -1055,7 +1258,7 @@ He still smiles, even though he instantly sees through your lie.
         It doesn&#39;t take long for Dusk&#39;s light spell to be left behind and for the party to be subjected to the dark once more. You close your eyes as you walk, just sticking next to Kin&#39;eer with Alkin, and you try to ignore the pain. You&#39;re starting to get that lightheaded feeling you sometimes get when you lose too much blood, but you have been hurt worse before. Not too many times before, but it has happened.
         You start hearing noises behind you, far off, back where Dusk&#39;s light was. You can almost imagine a horde of those Voids descending onto the clear spot, looking for prey. You shiver, but continue into a large cavern you can see ahead.
         (link: &quot;-Follow the party into the cavern&quot;)[
-        (go-to: &quot;Room 3&quot;)
+        (set: $Room3way to &quot;passage&quot;)(go-to: &quot;Room 3&quot;)
         ]
         (hide:?3)]]
         |3&gt;[(link: &quot;-\&quot;We should rest here.\&quot;&quot;)[
@@ -1103,7 +1306,7 @@ He still smiles, even though he instantly sees through your lie.
        Kin&#39;eer is the first to dart down the corridor, armor clanging, immediately followed by Dawn, Dusk, Vylin, you, then Alkin. You think you see many things out of the corner of your eye, but you don&#39;t believe any of them. You see hundreds, maybe more of the Voids. You see a few that are as large as the entire first room, you see some that are smaller than Dawn. All you know is that, no, you&#39;re not in a hallway. Not anymore. You are in a lair, and there is no turning back from the wave of deformed monsters following you.
        You hear Kin&#39;eer bash into something in front of you, and the party stops in its tracks. There&#39;s a solid metal door that looks like it could take enough of a beating to hide behind safely. Kin&#39;eer bashes her shoulder into it once, twice, three times. It doesn&#39;t budge. It&#39;s securely closed, tight and you hope not locked.
         (link: &quot;-Open the door&quot;)[
-        (go-to: &quot;Room 3&quot;)]
+        (set: $Room3way to &quot;chased&quot;)(go-to: &quot;Room 3&quot;)]
         ]]
         |3&gt;[(link: &quot;-\&quot;We should rest here.\&quot;&quot;)[
         Everyone raises their eyebrows at you, confused, but then Vylin pitches in, &quot;Actually, I think they might be right. Dusk&#39;s light spell is here, and I know you all can see fine in the dark but Alkin and I were struggling. If we&#39;re going to rest, I&#39;d like to do it here.&quot;
@@ -1139,7 +1342,7 @@ He still smiles, even though he instantly sees through your lie.
        Kin&#39;eer is the first to dart down the corridor, armor clanging, immediately followed by Dawn, Dusk, Vylin, you, then Alkin. You think you see many things out of the corner of your eye, but you don&#39;t believe any of them. You see hundreds, maybe more of the Voids. You see a few that are as large as the entire first room, you see some that are smaller than Dawn. All you know is that, no, you&#39;re not in a hallway. Not anymore. You are in a lair, and there is no turning back from the wave of deformed monsters following you.
        You hear Kin&#39;eer bash into something in front of you, and the party stops in its tracks. There&#39;s a solid metal door that looks like it could take enough of a beating to hide behind safely. Kin&#39;eer bashes her shoulder into it once, twice, three times. It doesn&#39;t budge. It&#39;s securely closed, tight and you hope not locked.
         (link: &quot;-Follow the party into the cavern&quot;)[
-        (go-to: &quot;Room 3&quot;)
+        (set: $Room3way to &quot;chased&quot;)(go-to: &quot;Room 3&quot;)
         ]
         (hide:?3)]]
         |3&gt;[(link: &quot;-\&quot;We should rest here.\&quot;&quot;)[
@@ -1166,7 +1369,12 @@ He still smiles, even though he instantly sees through your lie.
         ]]
     ]
     (set: $Duskfriend to $Duskfriend + 5)
-    (set: $Dawnfriend to $Dawnfriend +2)</tw-passagedata><tw-passagedata pid="75" name="Attack the creature" tags="Secret-passage" position="1325,825" size="100,100"></tw-passagedata><tw-passagedata pid="76" name="Death" tags="" position="925,0" size="100,100">(set: $Party to (a:))
+    (set: $Dawnfriend to $Dawnfriend +2)</tw-passagedata><tw-passagedata pid="75" name="Attack the creature" tags="Secret-passage" position="1325,825" size="100,100">	Defending is for people who want the fight to last longer. You raise your sword and charge straight at the creature.
+    It doesn&#39;t even dodge. Your sword goes into it, and through it, and out the other side, and the creature simply... closes around the blade like water. You try to pull it free and it won&#39;t come. And then the creature isn&#39;t in front of you anymore. It&#39;s *around* you.
+    It&#39;s cold. It&#39;s so cold. You hear Dusk shout your name, and you see the beginnings of his spell flare up on the floor behind you, bright and beautiful and much too late. The creature fills your eyes, and your mouth, and your lungs, and the last thing you hear is Kin&#39;eer roaring, actually *roaring*, as she runs towards you.
+    Then there is only the dark.
+(set: $Youhealth to 0)
+(link: &quot;-???&quot;)[(go-to: &quot;Death&quot;)]</tw-passagedata><tw-passagedata pid="76" name="Death" tags="" position="925,0" size="100,100">(set: $Party to (a:))
 	You don&#39;t know where you are, how you got here, or what it means. What was your name? $Player? Maybe something like that. It&#39;s the first thing you try to recall, and it&#39;s the first alarm bell that goes off in your head. You should be able to remember that easier.
     You look around. You&#39;re in a dark room, tall, wide, and extravagant in every way. It&#39;s almost beautiful in a way, but it&#39;s remarkably dull.
     You hear a voice, deep and powerful, &quot;You did well. Short as a candle or as total as a wildfire, it always ends here.&quot;
@@ -1188,7 +1396,56 @@ He still smiles, even though he instantly sees through your lie.
     Back? You remember. The wizard tower, the fights, the pain, the fear, the adventure. Flashes of it but never the whole picture. You reach for a weapon you don&#39;t have, and its disappearance doesn&#39;t even surprise you for some reason. You know that you have no choice in what&#39;s about to happen.
     (link: &quot;-Go back.&quot;)[
     (go-to: &quot;Adventure start&quot;)
-    ]]</tw-passagedata><tw-passagedata pid="77" name="Room 3" tags="Tower" position="1200,1025" size="100,100"></tw-passagedata><tw-passagedata pid="78" name="Rest" tags="Secret-passage" position="1200,925" size="100,100">	This passage is awful, horrible, slimy, damp, cold, dangerous, and you hate, hate, HATE IT! You just can&#39;t shake this awful feeling from your spine, always crawling there like someone is watching you. Still, you set up camp (if: $Larminjured is not 0 or $Rarminjured is not 0)[,favoring your injured arm,] and make sure that even if you&#39;re uncomfortable you&#39;ll make camp the same as always.(if: $Larminjured is not 0 or $Rarminjured is not 0)[ Dusk even comes over to help you a little bit after he&#39;s done, since your injury slowed you down a bit.(Set: $Duskfriend to $Duskfriend + 2)]
+    ]]</tw-passagedata><tw-passagedata pid="77" name="Room 3" tags="Tower" position="1200,1025" size="100,100">(if: $Room3way is &quot;chased&quot;)[	You all pile through the door, and Kin&#39;eer and Alkin slam it shut behind you and throw their weight against it. Something on the other side hits it, hard, and the whole door shudders. Then it hits it again. Dusk slaps his hands against the metal and you see runes flare along the edges of the door, bright and hot, and on the other side something *shrieks*.
+    Then... silence.
+    Nobody moves for a long time. Vylin is shaking. Dawn is crouched with her ear to the door, listening. Alkin is breathing like a bellows. You&#39;re all too busy staring at that door to look at anything else, and it&#39;s a long while before anyone even thinks to look around.
+    You&#39;re in a big stone room, almost a cavern, with a ceiling so high you can&#39;t see it in the dark. On the far wall there&#39;s another door, a normal wooden one, with warm yellow light spilling out from underneath it.
+    &quot;I don&#39;t care what&#39;s behind that door,&quot; Alkin pants, &quot;As long as it isn&#39;t *those*.&quot;
+](else-if: $Room3way is &quot;stairs&quot;)[	The stairs spiral down around the edge of the pit for a long, long time, and when you finally reach the bottom you&#39;re standing in a big stone room, almost a cavern. Far above you, the hole you came down through is a small circle of light.
+    (if: $Secretfound is 1)[Across the room is a solid metal door, scratched and dented from the other side. Dawn sniffs at it and grimaces, &quot;That&#39;s where the secret passage comes out. It smells like those things.&quot; Nobody suggests opening it.](else:)[Across the room is a solid metal door, scratched and dented, like something has been trying very hard to get through it from the other side. Nobody suggests opening it.]
+    On the opposite wall there&#39;s another door, a normal wooden one, with warm yellow light spilling out from underneath it.
+](else-if: $Room3way is &quot;dropped&quot;)[	You climb down the rope hand over hand, and at the bottom you find (print: $Fallen) sitting on a pile of old sacks, bruised and dusty and very embarrassed, but alive. The rest of the party comes down one at a time, and when everyone is at the bottom you look around.
+    You&#39;re in a big stone room, almost a cavern. Far above you, the hole you came through is a small circle of light, and from down here it&#39;s very obvious that the &quot;floor&quot; up there was an illusion the whole time.
+    (if: $Secretfound is 1)[Across the room is a solid metal door, scratched and dented from the other side. That must be where the secret passage comes out. Nobody suggests opening it.](else:)[Across the room is a solid metal door, scratched and dented, like something has been trying very hard to get through it from the other side. Nobody suggests opening it.]
+    On the opposite wall there&#39;s another door, a normal wooden one, with warm yellow light spilling out from underneath it.
+](else-if: $Room3way is &quot;rescue&quot;)[	The stairs spiral down around the edge of the pit, and at the bottom you find Kin&#39;eer, Dawn, and Alkin, bruised and dusty and very, *very* annoyed. Alkin throws his arms around Dusk and lifts him clear off the ground. Dawn glares up at the hole in the ceiling like she wants to fight it. Kin&#39;eer brushes the dust off her armor and doesn&#39;t say a single word about falling through a floor, so nobody else does, either.
+    You&#39;re in a big stone room, almost a cavern. Across it there&#39;s a solid metal door, scratched and dented from the other side. &quot;That&#39;s where the secret passage comes out,&quot; Dawn says, &quot;We heard things scratching at it the whole time we were down here.&quot; Nobody suggests opening it.
+    On the opposite wall there&#39;s another door, a normal wooden one, with warm yellow light spilling out from underneath it.
+](else-if: $Room3way is &quot;split-below&quot;)[	You tumble through the door, and Kin&#39;eer slams it shut behind you and throws her weight against it, and you and Dawn throw yours right next to her. Something on the other side hits it. Hard. Then again. And again. The hinges groan.
+    &quot;We cannot hold this forever!&quot; Kin&#39;eer grits out.
+    &quot;Need a hand?&quot;
+    You all look up. High above you, a round patch of the ceiling shimmers, ripples like water, and then simply *disappears*, and through the hole you can see Dusk&#39;s face peering down at you, Alkin and Vylin squeezed in on either side of him.
+    &quot;There&#39;s stairs!&quot; Vylin calls, pointing, &quot;Hold on!&quot;
+    They come running down an old staircase that spirals around the edge of the hole, and the moment Dusk reaches the bottom he slaps both his hands against the metal door. Runes flare along its edges, bright and hot, and on the other side something *shrieks*. Then, silence.
+    Dusk turns around, grinning and out of breath, &quot;So. How was the secret passage?&quot;
+    Dawn just looks at him. Then, very quietly, she leans her forehead against his shoulder for exactly one second before she pulls away. Dusk&#39;s grin goes soft. Nobody says anything about it.
+    You&#39;re in a big stone room, almost a cavern. On the far wall there&#39;s another door, a normal wooden one, with warm yellow light spilling out from underneath it.
+](else-if: $Room3way is &quot;split-above&quot;)[	You hit the bottom of the stairs running and throw your weight against the metal door next to Kin&#39;eer, Dawn, and Vylin. Something on the other side hits it, hard, and the hinges groan. Dusk slaps both his hands against the metal, and runes flare along its edges, bright and hot. On the other side something *shrieks*. Then, silence.
+    Vylin slides down the door until he&#39;s sitting on the floor, &quot;Oh, good. Great. Love that. Let&#39;s never do the secret passage again.&quot;
+    &quot;You took long enough,&quot; Dawn says to Dusk, but she&#39;s standing a lot closer to him than she usually does.
+    You&#39;re in a big stone room, almost a cavern. Far above you, the hole you came through is a small circle of light. On the far wall there&#39;s another door, a normal wooden one, with warm yellow light spilling out from underneath it.
+](else-if: $Room3way is &quot;fell&quot;)[	You groan, and roll over, and sit up very, very slowly.
+    You&#39;re alone. You&#39;re in a big stone room, almost a cavern, and the only light is coming from far above you, where the hole you fell through is a small, bright circle. You can hear your party up there, shouting your name.
+    (if: $Secretfound is 1)[Across the room is a solid metal door, scratched and dented from the other side, and with a sinking feeling you realize that it must be where the secret passage comes out. Whatever made those scratches is on the other side of it.](else:)[Across the room is a solid metal door, scratched and dented from the other side, like something has been trying very hard to get through. You have no idea where it goes, and you really don&#39;t want to find out.]
+    On the opposite wall there&#39;s another door, a normal wooden one, with warm yellow light spilling out from underneath it. It&#39;s the only friendly-looking thing you&#39;ve seen all day.
+|wait&gt;[(link: &quot;-Wait for your party&quot;)[(hide: ?go)
+	You shout back up that you&#39;re alive, and settle in to wait. It doesn&#39;t take long. (if: $Abovegroup contains &quot;Dusk&quot;)[The circle of light ripples, and then the whole illusion is pulled away like a sheet off a bed, revealing an old staircase spiraling down around the edge of the hole. (print: $Abovegroup&#39;s 1st) is the first one down it.](else:)[A rope comes snaking down out of the hole, and (print: $Abovegroup&#39;s 1st) comes climbing down it, very carefully.] Eventually, everyone else catches up too, and Dusk fusses over your bruises while Kin&#39;eer lectures you about walking across rooms you haven&#39;t checked.
+    You let her. You&#39;ve earned it.
+(set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))(set: $Youhealth to (min: it + 2, 15))(set: $Kinfriend to it + 2)
+-[[Open the wooden door-&gt;Merchant]]]]
+|go&gt;[(link: &quot;-Go on without them&quot;)[(hide: ?wait)(set: $Alone to 1)
+	They&#39;ll find their way down. They always do. And you don&#39;t love the idea of sitting in the dark next to that metal door, waiting to find out what made those scratches.
+    You shout up that you&#39;re going on ahead, and you don&#39;t wait to hear what Kin&#39;eer has to say about that. You limp across the room towards the wooden door and the warm light underneath it.
+-[[Open the wooden door-&gt;Merchant]]]]
+](else:)[	The end of the passage opens up into a big stone room, almost a cavern, and after that damp, dark corridor it feels like stepping out into fresh air. The ceiling is high above you, and most of it is rough, dark stone....
+    ...most of it.
+    Dusk stops in the middle of the room and squints up, &quot;Huh. Look at that. Part of the ceiling isn&#39;t real.&quot; He points, and when you look closely you can see it: a round patch of ceiling that shimmers, very faintly, like heat over a road. &quot;It&#39;s an illusion. There&#39;s a room up there. I&#39;d bet anything that&#39;s the room past the trapped door.&quot;
+    Vylin shudders, &quot;So if we&#39;d gone that way, we would&#39;ve-&quot;
+    &quot;Fallen straight through it and landed right here,&quot; Kin&#39;eer finishes, &quot;Yes. I am glad we took the long way.&quot;
+    On the far wall there&#39;s another door, a normal wooden one, with warm yellow light spilling out from underneath it.
+]
+(unless: $Room3way is &quot;fell&quot;)[(set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
+-[[Open the wooden door-&gt;Merchant]]]</tw-passagedata><tw-passagedata pid="78" name="Rest" tags="Secret-passage" position="1200,925" size="100,100">	This passage is awful, horrible, slimy, damp, cold, dangerous, and you hate, hate, HATE IT! You just can&#39;t shake this awful feeling from your spine, always crawling there like someone is watching you. Still, you set up camp (if: $Larminjured is not 0 or $Rarminjured is not 0)[,favoring your injured arm,] and make sure that even if you&#39;re uncomfortable you&#39;ll make camp the same as always.(if: $Larminjured is not 0 or $Rarminjured is not 0)[ Dusk even comes over to help you a little bit after he&#39;s done, since your injury slowed you down a bit.(Set: $Duskfriend to $Duskfriend + 2)]
     Finally, you finish and you get to relax for a bit. You feel better both physically and mentally, but you know that after everything that has happened you might want to check in with your team. Then again, most of them are resting, and you can&#39;t stay here in camp forever. You should probably just check in with whoever you need to or want to talk with most.
     |1&gt;[(link: &quot;-Check with Kin&#39;eer&quot;)[
     Kin&#39;eer is by her tent sharpening her blade and polishing her armor. These are the few moments where she lets the armor come off. She takes very good care of her things, and is so focused that she only acknowledges you with a basic grunt as you come close.
@@ -1220,7 +1477,7 @@ He still smiles, even though he instantly sees through your lie.
     You walk away, waving at Kin&#39;eer as she continues to work on her things. You sit, rest, and maybe even get an hour or so of sleep in this strange, icky passageway. You swear you can hear slick sounds, but every time you look you see nothing.
     After everyone has gotten an adequate amount of rest, maybe four or five hours, you all start packing your things. You continue on your way through the passage, and at the end of the passage you can see a solid door. Kin&#39;eer gets to it first, checking for a way to unlock it. She can&#39;t find one so she motions for Dawn to check for traps. Dawn only finds that the door opens smoothly without lock or trap.
     The party walks calmly into the next room, glad to be rid of that awful passageway.
-    (link: &quot;-Continue&quot;)[(display: &quot;Rest recovery&quot;)
+    (link: &quot;-Continue&quot;)[(display: &quot;Rest recovery&quot;)(set: $Room3way to &quot;passage&quot;)
     (go-to: &quot;Room 3&quot;)
     ]
     ]]
@@ -1244,7 +1501,7 @@ He still smiles, even though he instantly sees through your lie.
     You walk away from Alkin, and he waves at you with a smile on his face.
     After everyone has gotten an adequate amount of rest, maybe four or five hours, you all start packing your things. You continue on your way through the passage, and at the end of the passage you can see a solid door. Kin&#39;eer gets to it first, checking for a way to unlock it. She can&#39;t find one so she motions for Dawn to check for traps. Dawn only finds that the door opens smoothly without lock or trap.
     The party walks calmly into the next room, glad to be rid of that awful passageway.
-    (link: &quot;-Continue&quot;)[(display: &quot;Rest recovery&quot;)
+    (link: &quot;-Continue&quot;)[(display: &quot;Rest recovery&quot;)(set: $Room3way to &quot;passage&quot;)
     (go-to: &quot;Room 3&quot;)
     ]
     ]
@@ -1300,7 +1557,7 @@ He still smiles, even though he instantly sees through your lie.
     You walk away from Vylin, and he starts playing that song again.
     After everyone has gotten an adequate amount of rest, maybe four or five hours, you all start packing your things. You continue on your way through the passage, and at the end of the passage you can see a solid door. Kin&#39;eer gets to it first, checking for a way to unlock it. She can&#39;t find one so she motions for Dawn to check for traps. Dawn only finds that the door opens smoothly without lock or trap.
     The party walks calmly into the next room, glad to be rid of that awful passageway.
-    (link: &quot;-Continue&quot;)[(display: &quot;Rest recovery&quot;)
+    (link: &quot;-Continue&quot;)[(display: &quot;Rest recovery&quot;)(set: $Room3way to &quot;passage&quot;)
     (go-to: &quot;Room 3&quot;)
     ]
     ]
@@ -1332,7 +1589,7 @@ He still smiles, even though he instantly sees through your lie.
     You walk away from Dusk, and he goes back to studying his light spell.
     After everyone has gotten an adequate amount of rest, maybe four or five hours, you all start packing your things. You continue on your way through the passage, and at the end of the passage you can see a solid door. Kin&#39;eer gets to it first, checking for a way to unlock it. She can&#39;t find one so she motions for Dawn to check for traps. Dawn only finds that the door opens smoothly without lock or trap.
     The party walks calmly into the next room, glad to be rid of that awful passageway.
-    (link: &quot;-Continue&quot;)[(display: &quot;Rest recovery&quot;)
+    (link: &quot;-Continue&quot;)[(display: &quot;Rest recovery&quot;)(set: $Room3way to &quot;passage&quot;)
     (go-to: &quot;Room 3&quot;)
     ]
     ]
@@ -1352,7 +1609,7 @@ He still smiles, even though he instantly sees through your lie.
     You walk away from Dawn, still silent. If you didn&#39;t know better, you&#39;d again assume she was asleep.
     After everyone has gotten an adequate amount of rest, maybe four or five hours, you all start packing your things. You continue on your way through the passage, and at the end of the passage you can see a solid door. Kin&#39;eer gets to it first, checking for a way to unlock it. She can&#39;t find one so she motions for Dawn to check for traps. Dawn only finds that the door opens smoothly without lock or trap.
     The party walks calmly into the next room, glad to be rid of that awful passageway.
-    (link: &quot;-Continue&quot;)[(display: &quot;Rest recovery&quot;)
+    (link: &quot;-Continue&quot;)[(display: &quot;Rest recovery&quot;)(set: $Room3way to &quot;passage&quot;)
     (go-to: &quot;Room 3&quot;)
     ]
     ]
@@ -1378,6 +1635,7 @@ He still smiles, even though he instantly sees through your lie.
 (if: $Larminjured is 2)[&lt;div class=&quot;bm-bad-text&quot;&gt;Left arm: badly injured&lt;/div&gt;](else-if: $Larminjured is 1)[&lt;div class=&quot;bm-hurt-text&quot;&gt;Left arm: injured&lt;/div&gt;]
 (if: $Rleginjured is 2)[&lt;div class=&quot;bm-bad-text&quot;&gt;Right leg: badly injured&lt;/div&gt;](else-if: $Rleginjured is 1)[&lt;div class=&quot;bm-hurt-text&quot;&gt;Right leg: injured&lt;/div&gt;]
 (if: $Lleginjured is 2)[&lt;div class=&quot;bm-bad-text&quot;&gt;Left leg: badly injured&lt;/div&gt;](else-if: $Lleginjured is 1)[&lt;div class=&quot;bm-hurt-text&quot;&gt;Left leg: injured&lt;/div&gt;]
+(if: $Poisoned is 1)[&lt;div class=&quot;bm-bad-text&quot;&gt;Poisoned&lt;/div&gt;]
 (if: $Rarminjured is 0 and $Larminjured is 0 and $Rleginjured is 0 and $Lleginjured is 0)[&lt;div class=&quot;ps-ok&quot;&gt;No injuries.&lt;/div&gt;]
 &lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;ps-section&quot;&gt;Party&lt;/div&gt;
@@ -1389,10 +1647,312 @@ He still smiles, even though he instantly sees through your lie.
 (if: $Party contains &quot;Vylin&quot;)[&lt;div class=&quot;ps-row&quot;&gt;&lt;span class=&quot;ps-name&quot;&gt;Vylin &lt;span class=&quot;ps-role&quot;&gt;bard&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;hp-bar&quot;&gt;(css: &quot;width:&quot; + (str: (max: 0, (min: 100, (round: $Vylinhealth * 100 / 15)))) + &quot;%;background:&quot; + (cond: $Vylinhealth * 2 &gt; 15, &quot;#7fb069&quot;, $Vylinhealth * 4 &gt; 15, &quot;#e0a43a&quot;, &quot;#d9473a&quot;))[ ]&lt;/span&gt;&lt;span class=&quot;ps-hp&quot;&gt;(print: (max: 0, $Vylinhealth))/15&lt;/span&gt;&lt;/div&gt;]
 &lt;div class=&quot;ps-section&quot;&gt;Items&lt;/div&gt;
 &lt;div class=&quot;ps-items&quot;&gt;(if: $Items is an array and $Items&#39;s length &gt; 0)[(print: (joined: &quot;, &quot;, ...$Items))](else:)[Nothing.]&lt;/div&gt;
+&lt;div class=&quot;ps-gold&quot;&gt;Gold: (print: $Gold)&lt;/div&gt;
+(if: $Items contains &quot;Healing potion&quot;)[&lt;div class=&quot;ps-use&quot;&gt;(link: &quot;Drink the healing potion&quot;)[(set: $Youhealth to (min: it + 8, 15))(set: $Items to it - (a: &quot;Healing potion&quot;))(if: $Larminjured is 1)[(set: $Larminjured to 0)](if: $Rarminjured is 1)[(set: $Rarminjured to 0)](if: $Lleginjured is 1)[(set: $Lleginjured to 0)](if: $Rleginjured is 1)[(set: $Rleginjured to 0)]You drink the potion. Warmth spreads through you, and your wounds start to close.]&lt;/div&gt;]
+(if: $Items contains &quot;Splint kit&quot; and ($Larminjured is 2 or $Rarminjured is 2 or $Lleginjured is 2 or $Rleginjured is 2))[&lt;div class=&quot;ps-use&quot;&gt;(link: &quot;Use the splint kit&quot;)[(set: $Items to it - (a: &quot;Splint kit&quot;))(if: $Larminjured is 2)[(set: $Larminjured to 1)](if: $Rarminjured is 2)[(set: $Rarminjured to 1)](if: $Lleginjured is 2)[(set: $Lleginjured to 1)](if: $Rleginjured is 2)[(set: $Rleginjured to 1)]You splint and bind your worst injury. It still hurts, but now rest can fix it.]&lt;/div&gt;]
 }], &quot;Close&quot;)</tw-passagedata><tw-passagedata pid="80" name="Rest recovery" tags="" position="225,1500" size="100,100">(if: $Larminjured is 1)[(set: $Larminjured to 0)]
 (if: $Rarminjured is 1)[(set: $Rarminjured to 0)]
 (if: $Lleginjured is 1)[(set: $Lleginjured to 0)]
-(if: $Rleginjured is 1)[(set: $Rleginjured to 0)]</tw-passagedata><tw-passagedata pid="81" name="Party stats button" tags="header" position="350,1500" size="100,100">{&lt;div class=&quot;top-controls&quot;&gt;(link-rerun: &quot;Party stats&quot;)[(display: &quot;Party stats screen&quot;)]&lt;button type=&quot;button&quot; class=&quot;music-toggle&quot; aria-pressed=&quot;false&quot;&gt;Mute&lt;/button&gt;&lt;/div&gt;}</tw-passagedata></tw-storydata>
+(if: $Rleginjured is 1)[(set: $Rleginjured to 0)]</tw-passagedata><tw-passagedata pid="81" name="Party stats button" tags="header" position="350,1500" size="100,100">{&lt;div class=&quot;top-controls&quot;&gt;(link-rerun: &quot;Party stats&quot;)[(display: &quot;Party stats screen&quot;)]&lt;button type=&quot;button&quot; class=&quot;music-toggle&quot; aria-pressed=&quot;false&quot;&gt;Mute&lt;/button&gt;&lt;/div&gt;}</tw-passagedata><tw-passagedata pid="82" name="Show Dusk your wound." tags="You-hurt" position="1725,775" size="100,100">	You sigh, and hold your arm out to Dusk. There&#39;s no use hiding it, and honestly, it&#39;s starting to scare you a little.
+    Dusk unwraps the cut and goes very, very quiet. The skin around it is grey, and the grey is spreading in thin little lines, like cracks in ice. He sniffs it, then, of all things, and wrinkles his nose.
+    &quot;Poison. A cheap one, too, probably something the guards put on their blades themselves. It&#39;s slow, but it doesn&#39;t stop, and it makes your blood smell....&quot; He trails off, looking at the puddle of black that used to be the creature, &quot;Sweet. To something like that, I mean. That&#39;s why it came for you.&quot;
+    Dawn crouches next to the puddle, poking it with an arrow, &quot;So it&#39;s a hunter.&quot;
+    &quot;It&#39;s a scavenger,&quot; Dusk corrects, already chanting under his breath, &quot;It goes for whatever&#39;s weakest. And it&#39;s made of the same kind of magic that&#39;s been fogging up my sight since we got here. Darkness, but... *alive*. A void that learned how to walk.&quot;
+    Vylin shivers, &quot;Wonderful. I love that. Let&#39;s never see another one.&quot;
+    That hot-cold feeling of Dusk&#39;s healing washes over your arm, and you watch the grey lines shrink back and disappear. The poison is gone. But when Dusk tries to close the wound itself he winces, and the magic flickers out.
+    &quot;Sorry. I can get the poison or the wound today, not both. Poison was the one trying to kill you.&quot; He ties a bandage around your arm and pats it, &quot;You&#39;ll live. Just don&#39;t go swinging that arm at anything.&quot;
+(set: $Poisoned to 0)(set: $Youhealth to (min: it + 3, 15))(set: $Duskfriend to it + 3)
+	Once you&#39;re on your feet the party heads inside, all of you sticking close together this time. The room the guards came out of is the first real room of the tower: bookshelves, a long table, a few chairs knocked over in the guards&#39; rush to get out. In the far wall, a section of stone is hanging open like a door, and beyond it is a passage so dark it looks solid. That&#39;s where the creature came from. Dawn takes one look at it and her ears go flat.
+    On the opposite wall there&#39;s an actual door, heavy and wooden. Dusk squints at it, but shakes his head, &quot;There&#39;s too much of that dark magic floating around in here. I can&#39;t see anything on it. It could be a broom closet, for all I know.&quot;
+    Two ways forward, then. The door, or the dark.
+(set: $Secretfound to 1)
+-[[Open the door-&gt;BOOM]]
+-[[Continue down the secret passage]]</tw-passagedata><tw-passagedata pid="83" name="Continue to explore while injured." tags="You-hurt Tower" position="1850,775" size="100,100">	You pull your arm in close and shake your head. It&#39;s just a cut. It&#39;s just a little grey. You&#39;ve had worse, and the last thing you want is for the whole party to fuss over you when there&#39;s a whole tower to get through.
+    Dusk doesn&#39;t look convinced, but he doesn&#39;t push, either, &quot;...Okay. Tell me if it gets worse.&quot;
+    You won&#39;t. You all head inside, into the room the guards came out of: bookshelves, a long table, chairs knocked over in the rush. In the far wall a section of stone hangs open like a door, a passage beyond it so dark it looks solid. That&#39;s where the creature came from. On the opposite wall there&#39;s a heavy wooden door.
+    The party starts poking around, and you try to help. You really do. But the floor keeps tilting slightly to the left, and then slightly to the right, and the bookshelves have started breathing. That&#39;s... probably not normal. Your arm doesn&#39;t even hurt anymore. It&#39;s just cold, and the cold is spreading up into your shoulder, into your neck....
+(set: _roll to (random: 1,20) + ($Duskfriend - 50) / 5)
+(if: _roll &gt;= 13)[
+	You don&#39;t remember sitting down, but you&#39;re on the floor, and Dusk&#39;s face is very close to yours.
+    &quot;-ayer. $Player! Hey! Look at me. There you are.&quot; He has your arm in his lap, the bandage torn away, and he sounds angrier than you&#39;ve ever heard him, &quot;*It&#39;s just a cut*, they said. *It&#39;s nothing*, they said. Your arm is grey up to the elbow!&quot;
+    The hot-cold of his healing pours into you, more than you&#39;ve ever felt from him at once, and the room slowly stops breathing. When it&#39;s over Dusk sits back on his heels, pale and shaking, and doesn&#39;t say anything for a long moment.
+    Then, quietly, &quot;Please don&#39;t do that again. I can&#39;t heal what you hide from me.&quot;
+    The poison is gone. The cut is still there, angry and red, but you&#39;re alive, and you&#39;re pretty sure that&#39;s mostly because Dusk was watching you even when you told him not to.
+    Dawn is the one who finally breaks the silence, nodding at the two ways out of the room, &quot;Well. Door, or the dark?&quot;
+(set: $Poisoned to 0)(set: $Youhealth to 8)(set: $Duskfriend to it - 2)(set: $Duskhealth to it - 4)(set: $Secretfound to 1)
+-[[Open the door-&gt;BOOM]]
+-[[Continue down the secret passage]]
+](else:)[
+	You don&#39;t remember sitting down. You don&#39;t remember lying down, either, but the ceiling is very interesting, all of a sudden. Somebody is saying your name. Lots of somebodies. Someone has your arm, and they&#39;re saying &quot;grey&quot; and &quot;how long&quot; and &quot;why didn&#39;t you *say* anything&quot;, but they sound very far away, like they&#39;re shouting down a well.
+    It&#39;s cold. It&#39;s so cold, and so quiet, and you&#39;re so tired....
+(set: $Youhealth to 0)
+(link: &quot;-???&quot;)[(go-to: &quot;Death&quot;)]
+]</tw-passagedata><tw-passagedata pid="84" name="Check out the sound: the fight" tags="Tower" position="1950,575" size="100,100">(if: $Voidmove is &quot;dodge&quot;)[	You throw yourself sideways, and the creature splatters against the floor right where you were just standing. It doesn&#39;t seem to hurt it at all. It just pulls itself back up, re-forming into the shape of a person one dripping limb at a time.](else-if: $Voidmove is &quot;shield&quot;)[	You get your shield up just in time. The creature hits it like a falling sack of wet sand, and the impact drives you down to one knee and sends a jolt of pain through your whole body. Your poisoned arm screams.](else:)[	You swing at it with your sword arm. Your *injured* sword arm. The blade passes straight through the creature like it&#39;s made of water, and the jolt of pain from your wound nearly blinds you. While you&#39;re reeling, the creature&#39;s arm becomes a whip, and it lashes you across the ribs.]
+(if: $Youhealth &lt;= 0)[
+	You try to get up. You really do. But your legs aren&#39;t listening anymore, and the creature is on you before you can get your shield between you. The last thing you notice is how *cold* it is.
+(link: &quot;-???&quot;)[(go-to: &quot;Death&quot;)]
+](else:)[
+	It&#39;s between you and the doorway now. Behind it, grey daylight spills in from outside... and you notice that the creature keeps to the darkest part of the room, well away from it. It&#39;s circling you. Waiting.
+(link: &quot;-Get to the light&quot;)[(set: $Voidmove to &quot;light&quot;)(go-to: &quot;Check out the sound: the end&quot;)]
+(link: &quot;-Press the attack&quot;)[(set: $Voidmove to &quot;attack&quot;)(set: $Youhealth to it - 4)(go-to: &quot;Check out the sound: the end&quot;)]
+(link: &quot;-Run deeper into the room&quot;)[(set: $Voidmove to &quot;deeper&quot;)(set: $Youhealth to it - 3)(go-to: &quot;Check out the sound: the end&quot;)]
+]</tw-passagedata><tw-passagedata pid="85" name="Check out the sound: the end" tags="Tower" position="2075,575" size="100,100">(set: _roll to (random: 1,20))(if: $Voidmove is &quot;light&quot;)[(set: _roll to it + 6)]
+(if: $Voidmove is &quot;light&quot;)[	You feint left, then throw yourself right, around the creature and towards the doorway. It follows, fast, but the moment it reaches the edge of the daylight it *hesitates*, and you stumble out into the light, gasping.](else-if: $Voidmove is &quot;attack&quot;)[	You grit your teeth and go after it. It&#39;s a terrible idea, and part of you knows that, but cornered animals bite. The creature takes your attack like it&#39;s nothing and answers with three of its own, and you only block two of them.](else:)[	You run the only way you can, deeper into the dark, and that&#39;s exactly where it wants you. You trip over one of the fallen chairs, and the creature&#39;s whip catches your leg as you go down.]
+(if: $Youhealth &lt;= 0 or _roll &lt; 13)[
+	It&#39;s too much. It&#39;s too fast, and too strong, and you&#39;re too hurt. The creature wraps around you like a cold, wet blanket, and you hear, from very far away, the sound of your party shouting your name. They&#39;re too late. You know they&#39;re too late. It&#39;s dark, and then it&#39;s darker.
+(set: $Youhealth to 0)
+(link: &quot;-???&quot;)[(go-to: &quot;Death&quot;)]
+](else:)[
+	The creature comes at you again, and you get your shield up, and you hold. And hold. And *hold*.
+    And then the light gets brighter.
+    A ball of light blooms in the air above you, bright as noon, and the creature *shrieks*. You look back to see Dusk in the doorway with his hands raised, and behind him your entire party pouring into the room. Kin&#39;eer and Alkin hit the creature from both sides while it&#39;s still reeling, Dawn&#39;s arrows pin it to the floor, and with one last scream it melts into a puddle of inky black.
+    For a long moment, nobody says anything. Then Alkin lets out a low whistle.
+    &quot;You fought *that* by yourself? Hurt and half-dead?&quot;
+    Kin&#39;eer looks at you like she&#39;s seeing you for the first time, &quot;That was foolish.&quot; A pause. &quot;...And impressive. Very impressive.&quot;
+    Dusk is already at your side, his hands glowing, and he doesn&#39;t even scold you, which is how you know it was bad. The healing washes over you, chasing the poison out of your blood, though the cut on your arm stays stubbornly open.
+(set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))(set: $Poisoned to 0)(set: $Youhealth to (max: it, 9))(set: $Kinfriend to it + 5)(set: $Alkinfriend to it + 5)(set: $Dawnfriend to it + 5)(set: $Vylinfriend to it + 5)(set: $Duskfriend to it + 3)(set: $Secretfound to 1)
+	Once you can stand, Dawn shows you where it came from. A section of the far wall is hanging open like a door, and behind it is a passage so dark it looks solid. On the other side of the room, there&#39;s a heavy wooden door that the guards never touched.
+    &quot;Well,&quot; Vylin says, a little too brightly, &quot;at least we know what&#39;s down *that* way.&quot;
+-[[Open the door-&gt;BOOM]]
+-[[Continue down the secret passage]]
+]</tw-passagedata><tw-passagedata pid="86" name="Ignore feeling: the fight" tags="Tower" position="1500,125" size="100,100">(set: _roll to (random: 1,20))(if: $Voidmove is &quot;call&quot;)[(set: _roll to it + 5)]
+(if: $Voidmove is &quot;call&quot;)[	You scream her name, and you&#39;ve never been so glad to hear armor clanking in your life. Kin&#39;eer&#39;s mace comes down on the creature&#39;s back, and it splashes apart like a kicked puddle. It doesn&#39;t die. It just pulls itself back together, and turns on her.](else:)[	You punch at it, shove at it, and kick, but it&#39;s like fighting a wave. Every hit passes right through. It wraps around your injured arm, and the cold of it goes all the way to your bones. By the time Kin&#39;eer reaches you, you can barely feel your hand.]
+(if: $Youhealth &lt;= 0 or _roll &lt; 12)[
+	Kin&#39;eer is fast, but the creature is faster. It slips around her mace like smoke, and you see it rear up over you one last time. You hear Kin&#39;eer roar, actually *roar*, but it&#39;s already too late. The cold closes over you like water.
+(set: $Youhealth to 0)
+(link: &quot;-???&quot;)[(go-to: &quot;Death&quot;)]
+](else:)[
+	Kin&#39;eer plants herself between you and the creature like a wall, her shield up and her blue fire blazing. The creature lashes at her again and again, and you see it getting through, little cuts across her arms and her cheek, but she doesn&#39;t move a single inch. Not one.
+    You don&#39;t know how long it goes on. Long enough that your vision starts to swim. Then the room fills with light, *real* light, and the creature shrieks. Dusk is in the doorway with his hands raised, and the rest of your party is behind him. Alkin&#39;s hammer and Dawn&#39;s arrows finish what Kin&#39;eer&#39;s mace started, and the creature melts into a puddle of inky black.
+    Dusk is next to you a second later, and his face goes pale when he sees your arm. He doesn&#39;t say anything. He just starts healing, and he doesn&#39;t stop until the poison is gone and he&#39;s swaying on his feet.
+    Kin&#39;eer kneels in front of you. There&#39;s blood running down her cheek, and she doesn&#39;t seem to notice.
+    &quot;You knew,&quot; she says quietly, &quot;When we walked in. You knew something was wrong, and you didn&#39;t say anything.&quot; She doesn&#39;t sound angry. That&#39;s almost worse. &quot;Next time, *tell me*.&quot;
+(set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))(set: $Poisoned to 0)(set: $Youhealth to (max: it, 7))(set: $Kinhealth to it - 8)(set: $Kinfriend to it - 3)(set: $Duskhealth to it - 3)(set: $Secretfound to 1)
+	When everyone&#39;s caught their breath, Alkin finds where the creature came from: a section of the far wall hanging open like a door, and behind it, a passage so dark it looks solid. On the other side of the room is a heavy wooden door, completely untouched.
+    Two ways forward. The door, or the dark.
+-[[Open the door-&gt;BOOM]]
+-[[Continue down the secret passage]]
+]</tw-passagedata><tw-passagedata pid="87" name="Wait for the others" tags="Vylin-injured Tower" position="1050,550" size="100,100">	You shake your head. Kin&#39;eer&#39;s probably right that the three of you could handle it, but &quot;probably&quot; has gotten you hurt before, and you&#39;d rather have everyone together for whatever&#39;s past that door.
+    Kin&#39;eer sighs, but she doesn&#39;t argue. Alkin just shrugs and sits down on the floor, which is somehow both very dwarf-like and very Alkin.
+    It takes a while. Long enough for the smoke to clear out of the room, and for Alkin to start humming a sea shanty. But eventually Dusk, Dawn, and Vylin come through the door, Dawn walking without a limp now and Vylin with his arm still in its sling. Dusk looks exhausted, but he smiles when he sees you all waiting.
+    &quot;You waited? Aw. See, Kin&#39;eer, I told you they liked us.&quot;
+    Kin&#39;eer doesn&#39;t dignify that with a response, but she&#39;s the first one through the ruined door.
+(set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))(set: $Duskfriend to it + 3)(set: $Kinfriend to it - 2)
+-[[Go into the next room-&gt;Room 2]]</tw-passagedata><tw-passagedata pid="88" name="Wake up" tags="Dusk-tired You-hurt Tower" position="325,1300" size="100,100">	You don&#39;t mean to fall asleep. You really don&#39;t. But Dusk&#39;s healing always leaves you drowsy, and the floor is still warm from the fire, and Vylin is humming something quiet and nice....
+    &quot;$Player. Hey. $Player.&quot;
+    You open your eyes to Dusk shaking your shoulder. Vylin is standing by the ruined doorway, peering through it, and he looks worried.
+    &quot;They haven&#39;t come back,&quot; Dusk says quietly, &quot;It&#39;s been almost an hour. No shouting, no fighting, no Alkin singing. Nothing.&quot;
+    That&#39;s not good. Kin&#39;eer always reports back. *Always.*
+    You get up, stiff but mostly healed, and the three of you go through the ruined door together. The next room is... normal. Surprisingly, almost *insultingly* normal. Bookshelves, a long table, a worn rug, a painting of the woods over a cold fireplace. It looks almost exactly like the room you just left. There&#39;s a door on the far side.
+    There&#39;s no sign of Kin&#39;eer, Dawn, or Alkin anywhere.
+    Vylin starts towards the far door, &quot;Maybe they went on ahead?&quot;
+    &quot;Wait,&quot; Dusk says, grabbing his good arm. He&#39;s squinting at the middle of the room, &quot;The floor. The middle of the floor isn&#39;t *there*.&quot;
+    He picks up a book and tosses it onto the rug. It doesn&#39;t land. It falls *through*, and a second later, from somewhere far below, you hear a very familiar voice yell, &quot;OW! Who&#39;s throwing books?!&quot;
+    &quot;ALKIN?!&quot;
+    &quot;Oh, thank the stars! Is that Dusk? Get us out of here! Kin&#39;eer&#39;s been trying to climb out for half an hour and Dawn won&#39;t stop growling!&quot;
+    Dusk pulls the illusion away like a sheet off a bed, and the rug and the table vanish, revealing a wide pit. Around the edge of it, an old set of stone stairs spirals down into the dark. At the bottom, you can just make out three very annoyed-looking figures.
+(set: $Party to (a: &quot;Dusk&quot;, &quot;Vylin&quot;))(set: $Fallen to &quot;Kin&#39;eer, Dawn, and Alkin&quot;)(set: $Room3way to &quot;rescue&quot;)(set: $Kinhealth to it - 5)(set: $Alkinhealth to it - 6)(set: $Dawnhealth to it - 4)(set: $Youhealth to (max: it, 10))(set: $Duskfriend to it + 2)
+-[[Take the stairs down-&gt;Room 3]]</tw-passagedata><tw-passagedata pid="89" name="Agree with Dawn: stand and fight" tags="Secret-passage" position="600,975" size="100,100">(set: _roll to (random: 1,20))
+	You plant your feet and raise your sword, and Kin&#39;eer, after only a heartbeat of hesitation, raises her shield next to you. Dawn draws her blade with a hiss.
+    The first creature hits like a wave. Kin&#39;eer takes it on her shield, and you get a cut in, and Dawn gets two, and for one wonderful second it looks like you might actually win this.
+    Then the second one arrives, and the third, and the darkness itself seems to lunge.
+(if: _roll &lt;= 8)[    A whip of black lashes across your leg and you go down, hard. The pain is like ice and fire at once.(set: $Youhealth to it - 6)(set: $Rleginjured to 1)](else:)[    A whip of black catches your shoulder, and you stagger back. It hurts, badly, but you&#39;re still on your feet.(set: $Youhealth to it - 3)]
+(set: $Kinhealth to it - 6)(set: $Dawnhealth to it - 3)
+(if: $Youhealth &lt;= 0)[
+	You don&#39;t get up. You hear Kin&#39;eer screaming your name, and Dawn snarling like an animal, and then you don&#39;t hear anything at all.
+(link: &quot;-???&quot;)[(go-to: &quot;Death&quot;)]
+](else:)[
+	&quot;There are too many!&quot; Kin&#39;eer bellows, grabbing you by the collar and hauling you to your feet, &quot;RUN!&quot;
+    You don&#39;t argue. You run, Dawn half-dragging you by your good arm, Kin&#39;eer&#39;s blue light bouncing wildly off the slick walls ahead of you. The creatures follow. You can hear them, a wet, slapping sound that gets closer and closer. The passage turns, and turns again, and then Kin&#39;eer slams into something with a clang. A solid metal door.
+    She hits it once. Twice. On the third time it gives, and you all tumble through.
+(set: $Room3way to &quot;split-below&quot;)
+-[[Slam the door shut-&gt;Room 3]]
+]</tw-passagedata><tw-passagedata pid="90" name="Agree with Dawn: run" tags="Secret-passage" position="700,975" size="100,100">(set: _roll to (random: 1,20))
+	&quot;Run,&quot; you say, and nobody needs to be told twice.
+    Kin&#39;eer leads, her blue light bouncing wildly off the slick walls. Dawn grabs your good arm and doesn&#39;t let go, and every time you&#39;re about to take a wrong turn she yanks you the right way. Behind you, the creatures follow with a wet, slapping sound that gets closer, and closer, and *closer*.
+(if: _roll &lt;= 6)[    Something cold lashes across your back, and you stumble, but Dawn doesn&#39;t let you fall. She just pulls harder.(set: $Youhealth to (max: it - 3, 1))](else:)[    Something cold whips past your ear, close enough to feel, but Dawn yanks you sideways and it misses.]
+    The passage turns, and turns again, and then Kin&#39;eer slams into something with a clang. A solid metal door. She hits it once. Twice. On the third time it gives, and you all tumble through.
+(set: $Room3way to &quot;split-below&quot;)(set: $Dawnfriend to it + 2)
+-[[Slam the door shut-&gt;Room 3]]</tw-passagedata><tw-passagedata pid="91" name="Room 2: Dusk takes a look" tags="Tower" position="850,1100" size="100,100">	Dusk squints at the room, and you can see him straining. &quot;There&#39;s so much magic in here it&#39;s like trying to read in fog.... Wait. *Wait.*&quot; He crouches down and touches the floor at the edge of the rug, then slowly follows something with his eyes all the way to the middle of the room.
+    &quot;The floor. The middle of the floor isn&#39;t *there*.&quot;
+    He picks up a book from the nearest shelf and tosses it onto the rug. It doesn&#39;t land. It falls *through*, and a few long seconds later you hear it hit something far below.
+(if: $Party contains &quot;Vylin&quot;)[    Vylin makes a small, strangled noise, &quot;I was about to walk right across that.&quot;
+]	Dusk takes a deep breath, holds his hands out over the floor, and *pulls*. It looks a lot like he&#39;s pulling a sheet off a bed. The rug, the table, and the whole middle of the room ripple, and then just... vanish, and where they were is a wide, round pit. Around the edge of it, an old set of stone stairs spirals down into the dark. Across the room, the &quot;door&quot; on the far wall flickers and fades into blank stone.
+    &quot;There&#39;s only one way down,&quot; Dusk says, wiping the sweat off his forehead, &quot;and whoever built this room wanted us to take the fast way.&quot;
+(set: $Duskfriend to it + 2)(set: $Room3way to &quot;stairs&quot;)
+-[[Take the stairs down-&gt;Room 3]]</tw-passagedata><tw-passagedata pid="92" name="Room 2: Search the room" tags="Tower" position="975,1100" size="100,100">(set: _pool to $Party)(if: $Vylinhealth &lt; 5 and _pool&#39;s length &gt; 1)[(set: _pool to it - (a: &quot;Vylin&quot;))](set: $Fallen to (either: ..._pool))
+	You decide not to trust anything in this room, and you start with the bookshelves. Every book you pull out is the same: a nice leather cover, and nothing but blank pages inside. Even the painting over the fireplace, when you look closely, is just the same three trees painted over and over again.
+    You&#39;re turning to tell the others when you hear a yelp from the middle of the room. (print: $Fallen) had been crossing towards the far door, and now (print: $Fallen) is just... gone. The rug is still there. The table is still there. But from somewhere *underneath* the floor, you hear a long, echoing crash.
+    You rush over and stop right at the edge of the rug, and when you reach out your hand sinks into it like it isn&#39;t there at all. It&#39;s an illusion, and under it is a pit.
+    &quot;I&#39;m alright!&quot; comes (print: $Fallen)&#39;s voice from far below, strained and echoing, &quot;Mostly! Nothing&#39;s broken! Probably!&quot;
+(if: $Fallen is &quot;Kin&#39;eer&quot;)[(set: $Kinhealth to it - 6)](else-if: $Fallen is &quot;Alkin&quot;)[(set: $Alkinhealth to it - 6)](else-if: $Fallen is &quot;Dusk&quot;)[(set: $Duskhealth to it - 6)](else-if: $Fallen is &quot;Dawn&quot;)[(set: $Dawnhealth to it - 5)](else:)[(set: $Vylinhealth to (max: it - 4, 1))]
+	There&#39;s no way you&#39;re leaving (print: $Fallen) down there alone. (if: $Party contains &quot;Alkin&quot; and $Fallen is not &quot;Alkin&quot;)[Alkin is already pulling a coil of rope out of his pack.](else:)[You dig a coil of rope out of your pack and tie it off on the heavy table, which, luckily, turns out to be real.]
+(set: $Room3way to &quot;dropped&quot;)
+-[[Climb down after them-&gt;Room 3]]</tw-passagedata><tw-passagedata pid="93" name="Room 2: The far door" tags="Tower" position="1100,1100" size="100,100">(set: $Abovegroup to $Party)(set: _roll to (random: 1,20))
+	Standing around isn&#39;t getting anyone anywhere. You head straight across the room towards the far door, stepping onto the rug....
+    ....and keep stepping, right through it.
+    There&#39;s a horrible lurch in your stomach, a rush of cold air, and then you&#39;re falling. Above you, you can see the &quot;rug&quot;, still perfectly flat and perfectly normal, with a hole in it shaped exactly like nothing at all.
+(if: _roll &lt;= 10)[    You hit the ground hard, and feel something in your leg give with an ugly *pop*. The pain comes a second later, and it&#39;s bad.(set: $Youhealth to it - 4)(if: (random: 1,2) is 1)[(set: $Lleginjured to 1)](else:)[(set: $Rleginjured to 1)]](else:)[    You land in a pile of something soft and rotten, old sacks maybe, and roll out of it groaning. Everything hurts, but everything also still moves.(set: $Youhealth to it - 2)]
+(set: $Party to (a:))(set: $Room3way to &quot;fell&quot;)
+(if: $Youhealth &lt;= 0)[
+	You try to get up, but your body doesn&#39;t listen. Far above you, someone is shouting your name, over and over. It&#39;s getting quieter. Or maybe you are.
+(link: &quot;-???&quot;)[(go-to: &quot;Death&quot;)]
+](else:)[-[[Look around-&gt;Room 3]]]</tw-passagedata><tw-passagedata pid="94" name="Merchant" tags="Tower" position="1200,1150" size="100,100">(if: visits is 1)[	The door opens onto a shop.
+    Not a room with a few crates in it. A *shop*, warm and bright and cluttered, with shelves that stretch up further than the room should be tall, every one of them packed with jars and bottles and boxes and things you don&#39;t have names for. A fire crackles in a little iron stove. It smells like cinnamon. After everything else in this tower, it&#39;s so normal that it&#39;s almost frightening.
+    Behind the counter stands the merchant. He&#39;s tall, and very thin, wearing a coat with far too many pockets and a wide-brimmed hat that keeps his eyes in shadow no matter how he tilts his head. His smile is perfectly friendly, and much too wide.
+    &quot;Welcome, welcome!&quot; he says, spreading his hands, &quot;Come in, come in. Mind the jars. Some of them bite.&quot;
+(if: $Alone is 1)[	You&#39;re alone. Your party is somewhere behind you, and you&#39;re standing in a shop that shouldn&#39;t exist, talking to a man who shouldn&#39;t be here. Brilliant. Truly, one of your better decisions.
+](else:)[(if: $Party contains &quot;Dawn&quot;)[	Dawn&#39;s hackles go up immediately. She doesn&#39;t growl, quite, but she&#39;s clearly thinking about it.
+](if: $Party contains &quot;Dusk&quot;)[	Dusk leans over to you and whispers, very quietly, &quot;I can&#39;t see any magic on him. None at all. *Everyone* has a little. Even Alkin.&quot;
+    &quot;I heard that,&quot; says Alkin.
+](if: $Party contains &quot;Kin&#39;eer&quot;)[	Kin&#39;eer&#39;s hand doesn&#39;t leave her mace.
+](if: $Party contains &quot;Vylin&quot;)[	Vylin, of course, is already staring at the shelves with wide, delighted eyes.
+]]	&quot;Now then,&quot; the merchant says, &quot;what can I do for you, $Player?&quot;
+    You never told him your name.
+(if: $Loopnumber &gt; 1)[	&quot;Back so soon?&quot; he adds, and then he tilts his head, &quot;No. No, forgive me. First time, isn&#39;t it? My mistake. I get my customers all mixed up.&quot;
+]](else:)[	The merchant beams at you from behind the counter, &quot;Anything else, $Player? I have all the time in the world. Well. *I* do.&quot;]
+-[[Look at his wares-&gt;Merchant&#39;s wares]]
+-[[Ask him some questions-&gt;Merchant&#39;s questions]]
+-[[Say goodbye-&gt;The merchant vanishes]]</tw-passagedata><tw-passagedata pid="95" name="Merchant&#39;s wares" tags="Tower" position="1325,1150" size="100,100">	&quot;Everything has a price,&quot; the merchant says, sweeping his hand across the counter, &quot;and today, for you, the price is only gold. Lucky you.&quot;
+    You have &#39;&#39;(print: $Gold) gold&#39;&#39;.
+(if: $Items contains &quot;Healing potion&quot;)[- ~~Healing potion~~ (bought)](else-if: $Gold &gt;= 5)[-(link: &quot;Healing potion: 5 gold&quot;)[(set: $Gold to it - 5)(set: $Items to it + (a: &quot;Healing potion&quot;))(go-to: &quot;Merchant&#39;s wares&quot;)] &quot;Drink it and your wounds close up. Most of them.&quot;](else:)[- Healing potion: 5 gold. You can&#39;t afford it.]
+(if: $Items contains &quot;Splint kit&quot;)[- ~~Splint kit~~ (bought)](else-if: $Gold &gt;= 3)[-(link: &quot;Splint kit: 3 gold&quot;)[(set: $Gold to it - 3)(set: $Items to it + (a: &quot;Splint kit&quot;))(go-to: &quot;Merchant&#39;s wares&quot;)] &quot;Turns a terrible injury into one a good night&#39;s rest can fix.&quot;](else:)[- Splint kit: 3 gold. You can&#39;t afford it.]
+(if: $Items contains &quot;Sunstone&quot;)[- ~~Sunstone~~ (bought)](else-if: $Gold &gt;= 8)[-(link: &quot;Sunstone: 8 gold&quot;)[(set: $Gold to it - 8)(set: $Items to it + (a: &quot;Sunstone&quot;))(go-to: &quot;Merchant&#39;s wares&quot;)] &quot;A little piece of the sun. Things that live in the dark don&#39;t care for it.&quot; He taps the side of his nose. &quot;You&#39;ll want that one. Trust me.&quot;](else:)[- Sunstone: 8 gold. You can&#39;t afford it. &quot;Pity,&quot; the merchant says, &quot;You&#39;ll want that one.&quot;]
+(if: $Items contains &quot;Potion&quot; or $Items contains &quot;Book&quot;)[
+	&quot;Of course,&quot; the merchant adds, &quot;I also *buy*.&quot;
+(if: $Items contains &quot;Potion&quot;)[-(link: &quot;Sell the strange potion: +6 gold&quot;)[(set: $Gold to it + 6)(set: $Items to it - (a: &quot;Potion&quot;))(go-to: &quot;Merchant&#39;s wares&quot;)] &quot;Ooh, a stay-the-same potion. Lovely. Very useful in a fire.&quot;
+](if: $Items contains &quot;Book&quot;)[-(link: &quot;Sell the botany book: +3 gold&quot;)[(set: $Gold to it + 3)(set: $Items to it - (a: &quot;Book&quot;))(go-to: &quot;Merchant&#39;s wares&quot;)] &quot;Mm, a little light reading. The library upstairs will miss it.&quot;
+]]
+(if: $Items contains &quot;Healing potion&quot; or $Items contains &quot;Splint kit&quot;)[	(You can use what you buy any time from &#39;&#39;Party stats&#39;&#39;.)
+]-[[Back-&gt;Merchant]]</tw-passagedata><tw-passagedata pid="96" name="Merchant&#39;s questions" tags="Tower" position="1325,1250" size="100,100">	The merchant leans on the counter, his chin in his hands, &quot;Questions! I love questions. Ask away. I may even answer some of them.&quot;
+|q1&gt;[(link: &quot;-\&quot;Who are you?\&quot;&quot;)[
+	&quot;A merchant,&quot; he says, &quot;Obviously. I sell things to people who need them, right before they need them. It&#39;s a very good business. Terrible hours.&quot;
+    You ask him how he got here, inside a wizard&#39;s tower, under a pit, behind a door.
+    His smile gets wider, &quot;The same way you did. I walked.&quot;]]
+|q2&gt;[(link: &quot;-\&quot;What do you know about the wizard who took this tower?\&quot;&quot;)[(set: $Lorelantern to 1)
+	&quot;*Took*,&quot; the merchant repeats, and laughs like you&#39;ve just told a joke, &quot;Is that what your employer told you? That he got locked out, and the bad man took his tower?&quot; He leans in, close enough that you can smell cinnamon and old paper. &quot;Locks work both ways, friend. Keep that in mind.&quot;
+    You ask him to explain. He doesn&#39;t.
+    &quot;The one upstairs came in the winter,&quot; he says instead, &quot;with a lantern that burns black. The dark follows him around like a dog. Those creatures in the walls? The ones that smell like the bottom of a well? That&#39;s what the dark leaves behind when it&#39;s finished with something.&quot; He shrugs. &quot;Or someone.&quot;
+(if: $Party contains &quot;Dusk&quot;)[    Dusk has gone very pale, &quot;A lantern that burns black.... Hecate used to tell a story about-&quot; He stops himself.
+    The merchant&#39;s smile doesn&#39;t change at all, &quot;She does tell such good stories, doesn&#39;t she?&quot;
+]]]
+(if: $Party contains &quot;Dusk&quot; or $Party contains &quot;Dawn&quot;)[|q3&gt;[(link: &quot;-\&quot;Do you know Hecate?\&quot;&quot;)[
+	&quot;Ah. The Moon-Mother.&quot; He turns his head towards (if: $Party contains &quot;Dusk&quot;)[Dusk](else:)[Dawn], and you get the sense that, under that hat, his eyes have gone very sharp. &quot;Your mother sends her regards.&quot;
+(if: $Party contains &quot;Dawn&quot;)[    Dawn&#39;s hand goes to her blade.
+]    The merchant waves his hands, &quot;No, she doesn&#39;t. I made that up. I&#39;m a merchant. We lie, it&#39;s in the job description.&quot; He pauses. &quot;...She *would* send her regards, though, if she knew where you were. Which she doesn&#39;t. Does she?&quot;
+    Nobody answers that.]]]
+(if: $Loopnumber &gt; 1)[|q4&gt;[(link: &quot;-\&quot;Have we met before?\&quot;&quot;)[
+	The merchant goes very, very still.
+    &quot;Time is a hallway,&quot; he says softly, &quot;Most people only walk it once. Some walk it more than once, and those people start to notice the same doors. The same pictures on the walls.&quot; He taps the brim of his hat. &quot;The same merchants.&quot;
+    Then he smiles again, and it&#39;s like nothing happened at all, &quot;But no! Never met you in my life. Next question!&quot;]]]
+-[[Look at his wares-&gt;Merchant&#39;s wares]]
+-[[Say goodbye-&gt;The merchant vanishes]]</tw-passagedata><tw-passagedata pid="97" name="The merchant vanishes" tags="Tower" position="1200,1275" size="100,100">	You thank the merchant(if: $Party contains &quot;Kin&#39;eer&quot; and $Alone is not 1)[, and Kin&#39;eer, very stiffly, thanks him too,] and turn back towards the door you came in through.
+    &quot;Oh, one more thing,&quot; he calls after you, &quot;$Player?&quot;
+    You turn around.
+    The shop is gone.
+    No shelves, no jars, no stove, no merchant. Just a bare, cold stone room, so dusty it looks like no one has been inside it in years. Where the counter used to be there&#39;s a narrow staircase, spiraling up into the tower. (if: $Items contains &quot;Healing potion&quot; or $Items contains &quot;Sunstone&quot; or $Items contains &quot;Splint kit&quot;)[Whatever you bought is still in your pack, at least. You check twice.]
+    Somewhere, very faintly, you think you hear someone laugh.
+(if: $Alone is 1)[	Footsteps pound up behind you, and you turn to see your whole party rushing in, Dusk already looking you over for injuries. Kin&#39;eer looks at you, then at the empty room, then back at you.
+    &quot;...Where did you go?&quot; she asks.
+    You open your mouth, and realize you have absolutely no idea how to explain.
+(set: $Alone to 0)(set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))(set: $Kinfriend to it - 2)
+](else:)[	&quot;I,&quot; says Vylin faintly, &quot;would like to go home now.&quot;
+    &quot;We can&#39;t,&quot; Dawn says, already heading for the stairs, &quot;Not until we&#39;re done.&quot;
+]-[[Climb the stairs]]</tw-passagedata><tw-passagedata pid="98" name="Climb the stairs" tags="Tower" position="1200,1400" size="100,100">	The staircase goes up, and up, and *up*, winding around and around the inside of the tower until your legs burn and Alkin is muttering darkly about wizards and their stairs. The walls change as you climb. Rough stone becomes smooth stone, then carved stone, then stone covered in faded paintings of stars.
+    Eventually the stairs open onto a wide landing, and split in two.
+    To the left is a tall archway full of warm, golden light, and the smell of old paper and candle wax drifts out of it. To the right is a narrow archway, dark and cold. Somewhere inside it, water is dripping, and you can just make out the edges of picture frames on the walls.
+    &quot;Left,&quot; Vylin says immediately, &quot;Obviously left. That&#39;s a library. Nobody&#39;s ever been eaten in a library.&quot;
+    &quot;There&#39;s a draft coming from the dark one,&quot; Dawn says, &quot;It goes up. Further, and faster.&quot;
+    Alkin sighs, &quot;I&#39;ll go wherever has fewer stairs.&quot;
+    Kin&#39;eer just looks at you, and waits.
+(if: $Items contains &quot;Sunstone&quot;)[	In your pack, the sunstone has gone warm, like it&#39;s waking up.
+]-[[Take the warm archway-&gt;The library]]
+-[[Take the dark archway-&gt;The gallery]]</tw-passagedata><tw-passagedata pid="99" name="The library" tags="Tower" position="1100,1525" size="100,100">	The library is beautiful. There&#39;s no other word for it. Shelves climb the walls further than you can see, with ladders on little rails, and candles float lazily through the air between them, lighting everything gold. Vylin makes a noise like he&#39;s just seen the sun for the first time.
+    The books are whispering. Not loudly. Just a soft, papery murmur, like a crowd in the next room. Every time you look at a shelf directly, it goes quiet.
+(if: $Items contains &quot;Book&quot;)[	Your pack suddenly jerks against your back, and the botany book you took from the first room wriggles out of it, flaps across the room like a clumsy bird, and slots itself neatly into an empty space on one of the shelves. With a soft *click*, a little drawer under that shelf slides open. There are coins inside.
+    &quot;Finder&#39;s fee?&quot; Alkin suggests. You don&#39;t argue.(set: $Gold to it + 6)(set: $Items to it - (a: &quot;Book&quot;))
+]	In the middle of the room there&#39;s a lectern with an enormous book on it, and behind the lectern is a door with no handle. As you come closer, the book flips itself open to a blank page, and words write themselves across it in dripping black ink:
+    &#39;&#39;WHAT WALKS THE SAME HALL MORE THAN ONCE?&#39;&#39;
+    Underneath, a quill lifts itself into the air and waits.
+|w1&gt;[(link: &quot;-\&quot;A ghost.\&quot;&quot;)[(set: $Youhealth to (max: it - 2, 1))(set: $Vylinhealth to (max: it - 1, 1))
+	The ink on the page shivers, and then *every single book in the room* turns towards you. They come off the shelves in a flurry of paper, flapping and snapping, and for a few awful seconds the air is full of paper cuts. Vylin gets bitten by a dictionary. Then, as suddenly as it started, they all fly back to their shelves.
+    The page is blank again. The quill is waiting.]]
+|w2&gt;[(link: &quot;-\&quot;A guard on patrol.\&quot;&quot;)[(set: $Youhealth to (max: it - 2, 1))(set: $Kinhealth to it - 1)
+	The ink on the page shivers, and every book in the room turns towards you. They come off their shelves in a flurry of paper, flapping and snapping, and Kin&#39;eer takes a heavy atlas to the side of the head. Then, just as suddenly, they&#39;re gone, back on their shelves like nothing happened.
+    The page is blank again. The quill is waiting.]]
+|r1&gt;[(link: &quot;-\&quot;Someone who died, and came back.\&quot;&quot;)[(hide: ?w1)(hide: ?w2)(hide: ?r2)
+	The quill writes a single word underneath the riddle: &#39;&#39;YES.&#39;&#39;
+    Behind the lectern, the door with no handle swings silently open.
+    Dusk is looking at you strangely, &quot;...How did you know that?&quot;
+    You don&#39;t know. It just felt like the right answer. It felt like something you *remembered*.
+-[[Go through the door-&gt;The observatory]]]]
+(if: $Loopnumber &gt; 1)[|r2&gt;[(link: &quot;-\&quot;Me.\&quot;&quot;)[(hide: ?w1)(hide: ?w2)(hide: ?r1)
+	For a long moment, nothing happens. Then the quill writes, in letters so big they fill the page: &#39;&#39;YES. AGAIN. YES.&#39;&#39;
+    Behind the lectern, the door with no handle swings silently open.
+    Everyone is staring at you. Dusk opens his mouth to ask, and then closes it again. You&#39;re glad. You wouldn&#39;t know what to tell him.
+-[[Go through the door-&gt;The observatory]]]]]</tw-passagedata><tw-passagedata pid="100" name="The gallery" tags="Tower" position="1300,1525" size="100,100">	The dark archway opens into a long, narrow gallery. It&#39;s cold in here, cold enough that your breath fogs, and the only light is Kin&#39;eer&#39;s blue flame. Portraits line the walls on both sides, dozens of them, in heavy gold frames: men, women, children, old and young, in clothes from a dozen different places and times.
+    Every single one of their faces has been blacked out. Something dark and inky has been smeared over them, and it&#39;s still wet. It drips.
+    Halfway down the gallery, Dawn stops. She&#39;s looking at one portrait in particular: a little girl with fox ears and an auburn tail, sitting in a garden. Her face is blacked out like all the others. Dawn doesn&#39;t move. She doesn&#39;t even seem to breathe.
+    Then the black on the portraits begins to *move*.
+    It peels away from the canvases in long, wet ribbons, and drips to the floor, and pulls itself up into shapes like people poured out of ink. One. Five. A dozen. They stand between you and the far door, and they don&#39;t have faces, but they&#39;re all looking at you.
+(if: $Items contains &quot;Sunstone&quot;)[|sun&gt;[(link: &quot;-Hold up the sunstone&quot;)[(hide: ?fight)(hide: ?run)
+	You pull the sunstone out of your pack and hold it up high, and the gallery fills with *sunlight*. Real, warm, golden afternoon sunlight, in a room that has probably never seen it. The creatures scream, high and shrill, and scramble back into their frames like roaches fleeing a lamp.
+    You walk the rest of the gallery in a bubble of summer, completely untouched.
+    &quot;Remind me,&quot; Kin&#39;eer says, &quot;never to question your shopping again.&quot;
+(set: $Kinfriend to it + 2)
+(show: ?after)]]]
+|fight&gt;[(link: &quot;-Fight your way through&quot;)[(hide: ?sun)(hide: ?run)(set: _roll to (random: 1,20))
+	You raise your sword, and your party closes ranks around you. It&#39;s ugly. The creatures hit like cold waves, and your weapons pass through them like water, and it&#39;s only Dusk&#39;s light, flaring again and again until he&#39;s grey with exhaustion, that keeps them back at all.
+(if: _roll &lt;= 7)[    One of them gets past Kin&#39;eer&#39;s shield and wraps around your arm, and the cold goes all the way to the bone.(set: $Youhealth to it - 5)](else:)[    One of them catches your side with a whip of black, and you stagger, but you stay on your feet.(set: $Youhealth to it - 3)]
+(set: $Duskhealth to it - 4)(set: $Kinhealth to it - 5)(set: $Alkinhealth to it - 3)
+(if: $Youhealth &lt;= 0)[	You go down. The last thing you see is a portrait with no face, looking down at you.
+(link: &quot;-???&quot;)[(go-to: &quot;Death&quot;)]](else:)[	Somehow, you make it to the end of the gallery, and the creatures don&#39;t follow you past the last portrait.
+(show: ?after)]]]
+|run&gt;[(link: &quot;-Run for the far door&quot;)[(hide: ?sun)(hide: ?fight)(set: _roll to (random: 1,20))
+	&quot;RUN!&quot; you shout, and you all do, straight down the middle of the gallery with the creatures lunging from both sides.
+(if: _roll &lt;= 8)[    Something cold whips across your legs as you go, and you nearly fall, but Alkin grabs your arm and drags you along.(set: $Youhealth to (max: it - 3, 1))](else:)[    Something cold whips past you, close enough to feel, but you&#39;re faster.]
+	You burst through the far end of the gallery, and the creatures don&#39;t follow you past the last portrait.
+(show: ?after)]]
+|after)[
+	Everyone stops to catch their breath. Everyone except Dawn, who&#39;s looking back down the gallery at the portrait of the little fox-eared girl.
+|ask&gt;[(link: &quot;-Ask Dawn about the painting&quot;)[(hide: ?quiet)(set: $Dawnfriend to it - 3)
+	&quot;Dawn, that painting-&quot;
+    &quot;*No*,&quot; she snaps, and turns on her heel, and walks through the door ahead of all of you.
+    Dusk lets out a long breath and puts his hand on your shoulder, &quot;Not now. Maybe not ever. Okay?&quot;
+-[[Follow her-&gt;The observatory]]]]
+|quiet&gt;[(link: &quot;-Pretend you didn&#39;t notice&quot;)[(hide: ?ask)(set: $Dawnfriend to it + 3)
+	You don&#39;t say anything. You just walk up next to her, and wait.
+    After a moment, Dawn glances at you out of the corner of her eye. She doesn&#39;t say thank you. But she does walk through the door next to you, instead of ahead of everyone else.
+-[[Go through the door-&gt;The observatory]]]]
+]</tw-passagedata><tw-passagedata pid="101" name="The observatory" tags="Tower" position="1200,1650" size="100,100">	The stairs beyond end in a round room at what must be the very top of this part of the tower. The ceiling is a great glass dome, and painted on the inside of it, glittering, are thousands of stars. They&#39;re *moving*, wheeling slowly overhead in patterns you almost recognize.
+    In the very center of the room, on a stone pedestal, sits a lantern.
+    It&#39;s burning. But the flame inside it isn&#39;t orange, or yellow, or even blue. It&#39;s black. It burns *black*, and the darkness pools out of it and across the floor like spilled ink.
+(if: $Lorelantern is 1)[    &quot;A lantern that burns black,&quot; Dusk whispers, and his voice is shaking.
+]	The black flame flickers, and grows, and in the smoke that rises from it a shape takes form. A man, tall and thin, his face hidden in shadow. He isn&#39;t really there. You can see the stars through him. But when he speaks, his voice fills the whole room.
+    &quot;Hecate&#39;s little moons. At last.&quot;
+(if: $Party contains &quot;Dusk&quot; and $Party contains &quot;Dawn&quot;)[    Dusk steps in front of Dawn without even seeming to think about it.
+]	&quot;And $Player,&quot; the voice says, and the shadow turns towards you. &quot;(if: $Loopnumber &gt; 1)[Again. ]You did well to get this far. You always do.&quot;
+    That voice. You know that voice. (if: $Loopnumber &gt; 1)[It&#39;s the voice from the dark room. The room with no way in and no way out. The room where you *died*.](else:)[You&#39;ve never heard it before in your life, and yet you feel like you should know it, like a word stuck on the tip of your tongue.]
+    &quot;Your employer sent you to take my tower back,&quot; the shadow says, &quot;Did he tell you why he was locked out of it? No? You should ask him. If you ever see him again.&quot; He spreads his hands. &quot;Go home. Take your friends. This tower isn&#39;t for you.&quot;
+(link: &quot;-Smash the lantern&quot;)[(set: $Ending to &quot;smash&quot;)(go-to: &quot;End of Chapter 1&quot;)]
+(link: &quot;-Grab the lantern&quot;)[(set: $Ending to &quot;grab&quot;)(go-to: &quot;End of Chapter 1&quot;)]
+(link: &quot;-\&quot;Who are you?\&quot;&quot;)[(set: $Ending to &quot;ask&quot;)(go-to: &quot;End of Chapter 1&quot;)]</tw-passagedata><tw-passagedata pid="102" name="End of Chapter 1" tags="Tower" position="1200,1775" size="100,100">(if: $Ending is &quot;smash&quot;)[	You bring your sword down on the lantern with everything you have.
+    The glass shatters. The black flame doesn&#39;t go out. It *spreads*. It pours across the pedestal, across the floor, up the walls, and everywhere it touches, the stars on the ceiling go dark. The shadow laughs, and laughs, and laughs.
+    &quot;Wrong choice,&quot; he says, &quot;But a brave one. You always were brave.&quot;
+    The floor lurches. The glass dome above you cracks from end to end. The last thing you see before the darkness swallows the room is Kin&#39;eer, reaching for your hand.](else-if: $Ending is &quot;grab&quot;)[	You lunge forward and grab the lantern by its handle.
+    It&#39;s cold. It&#39;s so cold it *burns*, and the black flame flares up between your fingers, but you don&#39;t let go. The shadow *screams*, and for the first time he doesn&#39;t sound amused. He sounds afraid.
+    &quot;Put that DOWN-&quot;
+    The tower shakes. The painted stars go out one by one. The darkness lunges for the lantern in your hand, and Dusk grabs your wrist with both of his, his own hands glowing so bright they hurt, &quot;Don&#39;t let go! Whatever happens, *don&#39;t let go!*&quot;
+    You don&#39;t. And then everything is dark.](else:)[	&quot;Who are you?&quot; you ask.
+    The shadow tilts his head, like he&#39;s genuinely considering it. &quot;Ask your employer,&quot; he says, &quot;Ask the merchant. Ask Hecate&#39;s moons what their mother is afraid of.&quot; He leans down, until his empty face is level with yours. &quot;Or die again, and ask me then.&quot;
+    The lantern goes out.
+    It&#39;s not dark. Dark is when there&#39;s no light. This is when there&#39;s no *anything*. You can&#39;t see your party. You can&#39;t hear them. And in the nothing, somewhere close, something enormous takes a long, slow breath.]
+
+	&#39;&#39;End of Chapter 1.&#39;&#39;
+(dialog: [{&lt;div class=&quot;ps-title&quot;&gt;End of Chapter 1&lt;/div&gt;
+&lt;p&gt;You made it to the top of the first part of the tower, but the wizard was waiting for you.&lt;/p&gt;
+&lt;p&gt;Thank you for playing &#39;&#39;To the Tower&#39;s Top&#39;&#39;! The story continues in Chapter 2.&lt;/p&gt;}], &quot;Close&quot;)
+-(link: &quot;Play again from the beginning&quot;)[(restart:)]</tw-passagedata><tw-passagedata pid="103" name="Poison" tags="header" position="475,1500" size="100,100">(if: $Poisoned is 1 and $Youhealth &gt; 1)[(set: $Youhealth to it - 1)]</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim

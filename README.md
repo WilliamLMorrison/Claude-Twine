@@ -26,6 +26,15 @@ Friendship values and `$Loopnumber` are deliberately not shown.
 - `$Larminjured`, `$Rarminjured`, `$Lleginjured`, `$Rleginjured` use **0** = fine, **1** = injured, **2** = badly injured.
   Resting (the `Rest recovery` passage, run when you leave camp) heals 1s but not 2s. A full heal from Dusk sets the limb back to 0.
 
+## Story variables added for Chapter 1
+- `$Gold`: the party's money (starts at 10). Shown in Party stats; spent and earned at the Merchant.
+- `$Poisoned`: 1 while the player is poisoned (the hallway cut). The `header` passage `Poison` takes 1 HP per passage (never below 1) until someone cures it.
+- `$Secretfound`: 1 once the party knows about the secret passage, so the explosion scenes don't "discover" it twice.
+- `$Room3way`: how the player reached Room 3 (`chased`, `passage`, `stairs`, `dropped`, `rescue`, `fell`, `split-below`, `split-above`); Room 3's text depends on it.
+- `$Fallen`, `$Abovegroup`, `$Alone`: who fell through the false floor, who was with you when you fell, and whether you went on to the Merchant alone.
+- `$Lorelantern`, `$Ending`: whether you heard the merchant's lantern story, and which ending of Chapter 1 you chose.
+- Items the Merchant sells (`Healing potion`, `Splint kit`, `Sunstone`) are in `$Items`; potions and splints are used from Party stats.
+
 ## Music
 The background music is started by the Story JavaScript (Story → Details → JavaScript in Twine), not by a passage.
 It loops for the whole story, never restarts when you change passages, and resumes where it left off after a page reload.
