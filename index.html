@@ -180,6 +180,8 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
 .ps-gold { margin-top: .2em; color: #e9c47a; }
 .ps-use { margin-top: .3em; }
 
+.chapter-end { text-align: center; font-size: 1.6em; color: #ffcf8a; margin: 1.5em 0; letter-spacing: .05em; }
+
 /* ---------- Small screens (keep these last so they win) ---------- */
 @media (max-height: 760px) {
   tw-dialog { font-size: .95rem; padding-top: 1em; }
@@ -322,7 +324,7 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
 (set: $Items to (a:&quot;Shield&quot;, &quot;Short sword&quot;))
 (set: $Gold to 10)(set: $Poisoned to 0)(set: $Secretfound to 0)(set: $Room3way to &quot;passage&quot;)(set: $Fallen to &quot;&quot;)(set: $Abovegroup to (a:))(set: $Alone to 0)(set: $Lorelantern to 0)(set: $Ending to &quot;&quot;)(set: $Voidmove to &quot;&quot;)
 (set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
-(set:$Loopnumber to $Loopnumber + 1)</tw-passagedata><tw-passagedata pid="2" name="Reminisce on your party" tags="Extra-info" position="100,100" size="100,100">	You think about your party before you decide to tackle the problem of the adventure in front of you.
+(if: $Loopnumber is 0)[(set: $Loopnumber to 1)]</tw-passagedata><tw-passagedata pid="2" name="Reminisce on your party" tags="Extra-info" position="100,100" size="100,100">	You think about your party before you decide to tackle the problem of the adventure in front of you.
     Kin&#39;eer is the no-nonsense paladin. She comes from a royal family of elves, having been a general herself before she got into a fight she wasn&#39;t meant to win. After that betrayal she left her homeland, and found Alkin and Dawn stealing a boat for their own reasons. They started adventuring together that day, all just surviving together before all of you joined together.
 	Alkin is your warrior, though he used to be a sailor. That&#39;s unusual for a dwarf but he managed with his ability to solve any problem, though usually through determination rather than skill. That mindset is what led him to start adventuring when he accidentally helped pirates escape the law, making an enemy of the state. He was joined by Dawn and Kin&#39;eer in his early days of adventuring before joining the party.
     Dawn is your ranger, and is probably the most interesting out of the party because she&#39;s the most mysterious. She&#39;s Dusk&#39;s sister, though they&#39;re as different as two people can be. She&#39;s a Kitsune from the land of Kiveck, though she never talks about why she left or why she joined Alkin and Kin&#39;eer on their adventure. She sticks around and helps in the party, though, so you all put up with her standoffish nature.
@@ -810,7 +812,8 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
 ](if: $Party&#39;s length is 1)[    (print: $Party&#39;s 1st) looks at you, waiting to see what you want to do.
 ]
 (if: $Party contains &quot;Dusk&quot;)[-[[Ask Dusk to take a look-&gt;Room 2: Dusk takes a look]]
-]-[[Search the room carefully-&gt;Room 2: Search the room]]
+]-[[Test the floor before anyone walks on it-&gt;Room 2: Test the floor]]
+-[[Search the room carefully-&gt;Room 2: Search the room]]
 -[[Head for the far door-&gt;Room 2: The far door]]</tw-passagedata><tw-passagedata pid="47" name="Don&#39;t???" tags="Potion-get Tower" position="250,1075" size="100,100">	.... TO HELL WITH THIS! You throw open the door, because who needs a potion?! Someone who&#39;s probably going to get their head removed by a trap they don&#39;t actually have any information on?! NEVER! You throw the door open.
     
     ***BOOM***
@@ -1384,32 +1387,40 @@ He still smiles, even though he instantly sees through your lie.
     You don&#39;t know what he means. You don&#39;t know where you are. You barely know who you are. One thing that you know is that this voice is your enemy, and that you do not want to be here.
     You reach for a weapon you don&#39;t have, and your mind shatters like a mosaic of possibilities.
     (link: &quot;-Go back?&quot;)[
-    (Go-to: &quot;Adventure start&quot;)
+    (set: $Loopnumber to it + 1)(go-to: &quot;Adventure start&quot;)
     ]]
     (if: $Loopnumber is 2)[
     You&#39;ve heard that before. You&#39;ve heard all of this before! You know it, you know it, you know it, but WHY?! Your head feels swollen, full, about to burst, and a thousand other things. Simply, you feel like death.
     You fumble for a weapon you do not have, and your mind explodes like a dead, diseased animal.
     (link: &quot;-Go back?&quot;)[
-    (go-to: &quot;Adventure start&quot;)
+    (set: $Loopnumber to it + 1)(go-to: &quot;Adventure start&quot;)
     ]]
     (if: $Loopnumber &gt;= 3)[
     Back? You remember. The wizard tower, the fights, the pain, the fear, the adventure. Flashes of it but never the whole picture. You reach for a weapon you don&#39;t have, and its disappearance doesn&#39;t even surprise you for some reason. You know that you have no choice in what&#39;s about to happen.
     (link: &quot;-Go back.&quot;)[
-    (go-to: &quot;Adventure start&quot;)
+    (set: $Loopnumber to it + 1)(go-to: &quot;Adventure start&quot;)
     ]]</tw-passagedata><tw-passagedata pid="77" name="Room 3" tags="Tower" position="1200,1025" size="100,100">(if: $Room3way is &quot;chased&quot;)[	You all pile through the door, and Kin&#39;eer and Alkin slam it shut behind you and throw their weight against it. Something on the other side hits it, hard, and the whole door shudders. Then it hits it again. Dusk slaps his hands against the metal and you see runes flare along the edges of the door, bright and hot, and on the other side something *shrieks*.
     Then... silence.
     Nobody moves for a long time. Vylin is shaking. Dawn is crouched with her ear to the door, listening. Alkin is breathing like a bellows. You&#39;re all too busy staring at that door to look at anything else, and it&#39;s a long while before anyone even thinks to look around.
     You&#39;re in a big stone room, almost a cavern, with a ceiling so high you can&#39;t see it in the dark. On the far wall there&#39;s another door, a normal wooden one, with warm yellow light spilling out from underneath it.
     &quot;I don&#39;t care what&#39;s behind that door,&quot; Alkin pants, &quot;As long as it isn&#39;t *those*.&quot;
 ](else-if: $Room3way is &quot;stairs&quot;)[	The stairs spiral down around the edge of the pit for a long, long time, and when you finally reach the bottom you&#39;re standing in a big stone room, almost a cavern. Far above you, the hole you came down through is a small circle of light.
-    (if: $Secretfound is 1)[Across the room is a solid metal door, scratched and dented from the other side. Dawn sniffs at it and grimaces, &quot;That&#39;s where the secret passage comes out. It smells like those things.&quot; Nobody suggests opening it.](else:)[Across the room is a solid metal door, scratched and dented, like something has been trying very hard to get through it from the other side. Nobody suggests opening it.]
+    (if: $Secretfound is 1)[Across the room is a solid metal door, scratched and dented from the other side. Dawn sniffs at it and grimaces, &quot;That&#39;s where the secret passage comes out. It smells like those things.&quot;](else:)[Across the room is a solid metal door, scratched and dented, like something has been trying very hard to get through it from the other side.]
     On the opposite wall there&#39;s another door, a normal wooden one, with warm yellow light spilling out from underneath it.
-](else-if: $Room3way is &quot;dropped&quot;)[	You climb down the rope hand over hand, and at the bottom you find (print: $Fallen) sitting on a pile of old sacks, bruised and dusty and very embarrassed, but alive. The rest of the party comes down one at a time, and when everyone is at the bottom you look around.
-    You&#39;re in a big stone room, almost a cavern. Far above you, the hole you came through is a small circle of light, and from down here it&#39;s very obvious that the &quot;floor&quot; up there was an illusion the whole time.
-    (if: $Secretfound is 1)[Across the room is a solid metal door, scratched and dented from the other side. That must be where the secret passage comes out. Nobody suggests opening it.](else:)[Across the room is a solid metal door, scratched and dented, like something has been trying very hard to get through it from the other side. Nobody suggests opening it.]
+](else-if: $Room3way is &quot;roped&quot;)[	You tie the rope off on the heavy table, which, luckily, turns out to be real, and one by one you all climb down into the dark. It&#39;s a long way. When your boots finally touch stone, you&#39;re standing in a big room, almost a cavern, next to the smashed remains of (if: (history:) contains &quot;Room 2: Test the floor&quot;)[a chair](else:)[whatever was down here], and far above you the hole you came through is a small circle of light.
+    (if: $Secretfound is 1)[Across the room is a solid metal door, scratched and dented from the other side. That must be where the secret passage comes out.](else:)[Across the room is a solid metal door, scratched and dented, like something has been trying very hard to get through it from the other side.] Now you know what was making that scraping sound.
+    On the opposite wall there&#39;s another door, a normal wooden one, with warm yellow light spilling out from underneath it.
+](else-if: $Room3way is &quot;dropped&quot;)[(if: $Helpmethod is &quot;jump&quot;)[(set: _roll to (random: 1,20))	You don&#39;t think. You just jump.
+    It&#39;s a lot further down than you expected. (if: _roll &lt;= 9)[You land badly, and your leg folds under you with a jolt of pain that knocks the air out of your lungs.(set: $Youhealth to it - 3)(if: (random: 1,2) is 1)[(set: $Lleginjured to 1)](else:)[(set: $Rleginjured to 1)]](else:)[You land in a pile of old sacks right next to (print: $Fallen), roll, and come up on your feet, which is honestly the most impressive thing you&#39;ve done all week.]
+    (print: $Fallen) stares at you, &quot;Did you just... *jump*? Down a *pit*? For me?&quot; They look like they don&#39;t know whether to hug you or hit you. (if: $Fallen is &quot;Dawn&quot;)[Dawn settles on neither, and just mutters &quot;idiot,&quot; but she doesn&#39;t say it like she means it.](else:)[They settle on a hug.]
+(if: $Fallen is &quot;Kin&#39;eer&quot;)[(set: $Kinfriend to it + 4)](else-if: $Fallen is &quot;Alkin&quot;)[(set: $Alkinfriend to it + 4)](else-if: $Fallen is &quot;Dusk&quot;)[(set: $Duskfriend to it + 4)](else-if: $Fallen is &quot;Dawn&quot;)[(set: $Dawnfriend to it + 4)](else:)[(set: $Vylinfriend to it + 4)]
+    The rest of the party comes down after you by rope, a lot more sensibly.](else-if: $Helpmethod is &quot;dispel&quot;)[	Dusk takes a deep breath, holds his hands out over the floor, and pulls the illusion away like a sheet off a bed. Underneath is a wide pit, with an old set of stone stairs spiraling down around its edge, and you all take them as fast as you dare.
+    At the bottom, (print: $Fallen) is sitting on a pile of old sacks, bruised and dusty and very embarrassed, but alive. &quot;Stairs,&quot; they say flatly, &quot;There were *stairs*.&quot;](else:)[	You climb down the rope hand over hand, and at the bottom you find (print: $Fallen) sitting on a pile of old sacks, bruised and dusty and very embarrassed, but alive. The rest of the party comes down one at a time.]
+    When everyone is at the bottom you look around. You&#39;re in a big stone room, almost a cavern, and from down here it&#39;s very obvious that the &quot;floor&quot; up there was an illusion the whole time.
+    (if: $Secretfound is 1)[Across the room is a solid metal door, scratched and dented from the other side. That must be where the secret passage comes out.](else:)[Across the room is a solid metal door, scratched and dented, like something has been trying very hard to get through it from the other side.]
     On the opposite wall there&#39;s another door, a normal wooden one, with warm yellow light spilling out from underneath it.
 ](else-if: $Room3way is &quot;rescue&quot;)[	The stairs spiral down around the edge of the pit, and at the bottom you find Kin&#39;eer, Dawn, and Alkin, bruised and dusty and very, *very* annoyed. Alkin throws his arms around Dusk and lifts him clear off the ground. Dawn glares up at the hole in the ceiling like she wants to fight it. Kin&#39;eer brushes the dust off her armor and doesn&#39;t say a single word about falling through a floor, so nobody else does, either.
-    You&#39;re in a big stone room, almost a cavern. Across it there&#39;s a solid metal door, scratched and dented from the other side. &quot;That&#39;s where the secret passage comes out,&quot; Dawn says, &quot;We heard things scratching at it the whole time we were down here.&quot; Nobody suggests opening it.
+    You&#39;re in a big stone room, almost a cavern. Across it there&#39;s a solid metal door, scratched and dented from the other side. &quot;That&#39;s where the secret passage comes out,&quot; Dawn says, &quot;We heard things scratching at it the whole time we were down here.&quot;
     On the opposite wall there&#39;s another door, a normal wooden one, with warm yellow light spilling out from underneath it.
 ](else-if: $Room3way is &quot;split-below&quot;)[	You tumble through the door, and Kin&#39;eer slams it shut behind you and throws her weight against it, and you and Dawn throw yours right next to her. Something on the other side hits it. Hard. Then again. And again. The hinges groan.
     &quot;We cannot hold this forever!&quot; Kin&#39;eer grits out.
@@ -1432,6 +1443,7 @@ He still smiles, even though he instantly sees through your lie.
 	You shout back up that you&#39;re alive, and settle in to wait. It doesn&#39;t take long. (if: $Abovegroup contains &quot;Dusk&quot;)[The circle of light ripples, and then the whole illusion is pulled away like a sheet off a bed, revealing an old staircase spiraling down around the edge of the hole. (print: $Abovegroup&#39;s 1st) is the first one down it.](else:)[A rope comes snaking down out of the hole, and (print: $Abovegroup&#39;s 1st) comes climbing down it, very carefully.] Eventually, everyone else catches up too, and Dusk fusses over your bruises while Kin&#39;eer lectures you about walking across rooms you haven&#39;t checked.
     You let her. You&#39;ve earned it.
 (set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))(set: $Youhealth to (min: it + 2, 15))(set: $Kinfriend to it + 2)
+-[[Peek through the metal door-&gt;Room 3: The metal door]]
 -[[Open the wooden door-&gt;Merchant]]]]
 |go&gt;[(link: &quot;-Go on without them&quot;)[(hide: ?wait)(set: $Alone to 1)
 	They&#39;ll find their way down. They always do. And you don&#39;t love the idea of sitting in the dark next to that metal door, waiting to find out what made those scratches.
@@ -1445,7 +1457,8 @@ He still smiles, even though he instantly sees through your lie.
     On the far wall there&#39;s another door, a normal wooden one, with warm yellow light spilling out from underneath it.
 ]
 (unless: $Room3way is &quot;fell&quot;)[(set: $Party to (a: &quot;Kin&#39;eer&quot;, &quot;Alkin&quot;, &quot;Dusk&quot;, &quot;Dawn&quot;, &quot;Vylin&quot;))
--[[Open the wooden door-&gt;Merchant]]]</tw-passagedata><tw-passagedata pid="78" name="Rest" tags="Secret-passage" position="1200,925" size="100,100">	This passage is awful, horrible, slimy, damp, cold, dangerous, and you hate, hate, HATE IT! You just can&#39;t shake this awful feeling from your spine, always crawling there like someone is watching you. Still, you set up camp (if: $Larminjured is not 0 or $Rarminjured is not 0)[,favoring your injured arm,] and make sure that even if you&#39;re uncomfortable you&#39;ll make camp the same as always.(if: $Larminjured is not 0 or $Rarminjured is not 0)[ Dusk even comes over to help you a little bit after he&#39;s done, since your injury slowed you down a bit.(Set: $Duskfriend to $Duskfriend + 2)]
+(if: $Room3way is &quot;stairs&quot; or $Room3way is &quot;roped&quot; or $Room3way is &quot;dropped&quot; or $Room3way is &quot;rescue&quot;)[-[[Peek through the metal door-&gt;Room 3: The metal door]]
+]-[[Open the wooden door-&gt;Merchant]]]</tw-passagedata><tw-passagedata pid="78" name="Rest" tags="Secret-passage" position="1200,925" size="100,100">	This passage is awful, horrible, slimy, damp, cold, dangerous, and you hate, hate, HATE IT! You just can&#39;t shake this awful feeling from your spine, always crawling there like someone is watching you. Still, you set up camp (if: $Larminjured is not 0 or $Rarminjured is not 0)[,favoring your injured arm,] and make sure that even if you&#39;re uncomfortable you&#39;ll make camp the same as always.(if: $Larminjured is not 0 or $Rarminjured is not 0)[ Dusk even comes over to help you a little bit after he&#39;s done, since your injury slowed you down a bit.(Set: $Duskfriend to $Duskfriend + 2)]
     Finally, you finish and you get to relax for a bit. You feel better both physically and mentally, but you know that after everything that has happened you might want to check in with your team. Then again, most of them are resting, and you can&#39;t stay here in camp forever. You should probably just check in with whoever you need to or want to talk with most.
     |1&gt;[(link: &quot;-Check with Kin&#39;eer&quot;)[
     Kin&#39;eer is by her tent sharpening her blade and polishing her armor. These are the few moments where she lets the armor come off. She takes very good care of her things, and is so focused that she only acknowledges you with a basic grunt as you come close.
@@ -1784,11 +1797,16 @@ He still smiles, even though he instantly sees through your lie.
 	You decide not to trust anything in this room, and you start with the bookshelves. Every book you pull out is the same: a nice leather cover, and nothing but blank pages inside. Even the painting over the fireplace, when you look closely, is just the same three trees painted over and over again.
     You&#39;re turning to tell the others when you hear a yelp from the middle of the room. (print: $Fallen) had been crossing towards the far door, and now (print: $Fallen) is just... gone. The rug is still there. The table is still there. But from somewhere *underneath* the floor, you hear a long, echoing crash.
     You rush over and stop right at the edge of the rug, and when you reach out your hand sinks into it like it isn&#39;t there at all. It&#39;s an illusion, and under it is a pit.
-    &quot;I&#39;m alright!&quot; comes (print: $Fallen)&#39;s voice from far below, strained and echoing, &quot;Mostly! Nothing&#39;s broken! Probably!&quot;
 (if: $Fallen is &quot;Kin&#39;eer&quot;)[(set: $Kinhealth to it - 6)](else-if: $Fallen is &quot;Alkin&quot;)[(set: $Alkinhealth to it - 6)](else-if: $Fallen is &quot;Dusk&quot;)[(set: $Duskhealth to it - 6)](else-if: $Fallen is &quot;Dawn&quot;)[(set: $Dawnhealth to it - 5)](else:)[(set: $Vylinhealth to (max: it - 4, 1))]
-	There&#39;s no way you&#39;re leaving (print: $Fallen) down there alone. (if: $Party contains &quot;Alkin&quot; and $Fallen is not &quot;Alkin&quot;)[Alkin is already pulling a coil of rope out of his pack.](else:)[You dig a coil of rope out of your pack and tie it off on the heavy table, which, luckily, turns out to be real.]
+	There&#39;s no way you&#39;re leaving (print: $Fallen) down there alone. The question is how you get to them.
+|s1&gt;[(link: &quot;-Shout down to them first&quot;)[
+	&quot;(print: $Fallen)! Are you hurt?!&quot;
+    For a horrible second there&#39;s nothing. Then, &quot;I&#39;m alright!&quot; comes echoing back up, strained, &quot;Mostly! Nothing&#39;s broken! Probably!&quot; A pause. &quot;There&#39;s a door down here! A metal one! Something&#39;s *scratching* at it from the other side, so if you&#39;re coming, now would be lovely!&quot;]]
 (set: $Room3way to &quot;dropped&quot;)
--[[Climb down after them-&gt;Room 3]]</tw-passagedata><tw-passagedata pid="93" name="Room 2: The far door" tags="Tower" position="1100,1100" size="100,100">(set: $Abovegroup to $Party)(set: _roll to (random: 1,20))
+-(link: &quot;Lower a rope and climb down&quot;)[(set: $Helpmethod to &quot;rope&quot;)(go-to: &quot;Room 3&quot;)]
+-(link: &quot;Jump down after them&quot;)[(set: $Helpmethod to &quot;jump&quot;)(go-to: &quot;Room 3&quot;)]
+(if: $Party contains &quot;Dusk&quot; and $Fallen is not &quot;Dusk&quot;)[-(link: &quot;Ask Dusk to get rid of the illusion&quot;)[(set: $Helpmethod to &quot;dispel&quot;)(set: $Duskfriend to it + 2)(go-to: &quot;Room 3&quot;)]
+]</tw-passagedata><tw-passagedata pid="93" name="Room 2: The far door" tags="Tower" position="1100,1100" size="100,100">(set: $Abovegroup to $Party)(set: _roll to (random: 1,20))
 	Standing around isn&#39;t getting anyone anywhere. You head straight across the room towards the far door, stepping onto the rug....
     ....and keep stepping, right through it.
     There&#39;s a horrible lurch in your stomach, a rush of cold air, and then you&#39;re falling. Above you, you can see the &quot;rug&quot;, still perfectly flat and perfectly normal, with a hole in it shaped exactly like nothing at all.
@@ -1809,7 +1827,8 @@ He still smiles, even though he instantly sees through your lie.
 ](if: $Party contains &quot;Vylin&quot;)[	Vylin, of course, is already staring at the shelves with wide, delighted eyes.
 ]]	&quot;Now then,&quot; the merchant says, &quot;what can I do for you, $Player?&quot;
     You never told him your name.
-(if: $Loopnumber &gt; 1)[	&quot;Back so soon?&quot; he adds, and then he tilts his head, &quot;No. No, forgive me. First time, isn&#39;t it? My mistake. I get my customers all mixed up.&quot;
+(if: $Loopnumber is 1)[	&quot;Never seen you before in my life,&quot; he adds cheerfully, before you can ask, &quot;I&#39;m just very good with names.&quot;
+](else:)[	&quot;Ah, there you are,&quot; he adds, like he&#39;s been expecting you, &quot;Right on time. You&#39;re *always* right on ti-&quot; He stops, and coughs. &quot;Well. Never mind. Shop talk.&quot;
 ]](else:)[	The merchant beams at you from behind the counter, &quot;Anything else, $Player? I have all the time in the world. Well. *I* do.&quot;]
 -[[Look at his wares-&gt;Merchant&#39;s wares]]
 -[[Ask him some questions-&gt;Merchant&#39;s questions]]
@@ -1832,7 +1851,7 @@ He still smiles, even though he instantly sees through your lie.
 |q2&gt;[(link: &quot;-\&quot;What do you know about the wizard who took this tower?\&quot;&quot;)[(set: $Lorelantern to 1)
 	&quot;*Took*,&quot; the merchant repeats, and laughs like you&#39;ve just told a joke, &quot;Is that what your employer told you? That he got locked out, and the bad man took his tower?&quot; He leans in, close enough that you can smell cinnamon and old paper. &quot;Locks work both ways, friend. Keep that in mind.&quot;
     You ask him to explain. He doesn&#39;t.
-    &quot;The one upstairs came in the winter,&quot; he says instead, &quot;with a lantern that burns black. The dark follows him around like a dog. Those creatures in the walls? The ones that smell like the bottom of a well?&quot; He wags a long finger at you. &quot;Ah-ah. Some things you have to see for yourself. Further up.&quot;
+    &quot;The one upstairs came in the winter,&quot; he says instead, &quot;with a lantern that burns black. He doesn&#39;t go anywhere without it. Doesn&#39;t *need* to go anywhere, with it.&quot; He taps his hat. &quot;Those creatures in the walls? The ones that smell like the bottom of a well?&quot; He wags a long finger at you. &quot;Ah-ah. Some things you have to see for yourself. Further up.&quot;
 (if: $Party contains &quot;Dusk&quot;)[    Dusk has gone very pale, &quot;A lantern that burns black.... Hecate used to tell a story about-&quot; He stops himself.
     The merchant&#39;s smile doesn&#39;t change at all, &quot;She does tell such good stories, doesn&#39;t she?&quot;
 ]]]
@@ -1841,10 +1860,11 @@ He still smiles, even though he instantly sees through your lie.
 (if: $Party contains &quot;Dawn&quot;)[    Dawn&#39;s hand goes to her blade.
 ]    The merchant waves his hands, &quot;No, she doesn&#39;t. I made that up. I&#39;m a merchant. We lie, it&#39;s in the job description.&quot; He pauses. &quot;...She *would* send her regards, though, if she knew where you were. Which she doesn&#39;t. Does she?&quot;
     Nobody answers that.]]]
-(if: $Loopnumber &gt; 1)[|q4&gt;[(link: &quot;-\&quot;Have we met before?\&quot;&quot;)[
+|q4&gt;[(link: &quot;-\&quot;Have we met before?\&quot;&quot;)[(if: $Loopnumber is 1)[
+	&quot;Before today? Never,&quot; the merchant says, &quot;Not once. I&#39;d remember. I never forget a customer, and you&#39;ve never bought a thing from me.&quot; He spreads his hands. &quot;Yet.&quot;](else:)[
 	The merchant goes very, very still.
     &quot;Time is a hallway,&quot; he says softly, &quot;Most people only walk it once. Some walk it more than once, and those people start to notice the same doors. The same pictures on the walls.&quot; He taps the brim of his hat. &quot;The same merchants.&quot;
-    Then he smiles again, and it&#39;s like nothing happened at all, &quot;But no! Never met you in my life. Next question!&quot;]]]
+    Then the smile comes back, wider than ever, &quot;You look much better this time, by the way. Less... *dead*. Next question!&quot;]]]
 -[[Look at his wares-&gt;Merchant&#39;s wares]]
 -[[Say goodbye-&gt;The merchant vanishes]]</tw-passagedata><tw-passagedata pid="97" name="The merchant vanishes" tags="Tower" position="1200,1275" size="100,100">	You thank the merchant(if: $Party contains &quot;Kin&#39;eer&quot; and $Alone is not 1)[, and Kin&#39;eer, very stiffly, thanks him too,] and turn back towards the door you came in through.
     &quot;Oh, one more thing,&quot; he calls after you, &quot;$Player?&quot;
@@ -1883,8 +1903,9 @@ He still smiles, even though he instantly sees through your lie.
 |r1&gt;[(link: &quot;-\&quot;Someone who died, and came back.\&quot;&quot;)[(hide: ?w1)(hide: ?w2)(hide: ?r2)
 	The quill writes a single word underneath the riddle: &#39;&#39;YES.&#39;&#39;
     Behind the lectern, the door with no handle swings silently open.
-    Dusk is looking at you strangely, &quot;...How did you know that?&quot;
-    You don&#39;t know. It just felt like the right answer. It felt like something you *remembered*.
+(if: $Loopnumber is 1)[    &quot;Huh,&quot; Vylin says, &quot;That&#39;s grim. Correct, apparently, but grim.&quot;
+    You shrug. It just seemed like the kind of answer a creepy wizard&#39;s library would want.](else:)[    Dusk is looking at you strangely, &quot;...How did you know that?&quot;
+    You don&#39;t know. It just felt like the right answer. It felt like something you *remembered*.]
 -[[Go through the door-&gt;The observatory]]]]
 (if: $Loopnumber &gt; 1)[|r2&gt;[(link: &quot;-\&quot;Me.\&quot;&quot;)[(hide: ?w1)(hide: ?w2)(hide: ?r1)
 	For a long moment, nothing happens. Then the quill writes, in letters so big they fill the page: &#39;&#39;YES. AGAIN. YES.&#39;&#39;
@@ -1925,34 +1946,93 @@ He still smiles, even though he instantly sees through your lie.
     After a moment, Dawn glances at you out of the corner of her eye. She doesn&#39;t say thank you. But she does walk through the door next to you, instead of ahead of everyone else.
 -[[Go through the door-&gt;The observatory]]]]
 ]</tw-passagedata><tw-passagedata pid="101" name="The observatory" tags="Tower" position="1200,1650" size="100,100">	The stairs beyond end in a round room at what must be the very top of this part of the tower. The ceiling is a great glass dome, and painted on the inside of it, glittering, are thousands of stars. They&#39;re *moving*, wheeling slowly overhead in patterns you almost recognize.
-    In the very center of the room, on a stone pedestal, sits a lantern.
+    There&#39;s no one here. In the very center of the room, on a stone pedestal, sits a lantern, and that&#39;s all.
     It&#39;s burning. But the flame inside it isn&#39;t orange, or yellow, or even blue. It&#39;s black. It burns *black*, and the darkness pools out of it and across the floor like spilled ink.
 (if: $Lorelantern is 1)[    &quot;A lantern that burns black,&quot; Dusk whispers, and his voice is shaking.
-]	The black flame flickers, and grows, and in the smoke that rises from it a shape takes form. A man, tall and thin, his face hidden in shadow. He isn&#39;t really there. You can see the stars through him. But when he speaks, his voice fills the whole room.
+]	Then the lantern speaks.
+    The voice comes from *inside* it. The black flame swells and shrinks with every word, like a mouth, and the sound fills the whole room even though it&#39;s coming from something no bigger than your head.
     &quot;Hecate&#39;s little moons. At last.&quot;
-(if: $Party contains &quot;Dusk&quot; and $Party contains &quot;Dawn&quot;)[    Dusk steps in front of Dawn without even seeming to think about it.
-]	&quot;And $Player,&quot; the voice says, and the shadow turns towards you. &quot;(if: $Loopnumber &gt; 1)[Again. ]You did well to get this far. You always do.&quot;
-    That voice. You know that voice. (if: $Loopnumber &gt; 1)[It&#39;s the voice from the dark room. The room with no way in and no way out. The room where you *died*.](else:)[You&#39;ve never heard it before in your life, and yet you feel like you should know it, like a word stuck on the tip of your tongue.]
-    &quot;Your employer sent you to take my tower back,&quot; the shadow says, &quot;Did he tell you why he was locked out of it? No? You should ask him. If you ever see him again.&quot; He spreads his hands. &quot;Go home. Take your friends. This tower isn&#39;t for you.&quot;
-(link: &quot;-Smash the lantern&quot;)[(set: $Ending to &quot;smash&quot;)(go-to: &quot;End of Chapter 1&quot;)]
-(link: &quot;-Grab the lantern&quot;)[(set: $Ending to &quot;grab&quot;)(go-to: &quot;End of Chapter 1&quot;)]
-(link: &quot;-\&quot;Who are you?\&quot;&quot;)[(set: $Ending to &quot;ask&quot;)(go-to: &quot;End of Chapter 1&quot;)]</tw-passagedata><tw-passagedata pid="102" name="End of Chapter 1" tags="Tower" position="1200,1775" size="100,100">(if: $Ending is &quot;smash&quot;)[	You bring your sword down on the lantern with everything you have.
-    The glass shatters. The black flame doesn&#39;t go out. It *spreads*. It pours across the pedestal, across the floor, up the walls, and everywhere it touches, the stars on the ceiling go dark. The shadow laughs, and laughs, and laughs.
-    &quot;Wrong choice,&quot; he says, &quot;But a brave one. You always were brave.&quot;
-    The floor lurches. The glass dome above you cracks from end to end. The last thing you see before the darkness swallows the room is Kin&#39;eer, reaching for your hand.](else-if: $Ending is &quot;grab&quot;)[	You lunge forward and grab the lantern by its handle.
-    It&#39;s cold. It&#39;s so cold it *burns*, and the black flame flares up between your fingers, but you don&#39;t let go. The shadow *screams*, and for the first time he doesn&#39;t sound amused. He sounds afraid.
-    &quot;Put that DOWN-&quot;
-    The tower shakes. The painted stars go out one by one. The darkness lunges for the lantern in your hand, and Dusk grabs your wrist with both of his, his own hands glowing so bright they hurt, &quot;Don&#39;t let go! Whatever happens, *don&#39;t let go!*&quot;
-    You don&#39;t. And then everything is dark.](else:)[	&quot;Who are you?&quot; you ask.
-    The shadow tilts his head, like he&#39;s genuinely considering it. &quot;Ask your employer,&quot; he says, &quot;Ask the merchant. Ask Hecate&#39;s moons what their mother is afraid of.&quot; He leans down, until his empty face is level with yours. &quot;Or die again, and ask me then.&quot;
-    The lantern goes out.
-    It&#39;s not dark. Dark is when there&#39;s no light. This is when there&#39;s no *anything*. You can&#39;t see your party. You can&#39;t hear them. And in the nothing, somewhere close, something enormous takes a long, slow breath.]
-
-	&#39;&#39;End of Chapter 1.&#39;&#39;
+    Alkin swings around with his hammer raised, looking for whoever&#39;s talking. There&#39;s no one. Dusk catches his arm.
+    &quot;He&#39;s not here,&quot; Dusk says quietly, staring at the flame, &quot;It&#39;s a sending. He&#39;s talking *through* the lantern, from somewhere else. Somewhere further up.&quot; He swallows. &quot;And he can see us through it.&quot;
+(if: $Party contains &quot;Dusk&quot; and $Party contains &quot;Dawn&quot;)[    Even so, Dusk steps in front of Dawn without seeming to think about it.
+](if: $Loopnumber is 1)[	&quot;And who is this?&quot; The flame leans towards you, like it&#39;s looking you up and down. &quot;A hired sword. How dull. I don&#39;t waste my time learning the names of hired swords.&quot; It flicks away from you, back towards the others, like you&#39;re not even worth the attention. &quot;You&#39;ll be dead before it matters.&quot;
+](else:)[	The flame turns towards you, and goes very still.
+    &quot;Oh. *You*.&quot; The voice sounds almost fond. &quot;$Player. Still trapped in my spell, I see. How many times is it now? (print: $Loopnumber)? You did well to get this far. You always do.&quot;
+    That voice. You *know* that voice. It&#39;s the voice from the dark room. The room with no way in and no way out. The room where you *died*.
+]	&quot;Your employer sent you to take my tower back,&quot; the lantern says, &quot;Did he tell you why he was locked out of it? No? You should ask him. If you ever see him again.&quot; The flame gutters, almost like a laugh. &quot;Go home. Take your friends. This tower isn&#39;t for you.&quot;
+(link: &quot;-Smash the lantern&quot;)[(set: $Ending to &quot;smash&quot;)(go-to: &quot;The lantern&quot;)]
+(link: &quot;-Grab the lantern&quot;)[(set: $Ending to &quot;grab&quot;)(go-to: &quot;The lantern&quot;)]
+(link: &quot;-\&quot;Who are you?\&quot;&quot;)[(set: $Ending to &quot;ask&quot;)(go-to: &quot;The lantern&quot;)]</tw-passagedata><tw-passagedata pid="102" name="End of Chapter 1" tags="" position="1200,1775" size="100,100">&lt;div class=&quot;chapter-end&quot;&gt;&#39;&#39;End of Chapter 1&#39;&#39;&lt;/div&gt;
 (dialog: [{&lt;div class=&quot;ps-title&quot;&gt;End of Chapter 1&lt;/div&gt;
 &lt;p&gt;You made it to the top of the first part of the tower, but the wizard was waiting for you.&lt;/p&gt;
 &lt;p&gt;Thank you for playing &#39;&#39;To the Tower&#39;s Top&#39;&#39;! The story continues in Chapter 2.&lt;/p&gt;}], &quot;Close&quot;)
--(link: &quot;Play again from the beginning&quot;)[(restart:)]</tw-passagedata><tw-passagedata pid="103" name="Poison" tags="header" position="475,1500" size="100,100">(if: $Poisoned is 1 and $Youhealth &gt; 1)[(set: $Youhealth to it - 1)]</tw-passagedata></tw-storydata>
+-[[...-&gt;Death]]</tw-passagedata><tw-passagedata pid="103" name="Poison" tags="header" position="475,1500" size="100,100">(if: $Poisoned is 1 and $Youhealth &gt; 1)[(set: $Youhealth to it - 1)]</tw-passagedata><tw-passagedata pid="104" name="Room 2: Test the floor" tags="Tower" position="850,1200" size="100,100">	If this room is a trap, then the trap has to be *somewhere*, and in your experience it&#39;s usually right where you&#39;d least like it to be. You draw your sword, lean out over the rug, and give the middle of the floor a careful tap.
+    Your sword goes straight through it.
+    Not through the rug. Through the *floor*. Your blade sinks in up to the hilt without touching anything at all, like you&#39;ve dipped it in a pond, and when you pull it back out the rug ripples and then settles, perfectly flat and perfectly normal again.
+(if: $Party contains &quot;Kin&#39;eer&quot;)[    Kin&#39;eer nods slowly, &quot;Good instincts.&quot;(set: $Kinfriend to it + 2)
+](if: $Party contains &quot;Vylin&quot;)[    Vylin, who had been halfway through a step towards the far door, very carefully puts his foot back down where it came from.
+](if: $Party contains &quot;Alkin&quot;)[    Alkin lets out a low whistle, &quot;Well. That would&#39;ve been a nasty surprise.&quot;
+]	It&#39;s an illusion, and under it is a pit. You can&#39;t tell how deep.
+|t1&gt;[(link: &quot;-Drop something down it&quot;)[
+	You pick up one of the chairs and toss it onto the rug. It vanishes through the floor without a sound, and then, a long few seconds later, you hear it smash against stone somewhere far below.
+    And then, after the echo dies down, you hear something else. A faint, slow *scraping*, like something dragging itself across metal. It stops. Everyone holds their breath. It doesn&#39;t start again.]]
+(if: $Party contains &quot;Dusk&quot;)[|t2&gt;[(link: &quot;-Ask Dusk to get rid of the illusion&quot;)[(hide: ?t3)(set: $Room3way to &quot;stairs&quot;)(set: $Duskfriend to it + 2)
+	Dusk nods, already rolling up his sleeves. He holds his hands out over the rug and *pulls*, like he&#39;s pulling a sheet off a bed, and the rug, the table, and the whole middle of the room ripple and vanish. Underneath is a wide, round pit, and around its edge an old set of stone stairs spirals down into the dark. Across the room, the &quot;door&quot; on the far wall flickers and fades into blank stone.
+    &quot;Good catch,&quot; he says, a little breathless, &quot;I&#39;d have walked right into that.&quot;
+-[[Take the stairs down-&gt;Room 3]]]]
+]|t3&gt;[(link: &quot;-Lower a rope and climb down&quot;)[(set: $Room3way to &quot;roped&quot;)(go-to: &quot;Room 3&quot;)]]</tw-passagedata><tw-passagedata pid="105" name="Room 3: The metal door" tags="Tower" position="1325,1025" size="100,100">(set: $Pouch to 0)
+	You know you shouldn&#39;t. You *know*. But you&#39;ve come this far without knowing what&#39;s on the other side of that door, and the not-knowing is starting to itch.
+    Kin&#39;eer sees where you&#39;re headed and opens her mouth to stop you, then closes it again and just raises her shield instead. Everyone else gets their weapons out, too. Smart.
+    You put your shoulder against the metal door and push. It&#39;s heavy, but not locked, and it grinds open just a crack.
+    Beyond is a passage, pitch black and dripping. The smell hits you first: damp, and cold, like the bottom of a well. (if: $Secretfound is 1)[The secret passage.] You can&#39;t see more than an arm&#39;s length into the dark... except for something lying just inside the doorway, glinting faintly in the light from the hole above. A leather pouch. Someone dropped it here, and you don&#39;t want to think about what happened to them.
+|a&gt;[(link: &quot;-Shut the door. Right now.&quot;)[(hide: ?b)(hide: ?c)
+	Nope. Absolutely not. You shove the door closed again, and it slams with a bang that echoes around the room.
+    Somewhere on the other side, faintly, something *scrapes* against the metal. Then it stops.
+    &quot;Wise,&quot; says Kin&#39;eer.
+    &quot;Boring,&quot; says Alkin, &quot;but wise.&quot;
+    Dusk lays his hands against the door, just to be safe, and runes flare up along its edges.
+-[[Open the wooden door-&gt;Merchant]]]]
+|b&gt;[(link: &quot;-Grab the pouch&quot;)[(hide: ?a)(hide: ?c)(set: _roll to (random: 1,20))
+	You crouch, reach through the gap, and close your fingers around the pouch. It&#39;s heavy. Coins.(set: $Pouch to 1)
+(if: _roll &gt;= 9)[    Something in the dark *moves*, a ripple of black just past your fingertips, but you&#39;re already pulling back. You yank your arm out of the gap, and Alkin slams the door shut with his whole body. Something hits it from the other side a heartbeat later. Dusk lays his hands on the metal and runes flare along its edges, and on the other side something shrieks and goes quiet.
+    You open the pouch with shaking hands. Gold. Not a lot, but more than you had.(set: $Gold to it + 4)
+    &quot;Worth it?&quot; Dawn asks dryly.
+    You&#39;ll let her know when your heart stops pounding.
+-[[Open the wooden door-&gt;Merchant]]](else:)[    Something cold closes around your wrist.(set: $Gold to it + 4)
+(show: ?fight)]]]
+|c&gt;[(link: &quot;-Look closer&quot;)[(hide: ?a)(hide: ?b)
+	You lean in, squinting into the dark, and the dark leans back.
+    It&#39;s right there. It was right there the whole time, pressed against the other side of the door, a shape like a person poured out of ink, and the moment you see it, it *lunges* through the gap.
+(show: ?fight)]]
+|fight)[
+	It pours through the crack like water, all wet black limbs, and it&#39;s going for you.
+|f1&gt;[(link: &quot;-Hold the door shut on it&quot;)[(hide: ?f2)(set: _roll to (random: 1,20))
+	You throw your weight against the door, pinning half of the creature in the gap, and it *thrashes*.(if: _roll &lt;= 8)[ A whip of black lashes across your arm, cold enough to burn.(set: $Youhealth to it - 4)](else:)[ It lashes at you, but you keep your arm clear.(set: $Youhealth to it - 1)] Then Kin&#39;eer is next to you, and Alkin, and the three of you shove together, and the door slams shut, slicing straight through the creature. The half on your side splashes to the floor and lies still.
+(show: ?end)]]
+|f2&gt;[(link: &quot;-Shout for Dusk&quot;)[(hide: ?f1)
+	&quot;DUSK!&quot;
+    He&#39;s already moving. A ball of light bursts in the air right above the doorway, bright as noon, and the creature *shrieks* and recoils back into the dark. It still catches you on the way out, a cold whip across your shoulder.(set: $Youhealth to it - 2) Kin&#39;eer and Alkin slam the door shut behind it.
+(show: ?end)]]
+]
+|end)[(if: $Youhealth &lt;= 0)[
+	You don&#39;t feel the floor when you hit it. You hear the door slam, and someone shouting your name, but it&#39;s already very far away.
+(link: &quot;-???&quot;)[(go-to: &quot;Death&quot;)]](else:)[
+	Dusk lays his hands against the door, and runes flare along its edges, bright and hot. On the other side, something shrieks, and then goes quiet. He turns to you, breathing hard.
+    &quot;Can we please,&quot; he says, &quot;*please* stop opening doors that things are scratching at?&quot;
+    (if: $Pouch is 1)[At least you&#39;ve still got the pouch. Small mercies.]
+-[[Open the wooden door-&gt;Merchant]]]]</tw-passagedata><tw-passagedata pid="106" name="The lantern" tags="Tower" position="1200,1775" size="100,100">(if: $Ending is &quot;smash&quot;)[	You bring your sword down on the lantern with everything you have.
+    The glass shatters. The black flame doesn&#39;t go out. It *spreads*. It pours across the pedestal, across the floor, up the walls, and everywhere it touches, the stars on the ceiling go dark. The voice laughs from somewhere inside the spreading dark, from everywhere at once.
+    &quot;(if: $Loopnumber is 1)[Brave. Stupid, but brave.](else:)[Wrong choice. But a brave one. You always were brave.]&quot;
+    The floor lurches. The glass dome above you cracks from end to end. The last thing you see before the darkness swallows the room is Kin&#39;eer, reaching for your hand.](else-if: $Ending is &quot;grab&quot;)[	You lunge forward and grab the lantern by its handle.
+    It&#39;s cold. It&#39;s so cold it *burns*, and the black flame flares up between your fingers, but you don&#39;t let go. The voice inside the lantern *screams*, and for the first time it doesn&#39;t sound amused. It sounds afraid.
+    &quot;Put that DOWN-&quot;
+    The tower shakes. The painted stars go out one by one. The darkness lunges for the lantern in your hand, and Dusk grabs your wrist with both of his, his own hands glowing so bright they hurt, &quot;Don&#39;t let go! Whatever happens, *don&#39;t let go!*&quot;
+    You don&#39;t. And then everything is dark.](else:)[	&quot;Who are you?&quot; you ask.
+    The flame goes still, like it&#39;s genuinely considering the question.
+(if: $Loopnumber is 1)[    &quot;Nobody you&#39;ll live long enough to need to know,&quot; the voice says.](else:)[    &quot;Ask your employer,&quot; the voice says, &quot;Ask the merchant. Ask Hecate&#39;s moons what their mother is afraid of. Or die again, and ask me then. You know the way.&quot;]
+    The lantern goes out.
+    It&#39;s not dark. Dark is when there&#39;s no light. This is when there&#39;s no *anything*. You can&#39;t see your party. You can&#39;t hear them. And in the nothing, somewhere close, something enormous takes a long, slow breath.]
+-[[...-&gt;End of Chapter 1]]</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim

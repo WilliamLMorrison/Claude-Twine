@@ -30,8 +30,10 @@ Friendship values and `$Loopnumber` are deliberately not shown.
 - `$Gold`: the party's money (starts at 10). Shown in Party stats; spent and earned at the Merchant.
 - `$Poisoned`: 1 while the player is poisoned (the hallway cut). The `header` passage `Poison` takes 1 HP per passage (never below 1) until someone cures it.
 - `$Secretfound`: 1 once the party knows about the secret passage, so the explosion scenes don't "discover" it twice.
-- `$Room3way`: how the player reached Room 3 (`chased`, `passage`, `stairs`, `dropped`, `rescue`, `fell`, `split-below`, `split-above`); Room 3's text depends on it.
+- `$Room3way`: how the player reached Room 3 (`chased`, `passage`, `stairs`, `roped`, `dropped`, `rescue`, `fell`, `split-below`, `split-above`); Room 3's text depends on it.
 - `$Fallen`, `$Abovegroup`, `$Alone`: who fell through the false floor, who was with you when you fell, and whether you went on to the Merchant alone.
+- `$Loopnumber`: which life the player is on (1 until they die). It only goes up when the player picks "Go back" in `Death`, so visiting `Adventure start` from "Reminisce on your party" doesn't count. Use `(if: $Loopnumber is 1)[...](else:)[...]` for text that should change once the player has died.
+- `$Helpmethod`, `$Pouch`: how you went down after whoever fell in Room 2, and whether you grabbed the pouch at the metal door.
 - `$Lorelantern`, `$Ending`: whether you heard the merchant's lantern story, and which ending of Chapter 1 you chose.
 - Items the Merchant sells (`Healing potion`, `Splint kit`, `Sunstone`) are in `$Items`; potions and splints are used from Party stats.
 
