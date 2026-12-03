@@ -939,7 +939,7 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
 (set: $Vylinhealth to 1)
 (set: $Youhealth to 10)</tw-passagedata><tw-passagedata pid="60" name="MAGIC!" tags="Tower" position="625,525" size="100,100">	You cast a spell that you remember Dusk teaching you a while ago. A simple shield spell, but you try to use it to contain the explosion so it doesn&#39;t spread. You have your shield on your back, but that wouldn&#39;t protect anyone else, and they&#39;re too close to the explosion to be able to shield themselves.
     You see the glint of your magic cover the air in front of you, and not a millisecond later you see the air swell with fire. The strain on the part of your mind that focuses on magic grows, but you&#39;ve cast spells like this before. It just requires complete concentration.... A flick of flame breaks through the shield, and fear stabs at your mind.
-       (if: (random: 1,20) &lt;= 0)[
+       (if: (random: 1,20) &lt;= 10)[
         The fear breaks your concentration, and the shield breaks with it. You feel the last bit of the explosion fly out of the broken shield, wreathing your face in heat. You feel your shirt catch fire, then, and you fall back onto the floor. Suddenly you see Dusk standing over you, putting out the fire and healing you in the same moment.
         He has a smile on his face as he heals you, &quot;Nice shield spell, but maybe wait for us next time, yeah?&quot;
         You try to smile and nod, though it hurts your face a little. The rest of the party also comes closer to you, making sure you&#39;re okay, which you mostly are.
@@ -1657,7 +1657,7 @@ He still smiles, even though he instantly sees through your lie.
     Dusk unwraps the cut and goes very, very quiet. The skin around it is grey, and the grey is spreading in thin little lines, like cracks in ice. He sniffs it, then, of all things, and wrinkles his nose.
     &quot;Poison. A cheap one, too, probably something the guards put on their blades themselves. It&#39;s slow, but it doesn&#39;t stop, and it makes your blood smell....&quot; He trails off, looking at the puddle of black that used to be the creature, &quot;Sweet. To something like that, I mean. That&#39;s why it came for you.&quot;
     Dawn crouches next to the puddle, poking it with an arrow, &quot;So it&#39;s a hunter.&quot;
-    &quot;It&#39;s a scavenger,&quot; Dusk corrects, already chanting under his breath, &quot;It goes for whatever&#39;s weakest. And it&#39;s made of the same kind of magic that&#39;s been fogging up my sight since we got here. Darkness, but... *alive*. A void that learned how to walk.&quot;
+    &quot;It&#39;s a scavenger,&quot; Dusk corrects, already chanting under his breath, &quot;It goes for whatever&#39;s weakest. Past that? I have no idea what it is. I&#39;ve never seen anything like it.&quot;
     Vylin shivers, &quot;Wonderful. I love that. Let&#39;s never see another one.&quot;
     That hot-cold feeling of Dusk&#39;s healing washes over your arm, and you watch the grey lines shrink back and disappear. The poison is gone. But when Dusk tries to close the wound itself he winces, and the magic flickers out.
     &quot;Sorry. I can get the poison or the wound today, not both. Poison was the one trying to kill you.&quot; He ties a bandage around your arm and pats it, &quot;You&#39;ll live. Just don&#39;t go swinging that arm at anything.&quot;
@@ -1832,7 +1832,7 @@ He still smiles, even though he instantly sees through your lie.
 |q2&gt;[(link: &quot;-\&quot;What do you know about the wizard who took this tower?\&quot;&quot;)[(set: $Lorelantern to 1)
 	&quot;*Took*,&quot; the merchant repeats, and laughs like you&#39;ve just told a joke, &quot;Is that what your employer told you? That he got locked out, and the bad man took his tower?&quot; He leans in, close enough that you can smell cinnamon and old paper. &quot;Locks work both ways, friend. Keep that in mind.&quot;
     You ask him to explain. He doesn&#39;t.
-    &quot;The one upstairs came in the winter,&quot; he says instead, &quot;with a lantern that burns black. The dark follows him around like a dog. Those creatures in the walls? The ones that smell like the bottom of a well? That&#39;s what the dark leaves behind when it&#39;s finished with something.&quot; He shrugs. &quot;Or someone.&quot;
+    &quot;The one upstairs came in the winter,&quot; he says instead, &quot;with a lantern that burns black. The dark follows him around like a dog. Those creatures in the walls? The ones that smell like the bottom of a well?&quot; He wags a long finger at you. &quot;Ah-ah. Some things you have to see for yourself. Further up.&quot;
 (if: $Party contains &quot;Dusk&quot;)[    Dusk has gone very pale, &quot;A lantern that burns black.... Hecate used to tell a story about-&quot; He stops himself.
     The merchant&#39;s smile doesn&#39;t change at all, &quot;She does tell such good stories, doesn&#39;t she?&quot;
 ]]]
@@ -1891,12 +1891,12 @@ He still smiles, even though he instantly sees through your lie.
     Behind the lectern, the door with no handle swings silently open.
     Everyone is staring at you. Dusk opens his mouth to ask, and then closes it again. You&#39;re glad. You wouldn&#39;t know what to tell him.
 -[[Go through the door-&gt;The observatory]]]]]</tw-passagedata><tw-passagedata pid="100" name="The gallery" tags="Tower" position="1300,1525" size="100,100">	The dark archway opens into a long, narrow gallery. It&#39;s cold in here, cold enough that your breath fogs, and the only light is Kin&#39;eer&#39;s blue flame. Portraits line the walls on both sides, dozens of them, in heavy gold frames: men, women, children, old and young, in clothes from a dozen different places and times.
-    Every single one of their faces has been blacked out. Something dark and inky has been smeared over them, and it&#39;s still wet. It drips.
-    Halfway down the gallery, Dawn stops. She&#39;s looking at one portrait in particular: a little girl with fox ears and an auburn tail, sitting in a garden. Her face is blacked out like all the others. Dawn doesn&#39;t move. She doesn&#39;t even seem to breathe.
-    Then the black on the portraits begins to *move*.
-    It peels away from the canvases in long, wet ribbons, and drips to the floor, and pulls itself up into shapes like people poured out of ink. One. Five. A dozen. They stand between you and the far door, and they don&#39;t have faces, but they&#39;re all looking at you.
+    Every single one of their faces has been scratched out, gouged away right down to the bare canvas, like someone did it in a rage.
+    Halfway down the gallery, Dawn stops. She&#39;s looking at one portrait in particular: a little girl with fox ears and an auburn tail, sitting in a garden. Her face is scratched out like all the others. Dawn doesn&#39;t move. She doesn&#39;t even seem to breathe.
+    Then something drops from the ceiling, right in front of her.
+    Then another. And another. They slide down the walls between the frames and pull themselves up off the floor into shapes like people poured out of ink. One. Five. A dozen. They stand between you and the far door, and they don&#39;t have faces, but they&#39;re all looking at you.
 (if: $Items contains &quot;Sunstone&quot;)[|sun&gt;[(link: &quot;-Hold up the sunstone&quot;)[(hide: ?fight)(hide: ?run)
-	You pull the sunstone out of your pack and hold it up high, and the gallery fills with *sunlight*. Real, warm, golden afternoon sunlight, in a room that has probably never seen it. The creatures scream, high and shrill, and scramble back into their frames like roaches fleeing a lamp.
+	You pull the sunstone out of your pack and hold it up high, and the gallery fills with *sunlight*. Real, warm, golden afternoon sunlight, in a room that has probably never seen it. The creatures scream, high and shrill, and scramble back up the walls and into the dark of the ceiling, like roaches fleeing a lamp.
     You walk the rest of the gallery in a bubble of summer, completely untouched.
     &quot;Remind me,&quot; Kin&#39;eer says, &quot;never to question your shopping again.&quot;
 (set: $Kinfriend to it + 2)
