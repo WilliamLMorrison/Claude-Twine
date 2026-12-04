@@ -12,6 +12,8 @@ A choose-your-own-adventure game made in [Twine](https://twinery.org/) (Harlowe 
 
 To change a passage's background, add or remove those tags on it in Twine. Untagged passages use `Background.png`.
 
+The game actually loads `Background.webp`, `Background2.webp`, and `Background3.webp`: smaller copies of the PNGs (a few hundred KB instead of several MB) so the scenes appear right away. The PNGs are the originals to edit. If you change one, make a new `.webp` copy of it too (any image editor or an online PNG-to-WebP converter works), or change the matching `url(...)` in the story stylesheet back to the `.png`.
+
 ## Updating
 Edit the story in Twine, publish it to a file, and save that file over `index.html`.
 To bring this version into Twine, use Library → Import and choose `index.html`.

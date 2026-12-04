@@ -12,44 +12,52 @@
 <tw-storydata name="To the Tower&#39;s Top" startnode="1" creator="Twine" creator-version="2.12.1" format="Harlowe" format-version="3.3.9" ifid="F0B00F95-B31E-48F4-B6BE-91B1B213818D" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
 
 /* ---------- Scene backgrounds ---------- */
+/* The scene picture sits on its own layer pinned to the screen (tw-story::before),
+   so long passages never stretch or zoom it, on any browser or phone.
+   The .webp files are small copies of the PNGs in assets/ (much faster to load).
+   Each scene's colour shows while its picture loads, matched to the picture's walls. */
 tw-story {
   font-family: "EB Garamond", Garamond, Georgia, serif;
   font-size: 1.25rem;
   line-height: 1.75;
   color: #ece4d0;
-  background-color: #141a2b;
-  background-image:
-    radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.45) 100%),
-    url("assets/Background.png");
-  background-size: cover, cover;
-  background-position: center, left bottom;
-  background-attachment: fixed, fixed;
+  background: none;
   padding: 4vh 16px;
   box-sizing: border-box;
+  --scene: url("assets/Background.webp");
+  --scene-color: #141a2b;
+  --scene-pos: left bottom;
+}
+tw-story::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--scene-color);
+  background-image:
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.45) 100%),
+    var(--scene);
+  background-size: cover, cover;
+  background-position: center, var(--scene-pos);
+  background-repeat: no-repeat;
 }
 /* Warmer, campfire-lit scene for the party flashback pages */
-tw-story[tags~="Extra-info"]:not([tags~="Vylin-injured"]) {
-  background-color: #1d1219;
-  background-image:
-    radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.45) 100%),
-    url("assets/Background.png");
-}
+tw-story[tags~="Extra-info"]:not([tags~="Vylin-injured"]) { --scene-color: #1d1219; }
 /* Inside the tower: tag a passage "Tower" (the first room) */
 tw-story[tags~="Tower"] {
-  background-color: #2a1c0c;
-  background-image:
-    radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.45) 100%),
-    url("assets/Background2.png");
-  background-position: center, center bottom;
+  --scene: url("assets/Background2.webp");
+  --scene-color: #3a2610;
+  --scene-pos: center bottom;
 }
 /* The secret passage: tag a passage "Secret-passage" */
 tw-story[tags~="Secret-passage"] {
-  background-color: #120f1c;
-  background-image:
-    radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.45) 100%),
-    url("assets/Background3.png");
-  background-position: center, center;
+  --scene: url("assets/Background3.webp");
+  --scene-color: #2e293a;
+  --scene-pos: center;
 }
+/* A passage that changes the page background itself (like BOOM's orange) wins */
+tw-story[style*="background-image: none"]::before { display: none; }
 
 /* ---------- Reading panel ---------- */
 tw-passage {
@@ -203,7 +211,7 @@ tw-dialog-links { position: sticky; bottom: 0; padding: .8em 0 1em; background: 
   tw-sidebar tw-icon { font-size: 28px; line-height: 1.2; margin: 0; }
 }
 </style><script role="script" id="twine-user-script" type="text/twine-javascript">/* Load the scene backgrounds up front so they don't pop in mid-scene. */
-["assets/Background2.png", "assets/Background3.png"].forEach(function (src) {
+["assets/Background.webp", "assets/Background2.webp", "assets/Background3.webp"].forEach(function (src) {
   new Image().src = src;
 });
 
