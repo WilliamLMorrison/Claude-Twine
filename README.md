@@ -39,6 +39,7 @@ Friendship values and `$Loopnumber` are deliberately not shown.
 - `$Room3way`: how the player reached Room 3 (`chased`, `passage`, `stairs`, `roped`, `dropped`, `rescue`, `fell`, `split-below`, `split-above`); Room 3's text depends on it.
 - `$Fallen`, `$Abovegroup`, `$Alone`: who fell through the false floor, who was with you when you fell, and whether you went on to the Merchant alone.
 - `$Loopnumber`: which life the player is on (1 until they die). It only goes up when the player picks "Go back" in `Death`, so visiting `Adventure start` from "Reminisce on your party" doesn't count. Use `(if: $Loopnumber is 1)[...](else:)[...]` for text that should change once the player has died.
+- `$Chapter1done`: 1 once the player has beaten the lantern with the sunstone. It is never reset, and `Adventure start` shows a "You have completed Chapter 1!" note while it's set.
 - `$Leftvylin`: 1 if the player walked away while Vylin was badly hurt ("Go check the next room"); leads to the empty-shop scene after the Merchant.
 - `$Shopseen`: whether the Merchant's introduction has played this life.
 - `$Helpmethod`, `$Pouch`: how you went down after whoever fell in Room 2, and whether you grabbed the pouch at the metal door.
@@ -53,3 +54,12 @@ The **Mute** button silences it without stopping it, and the choice is remembere
 
 ## Writing for more than one path
 Many passages can be reached from different routes. Before mentioning something that only happens on some routes, wrap it in a check on the variables above, e.g. `(if: $Route is "break")[guards](else:)[mercenaries]`.
+
+## Replays (the time loop)
+On the first life the lantern always wins: every choice in the observatory ends in `Death`.
+From the second life on, instinct (never memory) changes small things: a hand that stops on a trapped door's handle,
+a glance up that spots a creature first, a reluctance to walk into a fight. Some of these open new choices that change the route.
+At the lantern, "Look closer at the flame" hints that light hurts it; if the player still has the Merchant's sunstone
+(it's used up if they light the gallery with it), "Hold the sunstone up to the lantern" wins, shows the End of Chapter 1 screen,
+and starts a new life without going through `Death`.
+When writing replay-only text, keep it to feelings and instincts. The player character should never clearly remember dying.
