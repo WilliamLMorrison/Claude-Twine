@@ -2,7 +2,7 @@
 
 A choose-your-own-adventure game made in [Twine](https://twinery.org/) (Harlowe 3.3.9 story format).
 
-**Play it:** https://williamlmorrison.github.io/Claude-Twine/
+**Play it:** https://williamlmorrison.github.io/Tower-Top/
 
 ## Files
 - `index.html` — the game, published from Twine (Build → Publish to File). This is both the source and the page served by GitHub Pages.
