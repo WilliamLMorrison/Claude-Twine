@@ -39,6 +39,8 @@ Friendship values and `$Loopnumber` are deliberately not shown.
 - `$Room3way`: how the player reached Room 3 (`chased`, `passage`, `stairs`, `roped`, `dropped`, `rescue`, `fell`, `split-below`, `split-above`); Room 3's text depends on it.
 - `$Fallen`, `$Abovegroup`, `$Alone`: who fell through the false floor, who was with you when you fell, and whether you went on to the Merchant alone.
 - `$Loopnumber`: which life the player is on (1 until they die). It only goes up when the player picks "Go back" in `Death`, so visiting `Adventure start` from "Reminisce on your party" doesn't count. Use `(if: $Loopnumber is 1)[...](else:)[...]` for text that should change once the player has died.
+- `$Leftvylin`: 1 if the player walked away while Vylin was badly hurt ("Go check the next room"); leads to the empty-shop scene after the Merchant.
+- `$Shopseen`: whether the Merchant's introduction has played this life.
 - `$Helpmethod`, `$Pouch`: how you went down after whoever fell in Room 2, and whether you grabbed the pouch at the metal door.
 - `$Lorelantern`, `$Ending`: whether you heard the merchant's lantern story, and which ending of Chapter 1 you chose.
 - Items the Merchant sells (`Healing potion`, `Splint kit`, `Sunstone`) are in `$Items`; potions and splints are used from Party stats.
