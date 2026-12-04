@@ -26,10 +26,12 @@ Friendship values and `$Loopnumber` are deliberately not shown.
 - `$Party` lists who is with you right now, and the story updates it whenever the party splits up or regroups. When you write a scene where someone leaves or returns, set it there, e.g. `(set: $Party to (a: "Dusk", "Vylin"))`.
 - Health bars use `$Youhealth` (max 15), `$Kinhealth` (40), `$Alkinhealth` (30), `$Duskhealth` (20), `$Dawnhealth` (20), `$Vylinhealth` (15).
 - Mana (MP) bars use `$Youmana` (max 10), `$Kinmana` (10), `$Alkinmana` (1), `$Duskmana` (30), `$Dawnmana` (10), `$Vylinmana` (15).
-  Dusk spends MP whenever he heals, lights the dark, counter-spells, seals a door with runes, or pulls away an illusion; if the story has him
-  cast with nothing left, it costs him health instead. Your shield spell, Vylin's firebolts, and Kin'eer's blue flame and prayers cost MP too.
-  Resting restores MP; the Merchant sells a mana potion. From Party stats, Dusk can turn his MP into HP for you or the party.
-  To spend MP in a new scene: `(set: $Duskmana to (max: 0, it - 5))`.
+  Whenever Dusk casts (heals, lights the dark, counter-spells, seals a door, pulls away an illusion) the passage runs
+  `(set: $Cost to 5)(display: "Dusk casts")` right after the line where he casts. The `Dusk casts` passage takes the MP; if he doesn't have
+  enough, he drops to 0 MP, the rest comes out of his HP (never below 1), and a short line shows him straining. Use the same two lines
+  in new scenes. For moments where the story says he's spent, use `(set: $Cost to (max: $Duskmana, 10))` to drain him.
+  Your shield spell, Vylin's firebolts, and Kin'eer's blue flame and prayers cost MP too: `(set: $Vylinmana to (max: 0, it - 3))`.
+  Resting restores MP; the Merchant sells a mana potion. From Party stats, Dusk can turn his MP into HP for you or the party while he has any left.
 - `$Larminjured`, `$Rarminjured`, `$Lleginjured`, `$Rleginjured` use **0** = fine, **1** = injured, **2** = badly injured.
   Resting (the `Rest recovery` passage, run when you leave camp) heals 1s but not 2s. A full heal from Dusk sets the limb back to 0.
 
