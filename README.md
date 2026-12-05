@@ -78,12 +78,24 @@ When writing replay-only text, keep it to feelings and instincts. The player cha
 
 ## Fights
 Fights use two shared passages: `Fight` / `Fight: turn` (tower background) and `Fight in the passage` / `Fight in the passage: turn`
-(secret-passage background). Each round the player can attack, raise their shield, cast their shield spell (4 MP), call on Dusk's magic
-(6 MP, through `Dusk casts`), use the sunstone in the lantern fight, or flee where the fight allows it. Party members get their own hits in,
-and the enemy sometimes hits one of them. The player dies only when their HP reaches 0.
+(secret-passage background). They work like a tabletop round: each turn the player picks one move, a d20 roll decides how it goes,
+then the enemy answers.
 
-To start a new fight, set `$Foe` to a datamap describing the enemy and `$Foehp` to its health, then `(go-to: "Fight")`.
-Copy one of the existing setups (in `Attack the creature`, `Room 2: The real door`, `The gallery`, `The lantern awakens`, or the camp
-ambush in `Protect Dusk`) and change the text. Key fields: `hp`, `power` (its strongest hit), `steel` (`full`, `half`, or `none` damage
-from swords), `light` (whether Dusk's light hurts it extra), `win` and `flee` (passages to go to), and lists of lines for its attacks.
-The Rune-etched sword from the Room 2 armory adds 2 damage to every sword attack.
+- **Attack**: roll + 2 against the enemy's defence (`def`); a 19–20 is a critical hit for double damage. Sometimes the enemy is faster and hits first, spoiling your swing.
+- **One huge swing**: big damage, more likely to whiff, and you take extra damage that round.
+- **Shield bash**: small damage, but if it lands the enemy's attack misses.
+- **Raise your shield and hold**: halves the hit; a good roll blocks it completely and gets a quick cut in.
+- **Shield spell** (4 MP): blocks the hit completely.
+- **Draw it in for Kin'eer / Make an opening for Dawn**: set up a big hit from a party member.
+- **Call on Dusk's magic** (6 MP, through `Dusk casts`): big damage, especially against creatures hurt by light.
+- **A one-time move unique to each fight** (`env`): e.g. driving the creature into Dusk's runes, toppling the weapon rack.
+- **The sunstone** (lantern only) and **running** where the fight allows it.
+
+Every round one other party member also attacks. In dark fights (`dark`), Alkin and Vylin can barely see and mostly swing blind from behind
+Kin'eer and Dawn. The enemy sometimes turns on a party member instead of you. Text changes when the enemy, you, or a party member is badly hurt.
+
+To start a new fight, set `$Foe` and `$Foehp` and `(go-to: "Fight")`. Copy one of the existing setups (in `Attack the creature`,
+`Room 2: The real door`, `The gallery`, `The lantern awakens`, or the camp ambush in `Protect Dusk`) and change the text and numbers.
+Key fields: `hp`, `def`, `power` (its hits do power-2 to power), `steel` (`full`, `half`, or `none` damage from weapons), `light`,
+`dark`, `env`/`envmin`/`envmax`/`envdesc` (its unique move), `win` and `flee` (passages to go to), and lists of lines (`prompts`,
+`lowprompts`, `hits`, `strikes`, `dusk`). The Rune-etched sword from the Room 2 armory adds 2 damage to sword attacks.
