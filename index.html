@@ -1656,13 +1656,13 @@ He still smiles, even though he instantly sees through your lie.
     |10&gt;[(link: &quot;-\&quot;... No way.\&quot;&quot;)[
     Vylin looks up at you, eyebrow raised.
     &quot;&#39;No way&#39;? What do you mean?&quot;
-    |12&gt;[(link: &quot;-\&quot;Nothing.\&quot;&quot;)[
+    |12&gt;[(link: &quot;-\&quot;Nothing.\&quot;&quot;)[(hide: ?11)
     He pauses... but accepts it.
     &quot;Okay.... Then what exactly was it you wanted to talk about?&quot;
     (hide: ?13)
     (show: ?14)
     ]]
-    |13&gt;[(link: &quot;-\&quot;You and Dawn?\&quot;&quot;)[
+    |13&gt;[(link: &quot;-\&quot;You and Dawn?\&quot;&quot;)[(hide: ?11)
     He freezes like you just cast a spell on him.
     &quot;.... What about Dawn and I?&quot;
     (hide: ?12)
@@ -1674,13 +1674,13 @@ He still smiles, even though he instantly sees through your lie.
     ]
     (hide: ?12)
     ]]
-    |11&gt;[(link: &quot;-Pretend you saw nothing.&quot;)[
+    |11&gt;[(link: &quot;-Pretend you saw nothing.&quot;)[(hide: ?12)(hide: ?13)
     ....
     &quot;Well? What is it you wanted to talk about?&quot;
     (show: ?14)
     (hide: ?12)
     ]]
-    |14&gt;[
+    |14)[
     (link: &quot;-\&quot;I&#39;m not the only one who finds this place creepy, right?!\&quot;&quot;)[
     Vylin nods.
     &quot;Agreed! It&#39;s the worst! I know we&#39;ve camped in some pretty bad places -- that swamp up north, the stable with those gnolls, and even off the side of that one cliff -- but this might be the worst. I don&#39;t know what&#39;s so horrible about it, but it&#39;s bad.&quot;
@@ -1705,15 +1705,15 @@ He still smiles, even though he instantly sees through your lie.
     |4&gt;[(link: &quot;-Check with Dusk&quot;)[
    Dusk is inspecting his light spell, studying it and the surrounding darkness. He waves when you approach.
    &quot;What are you doing? Curious about the spell?&quot;
-   |15&gt;[(link: &quot;-\&quot;Yeah\&quot;&quot;)[
+   |15&gt;[(link: &quot;-\&quot;Yeah\&quot;&quot;)[(hide: ?16)
    &quot;Well, it&#39;s kinda two different spells at once. It both dispels the darkness and then also casts light. This darkness is magical, which is why a lot of our other spells didn&#39;t work. It was a powerful darkness spell, too, which is why I had to use a ritual spell. The outcome you can see for yourself. But is there anything else you wanted to talk about?&quot;
-   (show: ?17)
+   (show: ?17)(show: ?18)
    ]]
-   |16&gt;[(link: &quot;-\&quot;No\&quot;&quot;)[
+   |16&gt;[(link: &quot;-\&quot;No\&quot;&quot;)[(hide: ?15)
    &quot;Oh? What is it you wanted to talk about, then?&quot;
-   (show: ?17)
+   (show: ?17)(show: ?18)
    ]]
-   |17&gt;[
+   |17)[
    (link: &quot;-\&quot;Is it just me, or is this place creepy?\&quot;&quot;)[
    &quot;Oh, yeah, agreed. But still, it could be worse. You decided to stay and you made the right decision, I think.&quot;
    ]
@@ -1722,14 +1722,14 @@ He still smiles, even though he instantly sees through your lie.
    (set: $Duskfriend to $Duskfriend + 2)
    ]
    ]
-   (link: &quot;-Go back to rest.&quot;)[
+   |18)[(link: &quot;-Go back to rest.&quot;)[
     You walk away from Dusk, and he goes back to studying his light spell.
     After everyone has gotten an adequate amount of rest, maybe four or five hours, you all start packing your things. You continue on your way through the passage, and at the end of the passage you can see a solid door. Kin&#39;eer gets to it first, checking for a way to unlock it. She can&#39;t find one so she motions for Dawn to check for traps. Dawn only finds that the door opens smoothly without lock or trap.
     The party walks calmly into the next room, glad to be rid of that awful passageway.
     (link: &quot;-Continue&quot;)[(display: &quot;Rest recovery&quot;)(set: $Room3way to &quot;passage&quot;)
     (go-to: &quot;Room 3&quot;)
     ]
-    ]
+    ]]
     (hide: ?1)(hide: ?2)(hide: ?3)(hide: ?5)(set: $Duskfriend to $Duskfriend + 5)
     ]]
     |5&gt;[(link: &quot;-Check with Dawn&quot;)[
@@ -2350,7 +2350,25 @@ He still smiles, even though he instantly sees through your lie.
 	Kin&#39;eer nods, and you all start down the corridor, leaving Dusk&#39;s light behind you. It isn&#39;t long before you hear it: a wet, dragging sound, somewhere behind you, and then another, and then a lot of them.
     Nobody says *run*. Nobody has to. You run, down the passage, around a corner, and Kin&#39;eer slams into something with a clang: a solid metal door. She hits it once. Twice. On the third time it gives.
 (link: &quot;-Through the door&quot;)[(set: $Room3way to &quot;chased&quot;)(go-to: &quot;Room 3&quot;)]]]
-|r&gt;[(link: &quot;-\&quot;We should rest here.\&quot;&quot;)[(hide: ?g)(go-to: &quot;Rest&quot;)]]</tw-passagedata><tw-passagedata pid="118" name="Room 2: The real door" tags="Tower" position="1100,1200" size="100,100">	You edge your way around the pit, your back to the bookshelves, one careful step at a time. The far door is solid oak, bound in iron, and very much real. It isn&#39;t even locked.
+|r&gt;[(link: &quot;-\&quot;We should rest here.\&quot;&quot;)[(hide: ?g)
+        Everyone raises their eyebrows at you, confused, but then Vylin pitches in, &quot;Actually, I think they might be right. Dusk&#39;s light spell is here, and I know you all can see fine in the dark but Alkin and I were struggling. If we&#39;re going to rest, I&#39;d like to do it here.&quot;
+        Dusk seems suspicious of this logic, &quot;Are you sure? If another one of these creatures-&quot;
+        You pitch in, &quot;Voids.&quot;
+        Dusk continues, &quot;-if another of these *Voids* attacks us, then it won&#39;t matter if you can see or not. We&#39;re all running low on mana, and that&#39;s the only way we were able to even slow that thing down. I&#39;m not sure we would even be able to run away without melting it like that.&quot;
+        Dawn nods, but Alkin speaks up next, &quot;I&#39;m with Vylin on this. I trust Kin&#39;eer, but I must admit that it was quite a different experience hiding behind her shield in the dark like a coward. Regardless of how the next fight turns out, I don&#39;t want to be powerless to something as simple as the dark again.&quot;
+        Kin&#39;eer shakes her head, &quot;It doesn&#39;t matter. $Player is injured, and they want to rest here, so this is where we&#39;re staying.&quot;(if: $Scars contains &quot;ambush&quot;)[ You barely hear her. You&#39;re too busy staring at the ceiling, where the light runs out, and you don&#39;t stop staring at it the whole time you&#39;re setting up camp.]
+        (link: &quot;-Rest&quot;)[
+        (if: (random: 1,20) &lt;= (cond: $Scars contains &quot;ambush&quot;, 1, 3))[
+        (set: $Scars to it + (a: &quot;ambush&quot;))As you&#39;re setting up camp, you notice Dawn perk up, reaching for a weapon. You know what that means. She doesn&#39;t say a word. You breathe, in, out, and look up at the ceiling, where the light stops. You stare right at it, and you see the Void descend into the light.... Slowly, you draw your weapon. You can handle this, and Dawn walks up to your side to join in this fight.... Where&#39;s everyone else, though? You turn to look, knowing that your fight is at a slow standoff at the moment....
+        No. No it&#39;s not. There is blood on the floor behind you, and you see Alkin on the floor, not moving, blood pooling underneath him.... There&#39;s two Voids standing over him. Two more of the creatures. You go back to back with Dawn, stomach dropping, but then you hear a yell. You see Dusk and Vylin fighting another Void together, bigger than all the others combined.... You feel a pull at your stomach. It feels like... Death?
+        You have felt this feeling before. That cold hand. You&#39;ve been hurt before on your adventures, badly, and you&#39;ve seen your friends hurt worse. But... this is different. This is not the same.... You notice Dawn shaking behind you, and you fall to your knees. A Void approaches you, and you can swear it&#39;s laughing.
+        Not like this. You are *not* going out like this. You force yourself back to your feet.
+        (link: &quot;-Get up and fight&quot;)[(set: $Envused to false)(set: $Foe to (dm: &quot;name&quot;, &quot;The Voids&quot;, &quot;hp&quot;, 26, &quot;def&quot;, 10, &quot;power&quot;, 6, &quot;steel&quot;, &quot;half&quot;, &quot;light&quot;, true, &quot;dark&quot;, false, &quot;special&quot;, &quot;&quot;, &quot;round&quot;, &quot;Fight in the passage&quot;, &quot;turn&quot;, &quot;Fight in the passage: turn&quot;, &quot;win&quot;, &quot;Ambush: after&quot;, &quot;flee&quot;, &quot;Ambush: run&quot;, &quot;fleetext&quot;, &quot;-Grab Alkin and run&quot;, &quot;prompts&quot;, (a: &quot;Three of them, and the big one keeps trying to get between you and Alkin.&quot;, &quot;Dawn is snarling beside you, fighting like a cornered animal.&quot;, &quot;The camp&#39;s little light flickers. Every time it dims, they surge forward.&quot;), &quot;lowprompts&quot;, (a: &quot;There&#39;s only the big one left now, and it&#39;s bleeding black from a dozen places.&quot;, &quot;The big one is staggering, but it&#39;s between you and Alkin, and it isn&#39;t moving.&quot;), &quot;hits&quot;, (a: &quot;Your sword bites into it, and it ripples like a struck pond, slower to close than before.&quot;, &quot;You carve a line right through its middle. It closes again, but not all the way.&quot;, &quot;Your blade goes in where its shoulder should be, and a gout of black spatters the wall.&quot;), &quot;immune&quot;, &quot;&quot;, &quot;dusk&quot;, (a: &quot;Light bursts from his hands, and the creature *shrieks* and boils away from it.&quot;, &quot;A lance of white light punches straight through it, and the creature thrashes and screams.&quot;, &quot;Dusk&#39;s light washes over it, and where it touches, the creature smokes like tar on a fire.&quot;), &quot;strikes&quot;, (a: &quot;A whip of black lashes across your shoulder, cold as deep water.&quot;, &quot;It slams into you, and the cold goes all the way to your bones.&quot;, &quot;Something sharp flicks out of it and opens a long line across your arm.&quot;, &quot;It wraps around your shield arm and *squeezes*, and something in your wrist grinds.&quot;, &quot;The big one swats you aside like a doll.&quot;), &quot;defeat&quot;, &quot;The last of them comes apart with a shriek that echoes up and down the passage, and then there&#39;s only the sound of everyone breathing.&quot;, &quot;kill&quot;, &quot;The big one rears up over you, and this time, when you close your eyes, you don&#39;t open them again.&quot;, &quot;env&quot;, &quot;-Haul one into the middle of Dusk&#39;s light&quot;, &quot;envmin&quot;, 6, &quot;envmax&quot;, 8, &quot;envdesc&quot;, &quot;You hook your shield around the nearest one and drag it, thrashing, into the very centre of Dusk&#39;s light. It *boils*.&quot;, &quot;sunhit&quot;, &quot;&quot;))(set: $Foehp to 26)(go-to: &quot;Fight in the passage&quot;)]
+        ]
+        (else:)[
+        (go-to: &quot;Rest&quot;)
+        ]
+        ]]]</tw-passagedata><tw-passagedata pid="118" name="Room 2: The real door" tags="Tower" position="1100,1200" size="100,100">	You edge your way around the pit, your back to the bookshelves, one careful step at a time. The far door is solid oak, bound in iron, and very much real. It isn&#39;t even locked.
     It opens onto a narrow room no bigger than a closet. Weapon racks line the walls, mostly empty, and in the far corner stands a suit of old armor, rusted at every joint, a halberd still clutched in its gauntlets.
     Then its helmet turns to look at you.
     There&#39;s nothing inside it. You can see straight through the eye slit to the back of the helmet. But the armor takes a step forward anyway, with a grinding shriek of rusted metal, and levels the halberd at your chest.
