@@ -75,3 +75,15 @@ Once the player has died at the lantern, "Look closer at the flame" hints that l
 (it's used up if they light the gallery with it), "Hold the sunstone up to the lantern" wins, shows the End of Chapter 1 screen,
 and starts a new life without going through `Death`.
 When writing replay-only text, keep it to feelings and instincts. The player character should never clearly remember dying.
+
+## Fights
+Fights use two shared passages: `Fight` / `Fight: turn` (tower background) and `Fight in the passage` / `Fight in the passage: turn`
+(secret-passage background). Each round the player can attack, raise their shield, cast their shield spell (4 MP), call on Dusk's magic
+(6 MP, through `Dusk casts`), use the sunstone in the lantern fight, or flee where the fight allows it. Party members get their own hits in,
+and the enemy sometimes hits one of them. The player dies only when their HP reaches 0.
+
+To start a new fight, set `$Foe` to a datamap describing the enemy and `$Foehp` to its health, then `(go-to: "Fight")`.
+Copy one of the existing setups (in `Attack the creature`, `Room 2: The real door`, `The gallery`, `The lantern awakens`, or the camp
+ambush in `Protect Dusk`) and change the text. Key fields: `hp`, `power` (its strongest hit), `steel` (`full`, `half`, or `none` damage
+from swords), `light` (whether Dusk's light hurts it extra), `win` and `flee` (passages to go to), and lists of lines for its attacks.
+The Rune-etched sword from the Room 2 armory adds 2 damage to every sword attack.
