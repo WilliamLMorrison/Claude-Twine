@@ -94,8 +94,12 @@ then the enemy answers.
 Every round one other party member also attacks. In dark fights (`dark`), Alkin and Vylin can barely see and mostly swing blind from behind
 Kin'eer and Dawn. The enemy sometimes turns on a party member instead of you. Text changes when the enemy, you, or a party member is badly hurt.
 
+Fight text names the enemy instead of saying "it" (each enemy has `one`/`One`, e.g. "the creature", used mid-sentence).
+Lines are picked by the `Say one` passage: put the options in `$Opts` and `(display: "Say one")`. It remembers the last 16 lines
+shown (`$Recent`) and avoids repeating them, so the same line rarely shows up twice in a row. You can use it anywhere, not just in fights.
+
 To start a new fight, set `$Foe` and `$Foehp` and `(go-to: "Fight")`. Copy one of the existing setups (in `Attack the creature`,
 `Room 2: The real door`, `The gallery`, `The lantern awakens`, or the camp ambush in `Protect Dusk`) and change the text and numbers.
-Key fields: `hp`, `def`, `power` (its hits do power-2 to power), `steel` (`full`, `half`, or `none` damage from weapons), `light`,
+Key fields: `name`, `one`/`One`, `hp`, `def`, `power` (its hits do power-2 to power), `steel` (`full`, `half`, or `none` damage from weapons), `light`,
 `dark`, `env`/`envmin`/`envmax`/`envdesc` (its unique move), `win` and `flee` (passages to go to), and lists of lines (`prompts`,
 `lowprompts`, `hits`, `strikes`, `dusk`). The Rune-etched sword from the Room 2 armory adds 2 damage to sword attacks.
