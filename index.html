@@ -1820,7 +1820,7 @@ He still smiles, even though he instantly sees through your lie.
 (set: _roll to (random: 1,20) + ($Duskfriend - 50) / 5)
 (if: _roll &gt;= 13)[
 	You don&#39;t remember sitting down, but you&#39;re on the floor, and Dusk&#39;s face is very close to yours.
-    &quot;-ayer. $Player! Hey! Look at me. There you are.&quot; He has your arm in his lap, the bandage torn away, and he sounds angrier than you&#39;ve ever heard him, &quot;*It&#39;s just a cut*, they said. *It&#39;s nothing*, they said. Your arm is grey up to the elbow!&quot;
+    &quot;-(if: $Player&#39;s length &gt; 1)[(print: $Player&#39;s (range: $Player&#39;s length - (ceil: $Player&#39;s length / 2) + 1, $Player&#39;s length))](else:)[(print: $Player)]. $Player! Hey! Look at me. There you are.&quot; He has your arm in his lap, the bandage torn away, and he sounds angrier than you&#39;ve ever heard him, &quot;*It&#39;s just a cut*, they said. *It&#39;s nothing*, they said. Your arm is grey up to the elbow!&quot;
     The hot-cold of his healing pours into you, more than you&#39;ve ever felt from him at once, and the room slowly stops breathing. When it&#39;s over Dusk sits back on his heels, pale and shaking, and doesn&#39;t say anything for a long moment.(set: $Cost to (max: $Duskmana, 12))(display: &quot;Dusk casts&quot;)
     Then, quietly, &quot;Please don&#39;t do that again. I can&#39;t heal what you hide from me.&quot;
     The grey is gone. The cut is still there, angry and red, but you&#39;re alive, and you&#39;re pretty sure that&#39;s mostly because Dusk was watching you even when you told him not to.
